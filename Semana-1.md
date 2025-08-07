@@ -21,6 +21,7 @@ Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Gestión y registro de producto médicos y dispositivos|* Registro individual y masivo de productos médicos y dispositivos por parte de proveedores <br> * Gestión de fichas técnicas, certificados sanitarios, condiciones de almacenamiento y tiempos de entrega por parte del proveedor.| lsochoa
 F2 | Consulta de historial de compras.|* Poder visualizar los productos comprados a los diferentes proveedores y países.| lsochoa
+F3 | Optimización de compras| * Generación de cantidad de productos a comprar de acuerdo al inventario, ventas proyectadas, estacionalidad y eventos sanitarios. |
 
 ### Épica 2: 
 Número | Nombre Feature | Detalle| Responsable
