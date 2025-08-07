@@ -20,7 +20,7 @@ F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Gestión y registro de producto médicos y dispositivos|* Registro individual y masivo de productos médicos y dispositivos por parte de proveedores <br> * Gestión de fichas técnicas, certificados sanitarios, condiciones de almacenamiento y tiempos de entrega por parte del proveedor.| lsochoa
-F2 | Consulta de historial d ecompras.|| lsochoa
+F2 | Consulta de historial de compras.|| lsochoa
 
 ### Épica 2: 
 Número | Nombre Feature | Detalle| Responsable
