@@ -4,14 +4,20 @@
 
 # Componente Web
 
-### Épica 1: Gestión de inventario
+### Épica 1: Gestión de inventario y logística
 Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes, al igual que evitar perdida de algunos productos.
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | |*| lsochoa 
-F2 | |*| lsochoa 
+F1 | Localización de productos en bodegas|*| lsochoa 
+F2 | Registro de entradas y salidas de productos de las bodegas|*| lsochoa 
 
-### Épica 2: xxxxx
+### Épica 2: Gestión de compras y proveedores
+Número | Nombre Feature | Detalle| Responsable
+-- | -- | -- | --
+F1 | || 
+F2 | || 
+
+### Épica 2: 
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | || 
