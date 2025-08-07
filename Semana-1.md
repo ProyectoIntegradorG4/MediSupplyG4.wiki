@@ -11,8 +11,8 @@ HU002 | || lsochoa |
 ### Epica Web 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | -- |--
-HU001 | || | 
-HU002 | || | 
+HU003 | || | 
+HU004 | || | 
 
 ### Epica mobile 1: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
@@ -23,8 +23,8 @@ HU002 | || |
 ### Epica mobile 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | -- |--
-HU001 | || | 
-HU002 | || | 
+HU003 | || | 
+HU004 | || | 
 
 
 ## Acta de Constitución del proyecto
