@@ -11,20 +11,20 @@ F2 | || lsochoa
 ### Epica Web 2: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
-F1 | || lsochoa 
-F2 | || lsochoa 
+F1 | || 
+F2 | || 
 
 ### Epica mobile 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
-F1 | || lsochoa 
-F2 | || lsochoa 
+F1 | || 
+F2 | || 
 
 ### Epica mobile 2: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
-F1 | || lsochoa 
-F2 | || lsochoa 
+F1 | || 
+F2 | || 
 
 
 ## Acta de Constitución del proyecto
