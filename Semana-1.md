@@ -5,8 +5,8 @@
 ### Epica Web 1: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | --
-HU001 |  | | lsochoa | 
-HU002 |  | | lsochoa | 
+HU001 | xx |xx | lsochoa | 
+HU002 | xx | xx| lsochoa | 
 
 ### Epica Web 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
