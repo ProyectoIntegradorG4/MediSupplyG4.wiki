@@ -9,7 +9,7 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Localización de productos en bodegas|* Identificar un producto en las diferentes bodegas y sus respectivas condiciones.| lsochoa 
-F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
+F2 | Control de productos en bodegas|* Registro de entradas y salidas de productos de bodegas| lsochoa 
 F3 | Identificación de bodega para un determinado pedido|* Recomendación automática de bodegas óptimas para el cumplimiento de un pedido| lsochoa 
 F4 | Generación Rutas de entrega.|* Generación de rutas optimas de entrega para los vehículos.| lsochoa 
 F5 | Ubicación de camiones en tiempo real|* Actualizar la ubicación de cada camión de entrega en tiempo real.| lsochoa 
