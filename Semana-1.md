@@ -29,4 +29,4 @@ F2 | ||
 
 ## Acta de Constitución del proyecto
 ## Tablero del proyecto
-## Vdeo con evidencias en Voicethread
+## Video con evidencias en Voicethread
