@@ -1,6 +1,6 @@
 # Entregas Semana 1
 
-## Épicas y Features asociados al proyecto
+## Épicas y Features - MediSupply
 
 ### Épica Web 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
