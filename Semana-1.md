@@ -10,6 +10,8 @@ Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Localización de productos en bodegas|*| lsochoa 
 F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
+F3 | Generación de rutas optimas para los vehículos de entrega|*| lsochoa 
+
 
 ### Épica 2: Gestión de compras y proveedores
 Número | Nombre Feature | Detalle| Responsable
