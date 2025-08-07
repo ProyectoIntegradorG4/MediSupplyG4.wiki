@@ -1,5 +1,10 @@
 
 # MediSupply - Proyecto Final MISW4501-202514
+
+MediSupply es una empresa multinacional, que tiene presencia en Colombia, Perú, Ecuador y México,
+dedicada a la distribución de insumos médicos, medicamentos de alta complejidad y equipos biomédicos
+a instituciones de salud en América Latina.
+
 ## Integrantes del Grupo 4
 
 | Integrantes	| Nombres	| Apellidos	| Correo electrónico @uniandes.edu.co |
