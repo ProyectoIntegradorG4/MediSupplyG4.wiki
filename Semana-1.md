@@ -5,7 +5,7 @@
 # Componente Web
 
 ### Épica 1: Gestión de inventario
-Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes y evitar perdida de algunos productos.
+Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes, al igual que evitar perdida de algunos productos.
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | |*| lsochoa 
