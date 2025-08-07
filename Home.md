@@ -1,5 +1,5 @@
 
-# Proyecto Integrador Grupo 4
+# MediSupply - Proyecto Integrador Grupo 4
 ## Integrantes del Equipo
 
 | Integrantes	| Nombres	| Apellidos	| Correo electrónico @uniandes.edu.co |
