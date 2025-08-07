@@ -5,26 +5,26 @@
 ### Epica Web 1: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | -- |--
-HU001 | xx |xx | lsochoa | 
-HU002 | xx | xx| lsochoa | 
+HU001 | || lsochoa | 
+HU002 | || lsochoa | 
 
 ### Epica Web 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | --
-HU003 |  | | | 
-HU004 |  | | |
+-- | -- | -- | -- |--
+HU001 | || lsochoa | 
+HU002 | || lsochoa | 
 
 ### Epica mobile 1: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | --
-HU001 |  | | |
-HU002 |  | | |
+-- | -- | -- | -- |--
+HU001 | || lsochoa | 
+HU002 | || lsochoa | 
 
 ### Epica mobile 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | --
-HU003 |   |  |  |
-HU004 |   |  |  |
+-- | -- | -- | -- |--
+HU001 | || lsochoa | 
+HU002 | || lsochoa | 
 
 
 ## Acta de Constitución del proyecto
