@@ -28,5 +28,5 @@ F2 | ||
 
 
 ## Acta de Constitución del proyecto
-## Tablero del proyecto
+## [Tablero del proyecto](https://github.com/orgs/ProyectoIntegradorG4/projects/1)
 ## Video con evidencias en Voicethread
