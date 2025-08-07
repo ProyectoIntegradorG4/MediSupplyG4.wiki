@@ -14,8 +14,8 @@ F2 | Registro de entradas y salidas de productos de las bodegas|*| lsochoa
 ### Épica 2: Gestión de compras y proveedores
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | || 
-F2 | || 
+F1 | || lsochoa
+F2 | || lsochoa
 
 ### Épica 2: 
 Número | Nombre Feature | Detalle| Responsable
