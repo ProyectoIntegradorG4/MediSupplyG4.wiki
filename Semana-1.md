@@ -15,5 +15,5 @@ Epica Mobile 2  xxx | Feature 1 xxx | xxxxxxx | xxx
 Epica Mobile 2  xxx | Feature 2 xxx | xxxxxxx | xxx
 
 ## Acta de Constitución del proyecto
-## Se crea el tablero del proyecto
-## Se entrega video con evidencias en Voicethread
+## Tablero del proyecto
+## Vdeo con evidencias en Voicethread
