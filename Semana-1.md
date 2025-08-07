@@ -4,7 +4,7 @@
 
 ### Epica Web 1: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | --
+-- | -- | -- | -- |
 HU001 | xx |xx | lsochoa | 
 HU002 | xx | xx| lsochoa | 
 
