@@ -7,10 +7,8 @@ Componente Web
 ### Épica Web 1: xxxxx
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | |-
--
-| lsochoa 
-F2 | || lsochoa 
+F1 | |*| lsochoa 
+F2 | |*| lsochoa 
 
 ### Épica Web 2: xxxxx
 Número | Nombre Feature | Detalle| Responsable
