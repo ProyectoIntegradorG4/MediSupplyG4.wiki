@@ -10,7 +10,7 @@ Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Localización de productos en bodegas|*| lsochoa 
 F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
-F3 | Recomendación automática de bodegas para el cumplimiento optimo de un pedido|*| lsochoa 
+F3 | Recomendación automática de bodegas óptimas para el cumplimiento de un pedido|*| lsochoa 
 F4 | Generación de rutas optimas para los vehículos de entrega|*| lsochoa 
 
 
