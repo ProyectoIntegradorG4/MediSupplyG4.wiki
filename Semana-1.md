@@ -3,28 +3,28 @@
 ## Épicas y Features asociados al proyecto
 
 ### Epica Web 1: xxxxx
-Número HU| Nombre HU | Descripción | Responsable
+Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | --
-HU001 |  xxx | xxxxxxx | lsochoa
-HU002 |  xxx | xxxxxxx | lsochoa
+HU001 |  | | lsochoa | 
+HU002 |  | | lsochoa | 
 
 ### Epica Web 2: xxxxx
-Número HU| Nombre HU | Descripción | Responsable
+Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | --
-HU003 |  xxx | xxxxxxx | xx
-HU004 |  xxx | xxxxxxx | xx
+HU003 |  | | | 
+HU004 |  | | |
 
 ### Epica mobile 1: xxxxx
-Número HU| Nombre HU | Descripción | Responsable
+Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | --
-HU001 |  xxx | xxxxxxx | xx
-HU002 |  xxx | xxxxxxx | xx
+HU001 |  | | |
+HU002 |  | | |
 
 ### Epica mobile 2: xxxxx
-Número HU| Nombre HU | Descripción | Responsable
+Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
 -- | -- | -- | --
-HU003 |  xxx | xxxxxxx | xx
-HU004 |  xxx | xxxxxxx | xx
+HU003 |   |  |  |
+HU004 |   |  |  |
 
 
 ## Acta de Constitución del proyecto
