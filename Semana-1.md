@@ -12,6 +12,7 @@ F1 | Localización de productos en bodegas|*| lsochoa
 F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
 F3 | Recomendación automática de bodegas óptimas para el cumplimiento de un pedido|*| lsochoa 
 F4 | Generación de rutas optimas de entrega para los vehículos.|*| lsochoa 
+F5 | Actualizar la ubicación de camiones de entrega en tiempo real|*| lsochoa 
 
 
 ### Épica 2: Gestión de compras y proveedores
