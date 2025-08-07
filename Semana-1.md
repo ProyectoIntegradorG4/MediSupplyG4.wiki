@@ -23,7 +23,7 @@ F1 | Gestión y registro de producto médicos y dispositivos|* Registro individu
 F2 | Consulta de historial de compras.|* Poder visualizar los productos comprados a los diferentes proveedores y países.| lsochoa2023
 F3 | Optimización de compras| * Generación de cantidad de productos a comprar de acuerdo al inventario, ventas proyectadas, estacionalidad y eventos sanitarios. |lsochoa2023
 
-### Épica 3: 
+### Épica 3: Gestión de ventas y clientes
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | || 
