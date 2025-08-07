@@ -8,20 +8,20 @@
 Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes, al igual que evitar perdida de algunos productos.
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | Localización de productos en bodegas|* Identificar un producto en las diferentes bodegas y sus respectivas condiciones.| lsochoa 
-F2 | Control de productos en bodegas|* Registro de entradas y salidas de productos de bodegas| lsochoa 
+F1 | Localización de productos en bodegas|* Identificar un producto en las diferentes bodegas y sus respectivas condiciones.| lsochoa2023 
+F2 | Control de productos en bodegas|* Registro de entradas y salidas de productos de bodegas| lsochoa2023 
 F3 | Identificación de bodega para un determinado pedido|* Recomendación automática de bodegas óptimas para el cumplimiento de un pedido| lsochoa 
-F4 | Generación Rutas de entrega.|* Generación de rutas optimas de entrega para los vehículos.| lsochoa 
-F5 | Ubicación de camiones en tiempo real|* Actualizar la ubicación de cada camión de entrega en tiempo real.| lsochoa 
+F4 | Generación Rutas de entrega.|* Generación de rutas optimas de entrega para los vehículos.| lsochoa2023 
+F5 | Ubicación de camiones en tiempo real|* Actualizar la ubicación de cada camión de entrega en tiempo real.| lsochoa2023 
 F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de pedido <br> * Creación y/o visualizar novedades de entrega o devoluciones | lsochoa 
 
 
 ### Épica 2: Gestión de compras y proveedores
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | Gestión y registro de producto médicos y dispositivos|* Registro individual y masivo de productos médicos y dispositivos por parte de proveedores <br> * Gestión de fichas técnicas, certificados sanitarios, condiciones de almacenamiento y tiempos de entrega por parte del proveedor.| lsochoa
-F2 | Consulta de historial de compras.|* Poder visualizar los productos comprados a los diferentes proveedores y países.| lsochoa
-F3 | Optimización de compras| * Generación de cantidad de productos a comprar de acuerdo al inventario, ventas proyectadas, estacionalidad y eventos sanitarios. |
+F1 | Gestión y registro de producto médicos y dispositivos|* Registro individual y masivo de productos médicos y dispositivos por parte de proveedores <br> * Gestión de fichas técnicas, certificados sanitarios, condiciones de almacenamiento y tiempos de entrega por parte del proveedor.| lsochoa2023
+F2 | Consulta de historial de compras.|* Poder visualizar los productos comprados a los diferentes proveedores y países.| lsochoa2023
+F3 | Optimización de compras| * Generación de cantidad de productos a comprar de acuerdo al inventario, ventas proyectadas, estacionalidad y eventos sanitarios. |lsochoa2023
 
 ### Épica 2: 
 Número | Nombre Feature | Detalle| Responsable
