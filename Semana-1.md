@@ -3,10 +3,9 @@
 ## Épicas y Features asociados al proyecto
 
 ### Epica Web 1: xxxxx
-Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | -- |--
-HU001 | || lsochoa | 
-HU002 | || lsochoa | 
+Número F| Nombre Feature | Descripción 
+F1 | || lsochoa 
+F2 | || lsochoa 
 
 ### Epica Web 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
