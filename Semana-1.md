@@ -3,7 +3,8 @@
 ## Épicas y Features asociados al proyecto
 
 ### Epica Web 1: xxxxx
-Número F| Nombre Feature | Descripción 
+Número F| Nombre Feature | Descripción| Responsable
+-- | -- | -- | --
 F1 | || lsochoa 
 F2 | || lsochoa 
 
