@@ -10,7 +10,7 @@ Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Localización de productos en bodegas|*| lsochoa 
 F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
-F3 | Selección de bodegas óptimas para un determinado pedido|* Recomendación automática de bodegas óptimas para el cumplimiento de un pedido| lsochoa 
+F3 | Selección de bodega para un determinado pedido|* Recomendación automática de bodegas óptimas para el cumplimiento de un pedido| lsochoa 
 F4 | Generación de rutas optimas de entrega para los vehículos.|*| lsochoa 
 F5 | Ubicación de camiones en tiempo real|*Actualizar la ubicación de cada camión de entrega en tiempo real.| lsochoa 
 F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de pedido <br> * Creación y/o visualizar novedades de entrega o devoluciones | lsochoa 
