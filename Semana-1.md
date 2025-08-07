@@ -9,7 +9,7 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
 F1 | Localización de productos en bodegas|*| lsochoa 
-F2 | Registro de entradas y salidas de productos de las bodegas|*| lsochoa 
+F2 | Registro de entradas y salidas de productos de bodegas|*| lsochoa 
 
 ### Épica 2: Gestión de compras y proveedores
 Número | Nombre Feature | Detalle| Responsable
