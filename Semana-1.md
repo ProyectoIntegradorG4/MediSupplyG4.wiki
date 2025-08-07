@@ -2,6 +2,8 @@
 
 ## Épicas y Features - MediSupply
 
+Componente Web
+
 ### Épica Web 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
@@ -13,6 +15,8 @@ Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
 F1 | || 
 F2 | || 
+
+Componente Móvil
 
 ### Épica mobile 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
