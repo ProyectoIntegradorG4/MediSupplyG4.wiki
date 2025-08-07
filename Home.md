@@ -1,6 +1,6 @@
 
-# MediSupply - Proyecto Integrador Grupo 4
-## Integrantes del Equipo
+# MediSupply - Proyecto Final MISW4501-202514
+## Integrantes del Grupo 4
 
 | Integrantes	| Nombres	| Apellidos	| Correo electrónico @uniandes.edu.co |
 |---|---|---|---|
