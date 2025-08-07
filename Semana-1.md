@@ -9,7 +9,7 @@ F2 | || lsochoa
 
 ### Epica Web 2: xxxxx
 Número HU| Nombre HU | Descripción | Responsable Detalle  | Responsable revisión
--- | -- | -- | -- |--
+-- | -- | -- | --
 HU003 | || | 
 HU004 | || | 
 
