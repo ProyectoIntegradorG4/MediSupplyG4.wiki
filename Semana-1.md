@@ -13,7 +13,7 @@ F2 | Control de productos en bodegas|* Registro de entradas y salidas de product
 F3 | Identificación de bodega para un determinado pedido|* Recomendación automática de bodegas óptimas para el cumplimiento de un pedido| lsochoa2023 
 F4 | Generación Rutas de entrega.|* Generación de rutas optimas de entrega para los vehículos.| lsochoa2023 
 F5 | Ubicación de camiones en tiempo real|* Actualizar la ubicación de cada camión de entrega en tiempo real.| lsochoa2023 
-F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de pedido <br> * Creación y/o visualizar novedades de entrega o devoluciones | lsochoa 
+F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de pedido <br> * Creación y/o visualizar novedades de entrega o devoluciones | lsochoa2023 
 
 
 ### Épica 2: Gestión de compras y proveedores
