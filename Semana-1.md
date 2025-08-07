@@ -19,7 +19,7 @@ F6 | Generación de estado de pedidos|* Creación y/o visualizar preparación de
 ### Épica 2: Gestión de compras y proveedores
 Número | Nombre Feature | Detalle| Responsable
 -- | -- | -- | --
-F1 | || lsochoa
+F1 | Registro de producto|* Registro individual y masivo de productos por parte de proveedores| lsochoa
 F2 | || lsochoa
 
 ### Épica 2: 
