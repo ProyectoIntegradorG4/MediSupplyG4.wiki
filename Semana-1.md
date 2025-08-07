@@ -2,25 +2,25 @@
 
 ## Épicas y Features asociados al proyecto
 
-### Epica Web 1: xxxxx
+### Épica Web 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
 F1 | || lsochoa 
 F2 | || lsochoa 
 
-### Epica Web 2: xxxxx
+### Épica Web 2: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
 F1 | || 
 F2 | || 
 
-### Epica mobile 1: xxxxx
+### Épica mobile 1: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
 F1 | || 
 F2 | || 
 
-### Epica mobile 2: xxxxx
+### Épica mobile 2: xxxxx
 Número | Nombre Feature | Descripción| Responsable
 -- | -- | -- | --
 F1 | || 
