@@ -44,6 +44,6 @@ F1 | ||
 F2 | || 
 
 
-## Acta de Constitución del proyecto
+## [Acta de Constitución del proyecto] (https://uniandes.sharepoint.com/:w:/s/2025proyectointegradosg4_uniandes/EcKs6uwNV-BMiFabUwigP6wBbQD-RyABXyRxnlSFJHGVzQ?e=tjRc23)
 ## [Tablero del proyecto](https://github.com/orgs/ProyectoIntegradorG4/projects/1)
 ## Video con evidencias en Voicethread
