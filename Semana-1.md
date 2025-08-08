@@ -35,12 +35,7 @@ F3 | Optimización de compras| * Generación de cantidad de productos a comprar 
 | F3 | Registro y seguimiento de pedidos | * Creación de órdenes de venta, asociando cliente, productos, cantidades y condiciones pactadas.<br>* Consulta de historial de pedidos por cliente, incluyendo entregas, devoluciones y rechazos.<br>* Registro de devoluciones y comentarios con evidencia visual (fotos/documentos adjuntos). | waponteg |
 | F4 | Consulta de reportes e informes de ventas | * Generación de reportes por producto, cliente, gerente de cuenta o región.<br>* Filtrado y exportación de información relevante.<br>* Panel ejecutivo con indicadores clave: ventas por período, cumplimiento de metas, identificación de clientes de alto potencial y productos más vendidos. | waponteg |
 | F5 | Asignación y gestión de gerentes de cuenta | * Asignar uno o más gerentes de cuenta a cada cliente institucional.<br>* Visualizar cartera de clientes y distribución geográfica de cada gerente.<br>* Permitir la re-asignación rápida en caso de movimientos internos. | waponteg |
-|F6	| Registro y gestión de vendedores| 	* Registro individual de vendedores, con datos personales, credenciales, territorio asignado, usuario y rol.
-<br>* Asociación del vendedor a sus metas/planes de venta.
-<br>* Edición y baja de vendedores.
-<br>* Consulta de desempeño individual.
-<br>* Gestión de vacaciones, permisos y cambios de zona.
-<br>* Módulo de recuperación de credenciales y control de acceso seguro. | waponteg |	
+|F6	| Registro y gestión de vendedores| 	* Registro individual de vendedores, con datos personales, credenciales, territorio asignado, usuario y rol.<br>* Asociación del vendedor a sus metas/planes de venta. <br>* Edición y baja de vendedores. <br>* Consulta de desempeño individual. <br>* Gestión de vacaciones, permisos y cambios de zona. <br>* Módulo de recuperación de credenciales y control de acceso seguro. | waponteg |	
 
 # Componente Móvil
 
