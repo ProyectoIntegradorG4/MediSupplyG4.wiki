@@ -22,12 +22,25 @@ Número | Nombre Feature | Detalle| Responsable
 F1 | Gestión y registro de producto médicos y dispositivos|* Registro individual y masivo de productos médicos y dispositivos por parte de proveedores <br> * Gestión de fichas técnicas, certificados sanitarios, condiciones de almacenamiento y tiempos de entrega por parte del proveedor.| lsochoa2023
 F2 | Consulta de historial de compras.|* Poder visualizar los productos comprados a los diferentes proveedores y países.| lsochoa2023
 F3 | Optimización de compras| * Generación de cantidad de productos a comprar de acuerdo al inventario, ventas proyectadas, estacionalidad y eventos sanitarios. |lsochoa2023
+| F4 | Gestión y validación de documentos regulatorios | * Almacenamiento y seguimiento de certificados, autorizaciones y documentos normativos exigidos en cada país y producto. <br> * Alertas automáticas previas a la expiración. | waponteg |
+| F5 | Comparación inteligente de proveedores | * Comparar proveedores por precio, condiciones técnicas, tiempo de entrega y cumplimiento histórico. <br> * Rankings y sugerencias automáticas para selección óptima. | waponteg |
+| F6 | Carga y edición masiva de condiciones contractuales | * Herramienta para actualizar en bloque precios, condiciones comerciales, plazos y observaciones contractuales. <br> * Registro auditable de todas las modificaciones. | waponteg |
+| F7 | Seguimiento de cumplimiento de pedidos a proveedores | * Registro y monitoreo de órdenes de compra emitidas a proveedores: fecha, productos, cantidades, condiciones y estado de cumplimiento.<br>* Alertas ante demoras, discrepancias o incumplimientos. | waponteg |
 
 ### Épica 3: Gestión de ventas y clientes
-Número | Nombre Feature | Detalle| Responsable
--- | -- | -- | --
-F1 | || 
-F2 | || 
+| Número | Nombre Feature | Detalle | Responsable |
+| :-- | :-- | :-- | :-- |
+| F1 | Registro y caracterización de clientes institucionales | * Permitir registro individual de instituciones (hospitales, clínicas, laboratorios, etc.) con validación automática de NIT.<br>* Caracterización avanzada: tipo de institución, ubicación, especialidad, nivel de atención, gerente de cuenta asignado.<br>* Generación automática de perfil de cliente para uso en ventas y segmentación. | waponteg |
+| F2 | Gestión de planes y metas de venta | * Definición de metas de venta por producto, zona, cliente o periodo de tiempo.<br>* Asociación de objetivos a cada gestor o gerente de cuenta.<br>* Visualización en tiempo real del avance contra la meta y alertas proactivas en caso de desvíos. | waponteg |
+| F3 | Registro y seguimiento de pedidos | * Creación de órdenes de venta, asociando cliente, productos, cantidades y condiciones pactadas.<br>* Consulta de historial de pedidos por cliente, incluyendo entregas, devoluciones y rechazos.<br>* Registro de devoluciones y comentarios con evidencia visual (fotos/documentos adjuntos). | waponteg |
+| F4 | Consulta de reportes e informes de ventas | * Generación de reportes por producto, cliente, gerente de cuenta o región.<br>* Filtrado y exportación de información relevante.<br>* Panel ejecutivo con indicadores clave: ventas por período, cumplimiento de metas, identificación de clientes de alto potencial y productos más vendidos. | waponteg |
+| F5 | Asignación y gestión de gerentes de cuenta | * Asignar uno o más gerentes de cuenta a cada cliente institucional.<br>* Visualizar cartera de clientes y distribución geográfica de cada gerente.<br>* Permitir la re-asignación rápida en caso de movimientos internos. | waponteg |
+|F6	| Registro y gestión de vendedores| 	* Registro individual de vendedores, con datos personales, credenciales, territorio asignado, usuario y rol.
+<br>* Asociación del vendedor a sus metas/planes de venta.
+<br>* Edición y baja de vendedores.
+<br>* Consulta de desempeño individual.
+<br>* Gestión de vacaciones, permisos y cambios de zona.
+<br>* Módulo de recuperación de credenciales y control de acceso seguro. | waponteg |	
 
 # Componente Móvil
 
