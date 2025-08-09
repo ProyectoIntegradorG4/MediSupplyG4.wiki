@@ -67,6 +67,6 @@ F1 | Autenticación de Usuarios | Los usuarios deben poder ingresar a la app con
 F2 | Registro de Usuarios Institucionales | Los usuarios institucionales deben estar en capacidad de darse de alta en la aplicación | juanrodriguez-uniandes
 
 
-## [Acta de Constitución del proyecto](https://uniandes.sharepoint.com/:w:/s/2025proyectointegradosg4_uniandes/EcKs6uwNV-BMiFabUwigP6wBbQD-RyABXyRxnlSFJHGVzQ?e=tjRc23)
+## [Acta de Constitución del proyecto](https://uniandes.sharepoint.com/:b:/s/2025proyectointegradosg4_uniandes/ET6rsfq3HZhHu0gYR9h2wekBL-8pwg2NVwOf4XQLJQ2LJg?e=UiY6Po)
 ## [Tablero del proyecto](https://github.com/orgs/ProyectoIntegradorG4/projects/1)
 ## Video con evidencias en Voicethread
