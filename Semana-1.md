@@ -69,4 +69,4 @@ F2 | Registro de Usuarios Institucionales | Los usuarios institucionales deben e
 
 ## [Acta de Constitución del proyecto](https://uniandes.sharepoint.com/:b:/s/2025proyectointegradosg4_uniandes/ET6rsfq3HZhHu0gYR9h2wekBL-8pwg2NVwOf4XQLJQ2LJg?e=UiY6Po)
 ## [Tablero del proyecto](https://github.com/orgs/ProyectoIntegradorG4/projects/1)
-## Video con evidencias en Voicethread
+## [Video con evidencias en Voicethread](https://voicethread.com/myvoice/thread/31295179/177015518)
