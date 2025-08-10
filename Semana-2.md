@@ -10,7 +10,8 @@
 1.2. Estimación <br> 
 1.3. Seguimiento y Reportes <br> 
 2. Gestión Clientes y Stakeholders<br> 
-2.2. Identificación de Stakeholders<br> 
+2.1. Identificación de Stakeholders<br> 
+2.1. Levantamiento de requisitos<br> 
 
 # 2. **Hoja de trabajo**
 
