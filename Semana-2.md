@@ -4,7 +4,7 @@
 <img width="1306" height="761" alt="EDT ARBOL" src="https://github.com/user-attachments/assets/ea001fb0-ef80-4726-963d-6e53c8e46daf" />
 
 ## **1.2. EDT formato tabular**
-
+**Proyecto MediSupply**
 # 2. **Hoja de trabajo**
 
 ## **2.1. Objetivos**
