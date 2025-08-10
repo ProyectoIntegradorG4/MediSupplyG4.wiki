@@ -6,7 +6,7 @@
 ## **1.2. EDT formato tabular**
 **Proyecto MediSupply**
 1. Gerencia del proyecto
-1.1. Planeación
+1.1. Planeación 
 1.2. Estimación
 1.3. Seguimiento y Reportes
 
