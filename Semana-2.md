@@ -13,7 +13,7 @@
 2.1. Identificación de Stakeholders<br> 
 2.1. Levantamiento de requisitos<br> 
 3. Adecuación Infraestructura<br> 
-
+3.1. Selección de plataforma en la nube<br> 
 # 2. **Hoja de trabajo**
 
 ## **2.1. Objetivos**
