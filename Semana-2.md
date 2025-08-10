@@ -12,3 +12,5 @@
 ## **2.3. Restricciones de tecnología**
 ## **2.4. Requisitos de calidad**
 ## **2.5. Backlog de arquitectura**
+
+# 3. **Documento de estrategia de pruebas**
