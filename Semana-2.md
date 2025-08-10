@@ -12,6 +12,7 @@
 2. Gestión Clientes y Stakeholders<br> 
 2.1. Identificación de Stakeholders<br> 
 2.1. Levantamiento de requisitos<br> 
+3. Adecuación Infraestructura<br> 
 
 # 2. **Hoja de trabajo**
 
