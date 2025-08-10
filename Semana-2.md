@@ -1,14 +1,14 @@
 # 1. **Documento del alcance**
 
-## **EDT formato árbol**
+## **1.1. EDT formato árbol**
 <img width="1306" height="761" alt="EDT ARBOL" src="https://github.com/user-attachments/assets/ea001fb0-ef80-4726-963d-6e53c8e46daf" />
 
-## **EDT formato tabular**
+## **1.2. EDT formato tabular**
 
 # 2. **Hoja de trabajo**
 
-## **Objetivos**
-## **Restricciones de negocio**
-## **Restricciones de tecnología**
-## **Requisitos de calidad**
-## **Backlog de arquitectura**
+## **2.1. Objetivos**
+## **2.2. Restricciones de negocio**
+## **2.3. Restricciones de tecnología**
+## **2.4. Requisitos de calidad**
+## **2.5. Backlog de arquitectura**
