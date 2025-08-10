@@ -9,6 +9,7 @@
 1.1. Planeación <br> 
 1.2. Estimación <br> 
 1.3. Seguimiento y Reportes <br> 
+2. Gestión Clientes y Stakeholders<br> 
 
 # 2. **Hoja de trabajo**
 
