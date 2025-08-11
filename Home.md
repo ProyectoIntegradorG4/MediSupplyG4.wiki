@@ -39,12 +39,3 @@ a instituciones de salud en América Latina.
 
 ### **Semana 8**
 - [Entrega Final y Cierre del Proyecto](Semana-8.md)
-
-## **Documentos Oficiales**
-- [Enunciado del Proyecto](DocumentosOficiales/MDs/Enunciado del Proyecto Final MISW4501-202514-Proyecto.md)
-- [Rúbricas del Proyecto](DocumentosOficiales/MDs/Rúbricas Proyecto 1 v5.md)
-- [Plantilla Acta de Constitución](DocumentosOficiales/MDs/Plantilla-Acta-de-Constitucion.md)
-
-## **Entregables**
-- [Guía de Video de Entrega](05-Entregables/01-Guia-Video-Entrega.md)
-- [Guión Video Showcase Semana 3](05-Entregables/Guion-Video-Showcase-Semana3.md)
