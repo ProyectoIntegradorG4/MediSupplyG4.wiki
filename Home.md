@@ -20,7 +20,7 @@ a instituciones de salud en América Latina.
 - [Épicas y Features del Proyecto](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-1)
 
 ### **Semana 2**
-- [Documento del Alcance y Arquitectura](Semana-2.md)
+- [Documento del Alcance y Arquitectura](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2)
 
 ### **Semana 3**
 - [Escenarios de Calidad y Historias de Usuario](Semana-3.md)
