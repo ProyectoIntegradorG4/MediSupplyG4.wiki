@@ -12,6 +12,7 @@ Facultad de Universidad de los Andes | Ingeniería Colombia
 Universidad de los Andes - Departamento de Sistemas y Computación
 
 
+[Enunciado del Proyecto Final MISW4501-202514-Proyecto.pdf](https://github.com/user-attachments/files/21708138/Enunciado.del.Proyecto.Final.MISW4501-202514-Proyecto.pdf)
 
 ---
 
