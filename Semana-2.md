@@ -29,11 +29,13 @@ graph LR
     B2 --> B21[1.2.1 Estimación de recursos humanos]
     B2 --> B22[1.2.2 Estimación de costos de desarrollo]
     B2 --> B23[1.2.3 Estimación de costos de infraestructura]
+    B2 --> B24[1.2.4 Estimación de Tiempos]
     
     %% Nivel 3 - Control y Seguimiento
     B3 --> B31[1.3.1 Reportes de progreso semanales]
     B3 --> B32[1.3.2 Control de cambios y desviaciones]
     B3 --> B33[1.3.3 Gestión de la calidad del proyecto]
+    B3 --> B34[1.3.4 Implementación de cambios]
     
     %% Nivel 3 - Gestión de Riesgos
     B4 --> B41[1.4.1 Identificación de riesgos técnicos]
@@ -190,10 +192,12 @@ graph LR
      - 1.2.1. Estimación de recursos humanos
      - 1.2.2. Estimación de costos de desarrollo
      - 1.2.3. Estimación de costos de infraestructura
+     - 1.2.4. Estimación de Tiempos
    - **1.3. Control y Seguimiento**
      - 1.3.1. Reportes de progreso semanales
      - 1.3.2. Control de cambios y desviaciones
      - 1.3.3. Gestión de la calidad del proyecto
+     - 1.3.4. Implementación de cambios
    - **1.4. Gestión de Riesgos**
      - 1.4.1. Identificación de riesgos técnicos
      - 1.4.2. Identificación de riesgos de negocio
