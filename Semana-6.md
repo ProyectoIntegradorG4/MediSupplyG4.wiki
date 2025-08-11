@@ -2,142 +2,125 @@
 
 ## **1. Avance de la ejecución de los experimentos de arquitectura sobre validación de ASR (30 puntos)**
 
-### **1.1. Avance en la ejecución de los experimentos para validación de ASR (15 puntos)**
+### **1.1. Avance en la ejecución de los experimentos que se realizaron para la validación de los ASR (15 puntos)**
 
-#### **Experimento 1: Validación de Rendimiento con CQRS**
-- **Estado**: En ejecución (75% completado)
-- **Actividades Realizadas**:
-  - Implementación de CQRS en servicios de inventario y pedidos
-  - Configuración de base de datos con índices optimizados
-  - Implementación de cache Redis para queries frecuentes
-- **Actividades Pendientes**:
-  - Ejecución de pruebas de carga finales
-  - Análisis de métricas de rendimiento
-  - Documentación de resultados
+#### **Experimento 1: [Nombre del experimento]**
+- **Estado**: [Estado del experimento]
+- **Actividades Realizadas**: [Lista de actividades realizadas]
+- **Actividades Pendientes**: [Lista de actividades pendientes]
 
-#### **Experimento 2: Validación de Escalabilidad Horizontal**
-- **Estado**: Completado (100%)
-- **Resultados Obtenidos**:
-  - Escalabilidad lineal hasta 5 instancias de aplicación
-  - Latencia constante independiente del número de instancias
-  - Throughput proporcional al número de instancias
-- **Métricas Clave**:
-  - Instancia única: 500 requests/segundo
-  - 5 instancias: 2500 requests/segundo
-  - Latencia promedio: 150ms
+#### **Experimento 2: [Nombre del experimento]**
+- **Estado**: [Estado del experimento]
+- **Resultados Obtenidos**: [Descripción de resultados]
+- **Métricas Clave**: [Lista de métricas clave]
 
-#### **Experimento 3: Validación de Consistencia con Saga Pattern**
-- **Estado**: En ejecución (60% completado)
-- **Actividades Realizadas**:
-  - Implementación de Saga para procesamiento de pedidos
-  - Configuración de Apache Kafka para comunicación entre servicios
-  - Implementación de lógica de compensación
-- **Actividades Pendientes**:
-  - Pruebas de fallos y recuperación
-  - Validación de consistencia en escenarios complejos
+#### **Experimento 3: [Nombre del experimento]**
+- **Estado**: [Estado del experimento]
+- **Actividades Realizadas**: [Lista de actividades realizadas]
+- **Actividades Pendientes**: [Lista de actividades pendientes]
 
-### **1.2. Avance del análisis de resultados y justificación de decisiones de diseño frente a los ASR (15 puntos)**
+### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**
 
-#### **ASR 1: Tiempo de respuesta < 3 segundos para operaciones críticas**
-- **Resultado del Experimento**: Con CQRS implementado, se logra tiempo de respuesta de 1.8 segundos
-- **Decisión de Diseño**: Confirmar implementación de CQRS como patrón principal
-- **Justificación**: Separación de comandos y queries permite optimización independiente de cada operación
-- **Acciones de Mejora**: Implementar cache adicional para queries más frecuentes
+#### **ASR 1: [Descripción del ASR]**
+- **Resultado del Experimento**: [Descripción del resultado]
+- **Decisión de Diseño**: [Descripción de la decisión]
+- **Justificación**: [Descripción de la justificación]
+- **Acciones de Mejora**: [Lista de acciones de mejora]
 
-#### **ASR 2: Disponibilidad del 99.5% durante horarios comerciales**
-- **Resultado del Experimento**: Sistema mantiene 99.7% de disponibilidad en pruebas
-- **Decisión de Diseño**: Confirmar estrategia de alta disponibilidad con balanceador de carga
-- **Justificación**: Múltiples instancias con health checks automáticos garantizan alta disponibilidad
-- **Acciones de Mejora**: Implementar monitoreo proactivo y alertas automáticas
+#### **ASR 2: [Descripción del ASR]**
+- **Resultado del Experimento**: [Descripción del resultado]
+- **Decisión de Diseño**: [Descripción de la decisión]
+- **Justificación**: [Descripción de la justificación]
+- **Acciones de Mejora**: [Lista de acciones de mejora]
 
-#### **ASR 3: Soporte para 1000 usuarios concurrentes**
-- **Resultado del Experimento**: Sistema maneja 1200 usuarios concurrentes sin degradación
-- **Decisión de Diseño**: Confirmar arquitectura de microservicios con escalado horizontal
-- **Justificación**: Escalabilidad lineal permite manejar picos de tráfico de manera eficiente
-- **Acciones de Mejora**: Implementar auto-scaling basado en métricas de CPU y memoria
+#### **ASR 3: [Descripción del ASR]**
+- **Resultado del Experimento**: [Descripción del resultado]
+- **Decisión de Diseño**: [Descripción de la decisión]
+- **Justificación**: [Descripción de la justificación]
+- **Acciones de Mejora**: [Lista de acciones de mejora]
 
 ## **2. Avances del prototipo versión web/móvil (40 puntos)**
 
 ### **2.1. Avance de la versión web que incluye navegación a la funcionalidad definida (15 puntos)**
 
 #### **Funcionalidades Implementadas**
-- **Dashboard Principal**: Vista general con métricas clave del negocio
-- **Gestión de Inventario**: CRUD completo de productos con búsqueda y filtros
-- **Gestión de Pedidos**: Creación, edición y seguimiento de pedidos
-- **Gestión de Clientes**: Registro y consulta de información de clientes
-- **Sistema de Reportes**: Generación de reportes básicos de ventas e inventario
+- **[Funcionalidad 1]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 2]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 3]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 4]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 5]**: [Descripción de la funcionalidad]
 
 #### **Navegación Implementada**
-- **Menú Principal**: Navegación entre módulos principales
-- **Breadcrumbs**: Indicadores de ubicación en la aplicación
-- **Búsqueda Global**: Búsqueda rápida de productos, clientes y pedidos
-- **Notificaciones**: Sistema de alertas para eventos importantes
+- **[Elemento de Navegación 1]**: [Descripción del elemento]
+- **[Elemento de Navegación 2]**: [Descripción del elemento]
+- **[Elemento de Navegación 3]**: [Descripción del elemento]
+- **[Elemento de Navegación 4]**: [Descripción del elemento]
 
 #### **Estado de Implementación**
-- **Frontend**: 80% completado
-- **Integración con APIs**: 70% completado
-- **Testing**: 60% completado
+- **Frontend**: [Porcentaje] completado
+- **Integración con APIs**: [Porcentaje] completado
+- **Testing**: [Porcentaje] completado
 
 ### **2.2. Avance de la versión móvil que incluye navegación sobre la funcionalidad definida (15 puntos)**
 
 #### **Funcionalidades Implementadas**
-- **Autenticación**: Login seguro con biometría opcional
-- **Consulta de Inventario**: Búsqueda de productos en tiempo real
-- **Gestión de Clientes**: Consulta de información básica de clientes
-- **Registro de Visitas**: Captura de visitas con geolocalización
-- **Creación de Pedidos**: Formulario simplificado para pedidos básicos
+- **[Funcionalidad 1]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 2]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 3]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 4]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 5]**: [Descripción de la funcionalidad]
 
 #### **Navegación Implementada**
-- **Tab Navigation**: Navegación entre secciones principales
-- **Stack Navigation**: Navegación jerárquica dentro de cada sección
-- **Drawer Navigation**: Menú lateral con opciones adicionales
-- **Deep Linking**: Navegación directa a funcionalidades específicas
+- **[Elemento de Navegación 1]**: [Descripción del elemento]
+- **[Elemento de Navegación 2]**: [Descripción del elemento]
+- **[Elemento de Navegación 3]**: [Descripción del elemento]
+- **[Elemento de Navegación 4]**: [Descripción del elemento]
 
 #### **Estado de Implementación**
-- **UI/UX**: 75% completado
-- **Funcionalidades Core**: 65% completado
-- **Integración con Backend**: 50% completado
+- **UI/UX**: [Porcentaje] completado
+- **Funcionalidades Core**: [Porcentaje] completado
+- **Integración con Backend**: [Porcentaje] completado
 
 ### **2.3. Implementación de condiciones de usabilidad (Accesibilidad, Localización, Internacionalización) (10 puntos)**
 
 #### **Accesibilidad (WCAG 2.1 AA)**
-- **Contraste de Colores**: Implementado con ratio mínimo de 4.5:1
-- **Navegación por Teclado**: Soporte completo para navegación sin mouse
-- **Lectores de Pantalla**: Etiquetas ARIA implementadas en componentes críticos
-- **Tamaño de Texto**: Soporte para zoom hasta 200% sin pérdida de funcionalidad
+- **[Aspecto de Accesibilidad 1]**: [Descripción de la implementación]
+- **[Aspecto de Accesibilidad 2]**: [Descripción de la implementación]
+- **[Aspecto de Accesibilidad 3]**: [Descripción de la implementación]
+- **[Aspecto de Accesibilidad 4]**: [Descripción de la implementación]
 
 #### **Localización**
-- **Multiidioma**: Implementado español, inglés y portugués
-- **Formatos de Fecha**: Adaptados según región (DD/MM/YYYY, MM/DD/YYYY)
-- **Formatos de Moneda**: Pesos colombianos, soles peruanos, dólares ecuatorianos
-- **Zonas Horarias**: Soporte para múltiples zonas horarias de América Latina
+- **[Aspecto de Localización 1]**: [Descripción de la implementación]
+- **[Aspecto de Localización 2]**: [Descripción de la implementación]
+- **[Aspecto de Localización 3]**: [Descripción de la implementación]
+- **[Aspecto de Localización 4]**: [Descripción de la implementación]
 
 #### **Internacionalización**
-- **Caracteres Especiales**: Soporte completo para acentos y caracteres latinos
-- **Dirección de Texto**: Soporte para idiomas LTR y RTL
-- **Pluralización**: Reglas de pluralización específicas por idioma
-- **Validaciones**: Mensajes de error en idioma local
+- **[Aspecto de Internacionalización 1]**: [Descripción de la implementación]
+- **[Aspecto de Internacionalización 2]**: [Descripción de la implementación]
+- **[Aspecto de Internacionalización 3]**: [Descripción de la implementación]
+- **[Aspecto de Internacionalización 4]**: [Descripción de la implementación]
 
 ## **3. Documento de arquitectura ajustado (10 Puntos)**
 
 ### **3.1. Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación**
-- **Ajuste 1**: Confirmar CQRS como patrón principal para operaciones de lectura/escritura
-- **Ajuste 2**: Implementar cache distribuido Redis para mejorar rendimiento
-- **Ajuste 3**: Confirmar arquitectura de microservicios con escalado horizontal
-- **Ajuste 4**: Implementar monitoreo proactivo con Prometheus y Grafana
-- **Ajuste 5**: Optimizar estrategia de replicación de base de datos
+- **Ajuste 1**: [Descripción del ajuste]
+- **Ajuste 2**: [Descripción del ajuste]
+- **Ajuste 3**: [Descripción del ajuste]
+- **Ajuste 4**: [Descripción del ajuste]
+- **Ajuste 5**: [Descripción del ajuste]
 
 ## **4. Plan de trabajo y tablero (10 puntos)**
-- [ ] Completar experimentos de arquitectura pendientes
-- [ ] Finalizar implementación de prototipos web y móvil
-- [ ] Implementar mejoras de usabilidad identificadas
-- [ ] Ejecutar pruebas de aceptación de usuario
-- [ ] Preparar documentación técnica final
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
 
 ## **5. Video con evidencias (10 puntos)**
-- [ ] Preparar video de 5-10 minutos
-- [ ] Mostrar ejecución de experimentos de arquitectura
-- [ ] Demostrar prototipos web y móvil funcionando
-- [ ] Presentar métricas de rendimiento y escalabilidad
-- [ ] Mostrar implementación de usabilidad
-- [ ] Evidenciar ajustes de arquitectura realizados
+- [ ] [Evidencia del video]
+- [ ] [Evidencia del video]
+- [ ] [Evidencia del video]
+- [ ] [Evidencia del video]
+- [ ] [Evidencia del video]
+- [ ] [Evidencia del video]

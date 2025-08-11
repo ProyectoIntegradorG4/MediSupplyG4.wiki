@@ -2,124 +2,114 @@
 
 ## **1. Hoja de trabajo escenarios de calidad (20 puntos)**
 
-### **1.1. Escenarios de calidad por requisito (20 puntos)**
+### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
-#### **Requisito 1: Tiempo de respuesta máximo de 3 segundos para operaciones críticas**
-- **Escenario 1**: Un vendedor consulta el inventario disponible en tiempo real durante una visita al cliente. El sistema debe responder en menos de 3 segundos para mostrar productos, cantidades y precios actualizados.
-- **Escenario 2**: Un cliente institucional crea un pedido urgente de medicamentos críticos. El sistema debe procesar la transacción y confirmar disponibilidad en menos de 3 segundos.
+#### **Requisito 1: [Nombre del requisito]**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 2: Disponibilidad del sistema del 99.5% durante horarios comerciales**
-- **Escenario 1**: Durante el horario comercial (8:00 AM - 6:00 PM), el sistema debe estar disponible para procesar pedidos, consultas de inventario y gestión de clientes sin interrupciones.
-- **Escenario 2**: En caso de mantenimiento programado, el sistema debe notificar con anticipación y programar la actividad en horarios de baja demanda.
+#### **Requisito 2: [Nombre del requisito]**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 3: Soporte para hasta 1000 usuarios concurrentes**
-- **Escenario 1**: Durante campañas de ventas masivas, 500 vendedores móviles y 500 clientes web deben poder acceder simultáneamente sin degradación del rendimiento.
-- **Escenario 2**: El sistema debe escalar automáticamente para manejar picos de tráfico durante eventos sanitarios o emergencias.
+#### **Requisito 3: [Nombre del requisito]**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA y multiidioma**
-- **Escenario 1**: Un usuario con discapacidad visual debe poder navegar por el sistema usando lectores de pantalla y navegación por teclado.
-- **Escenario 2**: Un cliente en México debe poder cambiar el idioma a español mexicano y ver precios en pesos mexicanos.
+#### **Requisito 4: [Nombre del requisito]**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
 
-## **2. Documento con historias de usuario (50 puntos)**
+## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
-### **2.1. Historias de usuario web y móvil para el proyecto (15 puntos)**
+### **2.1. Se incluyen las historias de usuario web y móvil para el proyecto (15 puntos)**
 
-#### **Componente Web - Gestión de Inventario**
-- **HU-W1**: Como gerente de inventario, quiero consultar el stock disponible en todas las bodegas para tomar decisiones de reposición.
-- **HU-W2**: Como operador de bodega, quiero registrar entradas y salidas de productos para mantener el inventario actualizado.
-- **HU-W3**: Como supervisor logístico, quiero generar reportes de movimientos de inventario para análisis de tendencias.
+#### **Componente Web**
+- **HU-W1**: [Historia de usuario web]
+- **HU-W2**: [Historia de usuario web]
+- **HU-W3**: [Historia de usuario web]
 
-#### **Componente Móvil - Fuerza Comercial**
-- **HU-M1**: Como vendedor, quiero consultar el inventario disponible en tiempo real durante visitas a clientes.
-- **HU-M2**: Como gerente de cuenta, quiero registrar visitas y observaciones clínicas con evidencia fotográfica.
-- **HU-M3**: Como representante de ventas, quiero crear pedidos directamente desde la aplicación móvil.
+#### **Componente Móvil**
+- **HU-M1**: [Historia de usuario móvil]
+- **HU-M2**: [Historia de usuario móvil]
+- **HU-M3**: [Historia de usuario móvil]
 
-### **2.2. Historias de arquitectura detalladas (15 puntos)**
+### **2.2. Se detallan las historias de arquitectura (15 puntos)**
 
 #### **Arquitectura de Seguridad**
-- **HU-A1**: Como sistema, debo implementar autenticación OAuth 2.0 con JWT para garantizar acceso seguro a las APIs.
-- **HU-A2**: Como sistema, debo implementar autorización basada en roles (RBAC) para controlar acceso a funcionalidades según el perfil del usuario.
-- **HU-A3**: Como sistema, debo encriptar datos sensibles en tránsito y en reposo para cumplir con regulaciones de protección de datos.
+- **HU-A1**: [Historia de arquitectura]
+- **HU-A2**: [Historia de arquitectura]
+- **HU-A3**: [Historia de arquitectura]
 
 #### **Arquitectura de Integración**
-- **HU-A4**: Como sistema, debo implementar un patrón de API Gateway para centralizar la gestión de requests y respuestas.
-- **HU-A5**: Como sistema, debo implementar un patrón de Circuit Breaker para manejar fallos en servicios externos de manera resiliente.
+- **HU-A4**: [Historia de arquitectura]
+- **HU-A5**: [Historia de arquitectura]
 
-### **2.3. Priorización de las historias según la importancia (10 puntos)**
+### **2.3. Se realiza la priorización de las historias según la importancia (10 puntos)**
 
 #### **Prioridad ALTA (Must Have)**
-- HU-W1, HU-W2, HU-M1, HU-M2, HU-A1, HU-A2
+- [Lista de historias de prioridad alta]
 
 #### **Prioridad MEDIA (Should Have)**
-- HU-W3, HU-M3, HU-A3, HU-A4
+- [Lista de historias de prioridad media]
 
 #### **Prioridad BAJA (Could Have)**
-- HU-A5
+- [Lista de historias de prioridad baja]
 
-### **2.4. Definición de capacidad del grupo en términos de puntos de historia por semana (10 puntos)**
-- **Capacidad del equipo**: 40 puntos de historia por semana
-- **Velocidad promedio**: 8 puntos por desarrollador por semana
+### **2.4. Se define la capacidad del grupo en términos de puntos de historia por semana (10 puntos)**
+- **Capacidad del equipo**: [Número] puntos de historia por semana
+- **Velocidad promedio**: [Número] puntos por desarrollador por semana
 - **Distribución por componente**:
-  - Web: 16 puntos/semana (2 desarrolladores)
-  - Móvil: 12 puntos/semana (2 desarrolladores)
-  - Backend: 12 puntos/semana (2 desarrolladores)
+  - Web: [Número] puntos/semana ([Número] desarrolladores)
+  - Móvil: [Número] puntos/semana ([Número] desarrolladores)
+  - Backend: [Número] puntos/semana ([Número] desarrolladores)
 
 ## **3. Documento de estrategia de pruebas (6 puntos)**
 
-### **3.1. Componentes a probar (2 puntos)**
-- **Frontend Web**: React.js con TypeScript, componentes UI, formularios, validaciones
-- **Aplicación Móvil**: React Native, navegación, sincronización de datos, funcionalidades offline
-- **Backend**: APIs REST, servicios de negocio, autenticación, autorización
+### **3.1. El documento incluye componentes a probar (2 puntos)**
+- **Frontend Web**: [Componentes a probar]
+- **Aplicación Móvil**: [Componentes a probar]
+- **Backend**: [Componentes a probar]
 
-### **3.2. Alcance de las pruebas (2 puntos)**
-- **Pruebas Unitarias**: Jest para JavaScript/TypeScript, JUnit para Java
-- **Pruebas de Integración**: Testing Library para React, Detox para React Native
-- **Pruebas de Sistema**: Cypress para web, Appium para móvil
+### **3.2. El documento incluye alcance de las pruebas (unitarias, módulo, integrales) (2 puntos)**
+- **Pruebas Unitarias**: [Herramientas y alcance]
+- **Pruebas de Integración**: [Herramientas y alcance]
+- **Pruebas de Sistema**: [Herramientas y alcance]
 
-### **3.3. Tipos de pruebas (2 puntos)**
-- **Pruebas Manuales**: Casos de uso, validación de UI/UX, pruebas exploratorias
-- **Pruebas Automáticas**: Unitarias, integración, regresión, E2E
-- **Pruebas de Rendimiento**: JMeter para APIs, Lighthouse para web
-- **Pruebas de Usabilidad**: Accesibilidad, experiencia de usuario, navegación
-- **Pruebas de Seguridad**: OWASP ZAP, análisis de vulnerabilidades
-- **Pruebas de Internacionalización**: Multiidioma, formatos locales, caracteres especiales
+### **3.3. El documento incluye tipos de pruebas (manuales, automáticas, rendimiento, usabilidad, seguridad, internacionalización) (2 puntos)**
+- **Pruebas Manuales**: [Tipos de pruebas manuales]
+- **Pruebas Automáticas**: [Tipos de pruebas automáticas]
+- **Pruebas de Rendimiento**: [Herramientas y alcance]
+- **Pruebas de Usabilidad**: [Tipos de pruebas de usabilidad]
+- **Pruebas de Seguridad**: [Herramientas y alcance]
+- **Pruebas de Internacionalización**: [Tipos de pruebas de internacionalización]
 
 ## **4. Definición de frameworks y ambientes (4 puntos)**
 
-### **4.1. Framework para pruebas (1 punto)**
-- **Jest**: Framework principal para pruebas unitarias y de integración
-- **Testing Library**: Para pruebas de componentes React
-- **Cypress**: Para pruebas E2E del componente web
-- **Detox**: Para pruebas E2E del componente móvil
+### **4.1. Se define el framework para pruebas (1 punto)**
+- **Framework de Pruebas**: [Nombre y descripción]
 
-### **4.2. Framework para el componente web (1 punto)**
-- **React.js 18** con TypeScript
-- **Next.js 14** para SSR y optimización
-- **Tailwind CSS** para estilos y responsive design
-- **React Query** para gestión de estado del servidor
+### **4.2. Se define el framework para el componente web, alineado con test e internacionalización (1 punto)**
+- **Framework Web**: [Nombre y descripción]
 
-### **4.3. Framework para el componente móvil (1 punto)**
-- **React Native 0.72** con TypeScript
-- **Expo SDK 49** para desarrollo y despliegue
-- **React Navigation 6** para navegación
-- **AsyncStorage** para almacenamiento local
+### **4.3. Se define el framework para el componente móvil, alineado con test e internacionalización (1 punto)**
+- **Framework Móvil**: [Nombre y descripción]
 
-### **4.4. Ambiente cloud para backend y herramientas para test (1 punto)**
-- **AWS**: EC2, RDS, S3, CloudFront, Route 53
-- **Herramientas de Test**: Postman, Newman, JMeter, OWASP ZAP
-- **CI/CD**: GitHub Actions, Docker, Kubernetes
+### **4.4. Se define el ambiente cloud para backend, herramientas para test (1 punto)**
+- **Ambiente Cloud**: [Plataforma y servicios]
+- **Herramientas de Test**: [Lista de herramientas]
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
-- [ ] Actualizar tablero Kanban con nuevas historias de usuario
-- [ ] Crear milestones para Semana 3
-- [ ] Asignar historias de arquitectura a desarrolladores senior
-- [ ] Configurar pipeline de CI/CD para pruebas automáticas
-- [ ] Establecer métricas de velocidad y calidad
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
+- [ ] [Tarea del plan de trabajo]
 
 ## **6. Showcase (10 puntos)**
-- [ ] Preparar video de 5-10 minutos
-- [ ] Mostrar escenarios de calidad definidos
-- [ ] Demostrar historias de usuario priorizadas
-- [ ] Presentar estrategia de pruebas refinada
-- [ ] Mostrar frameworks y ambientes seleccionados
-- [ ] Evidenciar actualización del plan de trabajo y tablero
+- [ ] [Evidencia del showcase]
+- [ ] [Evidencia del showcase]
+- [ ] [Evidencia del showcase]
+- [ ] [Evidencia del showcase]
+- [ ] [Evidencia del showcase]
+- [ ] [Evidencia del showcase]
