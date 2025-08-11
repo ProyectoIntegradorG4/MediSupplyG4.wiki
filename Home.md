@@ -17,25 +17,25 @@ a instituciones de salud en América Latina.
 ## **Documentación del Proyecto**
 
 ### **Semana 1**
-- [Épicas y Features del Proyecto](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-1)
+- [Épicas y Features del Proyecto](Semana-1)
 
 ### **Semana 2**
-- [Documento del Alcance y Arquitectura](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2)
+- [Documento del Alcance y Arquitectura](Semana-2)
 
 ### **Semana 3**
-- [Escenarios de Calidad y Historias de Usuario](Semana-3.md)
+- [Escenarios de Calidad y Historias de Usuario](Semana-3)
 
 ### **Semana 4**
-- [Modelos de Arquitectura y Patrones de Diseño](Semana-4.md)
+- [Modelos de Arquitectura y Patrones de Diseño](Semana-4)
 
 ### **Semana 5**
-- [Arquitectura Refinada y Experimentos Finales](Semana-5.md)
+- [Arquitectura Refinada y Experimentos Finales](Semana-5)
 
 ### **Semana 6**
-- [Ejecución de Experimentos y Prototipos](Semana-6.md)
+- [Ejecución de Experimentos y Prototipos](Semana-6)
 
 ### **Semana 7**
-- [Prototipo Final y Experimentación](Semana-7.md)
+- [Prototipo Final y Experimentación](Semana-7)
 
 ### **Semana 8**
-- [Entrega Final y Cierre del Proyecto](Semana-8.md)
+- [Entrega Final y Cierre del Proyecto](Semana-8)
