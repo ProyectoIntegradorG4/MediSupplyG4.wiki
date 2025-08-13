@@ -3,7 +3,8 @@
 ## **1. Documento del alcance (20 puntos)**
 
 ### **1.1. EDT formato árbol (10 puntos)**
-<img width="1306" height="761" alt="EDT ARBOL" src="https://github.com/user-attachments/assets/ea001fb0-ef80-4726-963d-6e53c8e46daf" />
+
+![EDT ARBO](https://github.com/user-attachments/assets/f63aad30-e945-44f9-9776-08bfa1cbeb14)
 
 ### **1.2. EDT formato mermaid**
 
