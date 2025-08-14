@@ -648,6 +648,425 @@ flowchart LR
 
 ```
 
+---
+---
+---
+
+## 6. Modelo de Contexto
+
+```mermaid
+graph TB
+    subgraph "MediSupply System"
+        A[Web Portal - React] 
+        B[Mobile App - React Native + Expo]
+        C[API Gateway - Flask]
+        D[Core Business Logic]
+        E[Data Layer - PostgreSQL]
+    end
+    
+    subgraph "External Systems"
+        F[Regulatory Authorities<br/>FDA, EMA, INVIMA]
+        G[Banking Platforms]
+        H[IoT Sensors<br/>Temperature, GPS]
+        I[3rd Party APIs]
+    end
+    
+    subgraph "Users"
+        J[Administrative Users]
+        K[Sales Force]
+        L[Warehouse Staff]
+        M[Customers]
+    end
+    
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    
+    F --> C
+    G --> C
+    H --> C
+    I --> C
+    
+    J --> A
+    K --> B
+    L --> A
+    M --> A
+    M --> B
+    
+    style A fill:#61dafb
+    style B fill:#61dafb
+    style C fill:#ff6b6b
+    style D fill:#4ecdc4
+    style E fill:#45b7d1
+    style F fill:#f7b731
+    style G fill:#f7b731
+    style H fill:#f7b731
+    style I fill:#f7b731
+    style J fill:#e8f5e8
+    style K fill:#e8f5e8
+    style L fill:#e8f5e8
+    style M fill:#e8f5e8
+```
+
+## 7. Modelo de Dominio
+
+```mermaid
+erDiagram
+    USER ||--o{ ROLE : has
+    USER ||--o{ ORDER : creates
+    USER ||--o{ INVENTORY_UPDATE : performs
+    
+    PRODUCT ||--o{ SUPPLIER : supplied_by
+    PRODUCT ||--o{ INVENTORY : stored_in
+    PRODUCT ||--o{ ORDER_ITEM : contains
+    PRODUCT ||--o{ CERTIFICATION : requires
+    
+    SUPPLIER ||--o{ CERTIFICATION : has
+    SUPPLIER ||--o{ PRODUCT : supplies
+    
+    CUSTOMER ||--o{ ORDER : places
+    CUSTOMER ||--o{ DELIVERY_ADDRESS : has
+    
+    ORDER ||--o{ ORDER_ITEM : contains
+    ORDER ||--o{ ROUTE : assigned_to
+    ORDER ||--o{ DELIVERY : generates
+    
+    INVENTORY ||--o{ WAREHOUSE : located_in
+    INVENTORY ||--o{ PRODUCT : stores
+    INVENTORY ||--o{ INVENTORY_UPDATE : tracks
+    
+    ROUTE ||--o{ DELIVERY : serves
+    ROUTE ||--o{ VEHICLE : uses
+    
+    WAREHOUSE ||--o{ INVENTORY : contains
+    WAREHOUSE ||--o{ LOCATION : has
+    
+    USER {
+        int id PK
+        string username
+        string email
+        string password_hash
+        datetime created_at
+        datetime last_login
+        boolean is_active
+    }
+    
+    ROLE {
+        int id PK
+        string name
+        string description
+        json permissions
+    }
+    
+    PRODUCT {
+        int id PK
+        string name
+        string description
+        string sku
+        string category
+        decimal price
+        int min_stock
+        int max_stock
+        boolean requires_cold_chain
+        int shelf_life_days
+    }
+    
+    SUPPLIER {
+        int id PK
+        string name
+        string contact_person
+        string email
+        string phone
+        string address
+        string country
+        boolean is_certified
+        datetime certification_expiry
+    }
+    
+    CUSTOMER {
+        int id PK
+        string name
+        string contact_person
+        string email
+        string phone
+        string address
+        string country
+        string customer_type
+        boolean is_active
+    }
+    
+    ORDER {
+        int id PK
+        int customer_id FK
+        int user_id FK
+        string order_number
+        datetime order_date
+        string status
+        decimal total_amount
+        string payment_status
+        datetime delivery_date
+    }
+    
+    INVENTORY {
+        int id PK
+        int product_id FK
+        int warehouse_id FK
+        int quantity
+        int reserved_quantity
+        datetime last_updated
+        string location_code
+        decimal temperature
+        datetime expiry_date
+    }
+    
+    ROUTE {
+        int id PK
+        int vehicle_id FK
+        string route_code
+        datetime departure_time
+        datetime estimated_arrival
+        string status
+        json waypoints
+        decimal total_distance
+    }
+```
+
+
+## 8. Modelo de Componentes
+
+```mermaid
+graph TB
+    subgraph "Presentation Layer"
+        A[Web Portal - React] 
+        B[Mobile App - React Native + Expo]
+        C[API Gateway - Flask]
+    end
+    
+    subgraph "Application Layer"
+        D[Authentication Service<br/>Flask + JWT]
+        E[Product Service<br/>Flask]
+        F[Inventory Service<br/>Flask]
+        G[Order Service<br/>Flask]
+        H[Route Service<br/>Flask]
+        I[Notification Service<br/>Flask]
+    end
+    
+    subgraph "Infrastructure Layer"
+        J[Database Service<br/>PostgreSQL]
+        K[Cache Service<br/>Redis]
+        L[Message Queue<br/>Celery + Redis]
+        M[File Storage<br/>AWS S3]
+        N[Monitoring Service<br/>CloudWatch]
+    end
+    
+    subgraph "External Integrations"
+        O[Regulatory APIs]
+        P[Payment Gateways]
+        Q[IoT Sensors]
+        R[Email/SMS Services]
+    end
+    
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+    C --> H
+    C --> I
+    
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+    
+    E --> K
+    F --> K
+    G --> K
+    
+    G --> L
+    H --> L
+    
+    G --> M
+    H --> M
+    
+    E --> O
+    G --> P
+    F --> Q
+    I --> R
+    
+    style A fill:#61dafb
+    style B fill:#61dafb
+    style C fill:#ff6b6b
+    style D fill:#4ecdc4
+    style E fill:#4ecdc4
+    style F fill:#4ecdc4
+    style G fill:#4ecdc4
+    style H fill:#4ecdc4
+    style I fill:#4ecdc4
+    style J fill:#45b7d1
+    style K fill:#f7b731
+    style L fill:#f7b731
+    style M fill:#ff6b6b
+    style N fill:#f7b731
+```
+
+## 9. Modelo de Despliegue
+
+```mermaid
+graph TB
+    subgraph "AWS Cloud Infrastructure"
+        subgraph "VPC - us-east-1"
+            subgraph "Public Subnets"
+                A[Application Load Balancer]
+                B[NAT Gateway]
+            end
+            
+            subgraph "Private Subnets"
+                C[ECS Fargate Cluster]
+                D[RDS PostgreSQL]
+                E[ElastiCache Redis]
+            end
+            
+            subgraph "Security Groups"
+                F[ALB Security Group]
+                G[ECS Security Group]
+                H[Database Security Group]
+            end
+        end
+        
+        I[S3 Bucket - File Storage]
+        J[CloudWatch - Monitoring]
+        K[Secrets Manager]
+    end
+    
+    subgraph "Docker Containers"
+        L[Flask Backend Container]
+        M[React Web Container]
+        N[React Native Expo Container]
+        O[PostgreSQL Container]
+        P[Redis Container]
+    end
+    
+    subgraph "CI/CD Pipeline"
+        Q[GitHub Repository]
+        R[GitHub Actions]
+        S[ECR - Container Registry]
+        T[ECS Deployment]
+    end
+    
+    A --> C
+    C --> L
+    C --> M
+    C --> N
+    L --> O
+    L --> P
+    
+    Q --> R
+    R --> S
+    S --> T
+    T --> C
+    
+    style A fill:#ff6b6b
+    style B fill:#f7b731
+    style C fill:#4ecdc4
+    style D fill:#45b7d1
+    style E fill:#f7b731
+    style F fill:#e8f5e8
+    style G fill:#e8f5e8
+    style H fill:#e8f5e8
+    style I fill:#61dafb
+    style J fill:#f7b731
+    style K fill:#e8f5e8
+    style L fill:#4ecdc4
+    style M fill:#61dafb
+    style N fill:#61dafb
+    style O fill:#45b7d1
+    style P fill:#f7b731
+    style Q fill:#333
+    style R fill:#f7b731
+    style S fill:#ff6b6b
+    style T fill:#4ecdc4
+```
+
+Arquitectura Tecnológica del Sistema
+
+```mermaid
+graph TB
+    subgraph "Frontend Layer"
+        A[Web Portal - React] 
+        B[Mobile App - React Native + Expo]
+    end
+    
+    subgraph "API Gateway Layer"
+        C[API Gateway - Flask]
+    end
+    
+    subgraph "Backend Services"
+        D[Authentication Service - Flask JWT]
+        E[Product Service - Flask]
+        F[Inventory Service - Flask]
+        G[Order Service - Flask]
+        H[Route Service - Flask]
+    end
+    
+    subgraph "Data Layer"
+        I[PostgreSQL - Main Database]
+        J[Redis - Cache Layer]
+        K[File Storage - AWS S3]
+    end
+    
+    subgraph "External Systems"
+        L[Regulatory APIs]
+        M[Payment Gateways]
+        N[IoT Sensors]
+    end
+    
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+    C --> H
+    
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    
+    E --> J
+    F --> J
+    G --> J
+    
+    G --> K
+    H --> K
+    
+    E --> L
+    G --> M
+    F --> N
+    
+    style A fill:#61dafb
+    style B fill:#61dafb
+    style C fill:#ff6b6b
+    style D fill:#4ecdc4
+    style E fill:#4ecdc4
+    style F fill:#4ecdc4
+    style G fill:#4ecdc4
+    style H fill:#4ecdc4
+    style I fill:#45b7d1
+    style J fill:#f7b731
+    style K fill:#ff6b6b
+```
+
+---
+---
+
+
 ## **5. Board del proyecto (10 puntos)**
 
 ### **5.1. Actualización del tablero del proyecto (10 puntos)**
