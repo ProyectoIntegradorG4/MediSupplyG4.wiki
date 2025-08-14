@@ -353,22 +353,78 @@ graph LR
 ## **4. Visión de arquitectura (20 puntos)**
 
 ### **4.1. Problema de negocio a resolver (1 punto)**
-- [ ] Definir el problema de negocio a resolver
+El cliente MediSupply presenta ineficiencias en la gestión de compras, inventarios y distribución en su operación multinacional, lo que ocasiona:
+- Falta de integración con inventarios reales y demanda proyectada, lo que conduce a sobreabastecimiento o
+desabastecimiento de productos clave. Descoordinación entre áreas de ventas y compras, generando compras
+tardías o mal dimensionadas.
+- Información incompleta sobre proveedores, lo que dificulta la comparación entre fabricantes y limita las
+opciones de negociación regional.
+- Pérdidas anuales cercanas a los USD $650.000 por vencimientos de medicamentos,productos sin rotación o
+rupturas en la cadena de frío.
+- Información incompleta sobre proveedores, lo que dificulta la comparación entre fabricantes y limita las
+opciones de negociación regional.
+- Duplicidad de compras de productos que ya existían en inventario.
+- Poca visibilidad del equipo comercial con el inventario actualizado.
+- Reprogramación constante de pedidos por falta de disponibilidad.
+- Nula visibilidad de alertas sanitarias, pronósticos epidemiológicos o eventos regionales que afecten la demanda.
+- Inexistencia de registro de información recolectada en campo como comentarios de médicos, patrones de uso y preferencias institucionales.
+- Pérdidas anuales de más de USD $400,000 por deterioro de productos sensibles a temperatura, asociados a
+fallas en la cadena de frío o tiempos excesivos de tránsito.
+- Ineficiencia y errores en la planeación de rutas de entrega.
+- Problemas con devoluciones por errores de surtido o condiciones no aceptables.
 
 ### **4.2. Objetivos de los stakeholders (1 punto)**
-- [ ] Definir los objetivos de los stakeholders
+- Incrementar los ingresos anuales en un 10% año a año durante los próximos 4 años.
+- Aumentar el número de clientes activos en un 5% anual
+- Incrementar el número de pedidos mensuales en un 12% anual.
 
 ### **4.3. Identificación de riesgos (2 puntos)**
-- [ ] Identificar riesgos técnicos
-- [ ] Identificar riesgos de negocio
+**Riesgos Técnicos:**
+- Gestión de datos distribuidos al usar una arquitectura no monolítica.
+- Latencias inter-país que afecten tiempos de respuesta.
+- Complejidad algorítmica de la generación de rutas de entrega.
+- Disponibilidad multiplataforma para dispositivos móviles.
+
+**Riesgos de negocio:**
+- Resistencia al cambio por parte de usuarios internos.
+- Dependencia de proveedores externos de mapas/IoT/pagos.
+- Cambios repentinos en regulaciones y reglamentaciones sanitarias.
+- Cambios repentinos en regulaciones y reglamentaciones tributarias.
+
 
 ### **4.4. Restricciones de negocio y tecnología (2 puntos)**
-- [ ] Describir restricciones de negocio
-- [ ] Describir restricciones de tecnología
+**Restricciones de negocio:**
+- Operación 7x24x365.
+- Cumplimiento de normativas sanitarias, tributarias y regulatorias por país.
+- Soporte de la operación en los cuatro países.
+
+**Restricciones de tecnología:**
+- Uso de infraestrcutura Cloud.
+- Uso de sharding geográfico.
+- Integración con hardware IoT existente.
+- Disponibilidad mínima 99.95% mensual.
+- Latencia máxima ≤1s en inventario y ≤5s en ruteo.
+- Escalabilidad horizontal de forma automática.
 
 ### **4.5. Esfuerzo estimado para construir la aplicación (2 puntos)**
-- [ ] Estimar esfuerzo de desarrollo
-- [ ] Estimar esfuerzo de implementación
+- **Esfuerzo de desarrollo:**  
+  - **Fase 1 – Diseño y pruebas de concepto (8 semanas)**  
+    - **Equipo:** 4 personas (arquitectos/desarrolladores senior)  
+    - **Actividades:** diseño de arquitectura, modelos C4, definición de patrones y stack tecnológico, implementación de POCs (latencia inventario ≤ 1s, ruteo ≤ 5s, tracking ≤ 500 ms, seguridad/auditoría), documentación y validación con stakeholders.  
+    - **Carga:** 4 personas × 8 semanas = **32 semanas-persona**.  
+  - **Fase 2 – Desarrollo de la primera versión (8 semanas)**  
+    - **Equipo:** 4 desarrolladores (incluye 1 con rol DevOps)  
+    - **Actividades:** implementación de funcionalidades clave en portal web y app móvil, integración con servicios externos (mock si aplica), configuración de infraestructura y CI/CD, pruebas funcionales/carga/seguridad, despliegue de MVP.  
+    - **Carga:** 4 personas × 8 semanas = **32 semanas-persona**.  
+  - **Subtotal desarrollo:** **64 semanas-persona** (~16 semanas calendario con trabajo paralelo).
+
+- **Esfuerzo de implementación:**  
+  - **Infraestructura y despliegue:** 2 DevOps × 4 semanas = **8 semanas-persona**.  
+  - **Capacitación y puesta en marcha:** 2 personas × 2 semanas = **4 semanas-persona**.  
+  - **Subtotal implementación:** **12 semanas-persona** (~1 mes calendario paralelo al cierre del desarrollo).
+
+**Total estimado:** 76 semanas-persona.
+
 
 ### **4.6. Modelo de contexto (3 puntos)**
 - [ ] Incluir modelo de contexto
