@@ -381,6 +381,9 @@ fallas en la cadena de frío o tiempos excesivos de tránsito.
 - Incrementar los ingresos anuales en un 10% año a año durante los próximos 4 años.
 - Aumentar el número de clientes activos en un 5% anual
 - Incrementar el número de pedidos mensuales en un 12% anual.
+- Mantener un nivel de satisfacción del cliente mayor o igual al 90%
+- Reducir en un 30% los pedidos rechazados, en menos de 2 años.
+- Reducir en un 60% las perdidas por vencimiento de productos, en un año.
 
 ### **4.3. Identificación de riesgos (2 puntos)**
 **Riesgos Técnicos:**
