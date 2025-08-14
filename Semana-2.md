@@ -381,8 +381,6 @@ fallas en la cadena de frío o tiempos excesivos de tránsito.
 - Incrementar los ingresos anuales en un 10% año a año durante los próximos 4 años.
 - Aumentar el número de clientes activos en un 5% anual
 - Incrementar el número de pedidos mensuales en un 12% anual.
-- Reducir en un 60% las perdidas por vencimiento de productos en un año.
-
 
 ### **4.3. Identificación de riesgos (2 puntos)**
 **Riesgos Técnicos:**
@@ -433,16 +431,222 @@ fallas en la cadena de frío o tiempos excesivos de tránsito.
 
 
 ### **4.6. Modelo de contexto (3 puntos)**
-- [ ] Incluir modelo de contexto
+```mermaid
+flowchart LR
+    %% Actores a la izquierda
+    A["Equipo de inventario"]:::actor
+    B["Clientes Institucionales"]:::actor
+    C["Fuerza de Campo / Ventas"]:::actor
+
+    %% Sistema en el centro
+    subgraph MediSupply["Sistema MediSupply"]
+        PW["Portal Web (Backoffice)"]
+        AM["Aplicación Móvil (Ventas / Clientes)"]
+    end
+
+    %% Terceros a la derecha
+    D["Bancos / Pasarelas de pago"]:::actor
+    E["Entidades regulatorias"]:::actor
+    F["Sensores IoT (GPS / Temperatura)"]:::actor
+    G["Servicios de mapas y optimización"]:::actor
+
+    %% Relaciones con etiquetas (sin duplicar flechas)
+    A -- "Envía info productos / recibe órdenes" --> PW
+    B -- "Pedidos / seguimiento" --> AM
+    C -- "Visitas / gestión clientes / pedidos" --> AM
+    PW -- "Procesa pagos" --> D
+    PW -- "Reportes regulatorios" --> E
+    MediSupply -- "Datos GPS y temperatura" --> F
+    MediSupply -- "Optimización de rutas" --> G
+
+    
+    %% Estilos generales para dark mode
+    classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+
+```
 
 ### **4.7. Modelo de dominio (3 puntos)**
-- [ ] Incluir modelo de dominio
+```mermaid
+classDiagram
+    class Producto {
+        +sku
+        +nombre
+        +categoria
+        +fechaVencimiento
+    }
 
+    class Proveedor {
+        +id
+        +nombre
+    }
+
+    class Inventario {
+        +idBodega
+        +cantidad
+        +ubicacion
+    }
+
+    class Pedido {
+        +id
+        +fecha
+        +estado
+        +ETA
+    }
+
+    class Ruta {
+        +id
+        +vehiculo
+    }
+
+    class Cliente {
+        +id
+        +nombre
+        +direccion
+    }
+
+    %% Relaciones
+    Producto "1" --> "N" Proveedor : es suministrado por
+    Inventario "1" --> "N" Producto : contiene
+    Pedido "1" --> "N" Producto : incluye
+    Pedido "1" --> "1" Cliente : solicitado por
+    Ruta "1" --> "N" Pedido : entrega
+
+
+```
 ### **4.8. Modelo de componentes (3 puntos)**
-- [ ] Incluir modelo de componentes
+```mermaid
+flowchart LR
+    %% Usuarios y apps
+    Compras["Compras / Abastecimiento"]:::actor --> WebApp
+    Logistica["Logística"]:::actor --> WebApp
+
+    Ventas["Fuerza de Campo / Ventas"]:::actor --> MobileApp
+    ClientesInst["Clientes Institucionales"]:::actor --> MobileApp
+
+    %% Apps -> API Gateway
+    WebApp --> APIGW["API Gateway"]
+    MobileApp --> APIGW
+
+    %% Servicios de dominio
+    subgraph Servicios["Servicios de Dominio"]
+        Cat["Catálogo"]
+        Compr["Compras"]
+        Inv["Inventario"]
+        Ord["Órdenes"]
+        Rut["Ruteo"]
+        Track["Tracking"]
+        CRM["CRM Ventas"]
+        Rec["Recomendador"]
+        Alertas["Alertas y Pronósticos"]
+        Int["Integraciones externas"]
+    end
+
+    %% API Gateway -> Servicios
+    APIGW --> Servicios
+
+    %% Actores externos
+    Proveedores["Proveedores"]:::actor
+    Bancos["Bancos / Pasarelas de pago"]:::actor
+    Reguladores["Entidades regulatorias"]:::actor
+    IoT["Sensores IoT (GPS / Temperatura)"]:::actor
+    Mapas["Servicios de mapas y optimización"]:::actor
+    Salud["Fuentes de datos sanitarios y epidemiológicos"]:::actor
+
+    %% Servicios -> Actores externos
+    Compr --> Proveedores
+    Int --> Bancos
+    Int --> Reguladores
+    Track --> IoT
+    Rut --> Mapas
+    Alertas --> Salud
+
+    %% Estilos generales para dark mode
+    classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+```
 
 ### **4.9. Modelo de despliegue (3 puntos)**
-- [ ] Incluir modelo de despliegue
+```mermaid
+flowchart LR
+    %% Estilos generales para dark mode
+    classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef note fill:#34495e,stroke:#ffffff,stroke-width:1px,color:#ecf0f1,font-size:10px;
+
+    %% Usuarios
+    subgraph Usuarios["Usuarios"]
+        Compras["Compras / Abastecimiento"]:::actor
+        Logistica["Logística"]:::actor
+        Ventas["Fuerza de Campo / Ventas"]:::actor
+        ClientesInst["Clientes Institucionales"]:::actor
+    end
+
+    %% Frontends
+    Compras --> WebBrowser["Navegador Web (HTTPS)"]:::actor
+    Logistica --> WebBrowser
+    Ventas --> MobileApp["App Móvil (iOS/Android)"]:::actor
+    ClientesInst --> MobileApp
+
+    %% Hosting
+    WebBrowser --> CDN["AWS CloudFront (CDN / Hosting Web)"]:::internal
+    MobileApp --> AppStores["App Store / Google Play"]:::external
+
+    %% API Gateway
+    CDN --> APIGW["AWS API Gateway"]:::gateway
+    AppStores --> APIGW
+
+    %% Backend cluster
+    subgraph Cluster["Backend en AWS EKS"]
+        Cat["Catálogo"]:::internal
+        Compr["Compras"]:::internal
+        Inv["Inventario"]:::internal
+        Ord["Órdenes"]:::internal
+        Rut["Ruteo"]:::internal
+        Track["Tracking"]:::internal
+        CRM["CRM Ventas"]:::internal
+        Rec["Recomendador"]:::internal
+        Alertas["Alertas y Pronósticos"]:::internal
+        Int["Integraciones externas"]:::internal
+    end
+
+    APIGW --> Cluster
+
+    %% Base de datos
+    Cluster --> DB["Amazon RDS PostgreSQL / MongoDB Atlas (Sharding geográfico)"]:::storage
+
+    %% Actores externos
+    Proveedores["Proveedores"]:::external
+    Bancos["Pasarelas de pago"]:::external
+    Reguladores["Entidades regulatorias"]:::external
+    IoT["Sensores IoT (HTTPS)"]:::external
+    Mapas["Servicios de mapas (REST APIs)"]:::external
+    Salud["Fuentes sanitarias y epidemiológicas (REST/JSON)"]:::external
+
+    %% Conexiones externas
+    Compr --> Proveedores
+    Int --> Bancos
+    Int --> Reguladores
+    Track --> IoT
+    Rut --> Mapas
+    Alertas --> Salud
+
+    %% Notas de decisiones tecnológicas
+    noteCloud[["Ambiente: AWS (CloudFront, API Gateway, EKS, RDS, S3)"]]:::note
+    noteProto[["Protocolos: HTTPS/REST, JSON para intercambio de datos"]]:::note
+    APIGW --- noteCloud
+    APIGW --- noteProto
+
+```
 
 ## **5. Board del proyecto (10 puntos)**
 
