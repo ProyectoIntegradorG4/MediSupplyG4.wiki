@@ -306,6 +306,7 @@ graph LR
 - Incrementar los ingresos anuales en un 10% año a año, durante los próximos 4 años.
 - Reducir en un 60% las perdidas por vencimiento de productos en un año.
 - Aumentar el número de clientes activos en un 5% en 4 años.
+- Incrementar el número de pedidos mensuales en un 12% anual en 4 años.
 
 ### **2.2. Restricciones de negocio (4 puntos)**
 - Presupuesto limitado para infraestructura cloud
