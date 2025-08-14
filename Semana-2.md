@@ -382,6 +382,7 @@ fallas en la cadena de frío o tiempos excesivos de tránsito.
 - Aumentar el número de clientes activos en un 5% anual
 - Incrementar el número de pedidos mensuales en un 12% anual.
 - Mantener un nivel de satisfacción del cliente mayo o igual al 90%
+- Reducir en un 30% los pedidos rechazados, en menos de 2 años.
 
 ### **4.3. Identificación de riesgos (2 puntos)**
 **Riesgos Técnicos:**
