@@ -303,10 +303,6 @@ graph LR
 - Implementar funcionalidades web y móvil para diferentes tipos de usuarios
 - Garantizar escalabilidad y alta disponibilidad del sistema
 - Cumplir con estándares de accesibilidad y multiidioma
-- Incrementar los ingresos anuales en un 10% año a año, durante los próximos 4 años.
-- Reducir en un 60% las perdidas por vencimiento de productos en un año.
-- Aumentar el número de clientes activos en un 5% en 4 años.
-- Incrementar el número de pedidos mensuales en un 12% anual en 4 años.
 
 ### **2.2. Restricciones de negocio (4 puntos)**
 - Presupuesto limitado para infraestructura cloud
@@ -385,6 +381,8 @@ fallas en la cadena de frío o tiempos excesivos de tránsito.
 - Incrementar los ingresos anuales en un 10% año a año durante los próximos 4 años.
 - Aumentar el número de clientes activos en un 5% anual
 - Incrementar el número de pedidos mensuales en un 12% anual.
+- Reducir en un 60% las perdidas por vencimiento de productos en un año.
+
 
 ### **4.3. Identificación de riesgos (2 puntos)**
 **Riesgos Técnicos:**
