@@ -128,7 +128,9 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 ## Enlaces de Referencia
 
 - [Acta de Constitución del proyecto](https://uniandes.sharepoint.com/:b:/s/2025proyectointegradosg4_uniandes/ET6rsfq3HZhHu0gYR9h2wekBL-8pwg2NVwOf4XQLJQ2LJg?e=UiY6Po)
-- [Tablero del proyecto](https://github.com/orgs/ProyectoIntegradorG4/projects/1)
+- [Tablero JIRA - Proyecto Integrador de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?groupBy=status&atlOrigin=eyJpIjoiZDM2MDAyNjM1Y2VhNDRmNmEyOThiNWY1MDY1OGRiZjciLCJwIjoiaiJ9)
+
+- [Tablero JIRA - Proyecto Integrador APP](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1?atlOrigin=eyJpIjoiNWY3YjViOGJkOTQ4NDYwZGI1OTgyNWI0MmZkZTk3ZDQiLCJwIjoiaiJ9)
 - [Video con evidencias en Voicethread](https://voicethread.com/myvoice/thread/31295179/177015518)
 
 ---

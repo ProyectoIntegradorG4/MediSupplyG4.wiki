@@ -7,12 +7,14 @@ a instituciones de salud en América Latina.
 
 ## Integrantes del Grupo 4
 
-| Integrantes	| Nombres	| Apellidos	| Correo electrónico @uniandes.edu.co |
-|---|---|---|---|
-| 1	| Juan Pablo	| Rodriguez Morales	| jp.rodriguezm@uniandes.edu.co| 
-| 2 |	Luz Stella | 	Ochoa Marin	| ls.ochoa@uniandes.edu.co|
-| 3 |	Julio César	| Forero Orjuela	| jc.foreroo1@uniandes.edu.co|
-| 4 |	Wilson	| Aponte García	| w.aponte@uniandes.edu.co|
+| Integrantes	| Nombres	| Apellidos	| Correo electrónico @uniandes.edu.co | Ususario Github |
+|---|---|---|---|---|
+| 1	| Juan Pablo	| Rodriguez Morales	| jp.rodriguezm@uniandes.edu.co| juanrodriguez-uniandes |
+| 2 |	Luz Stella | 	Ochoa Marin	| ls.ochoa@uniandes.edu.co| lsochoa2023 |
+| 3 |	Julio César	| Forero Orjuela	| jc.foreroo1@uniandes.edu.co| JulioCesarForero |
+| 4 |	Wilson	| Aponte García	| w.aponte@uniandes.edu.co| Waponteg |
+
+
 
 ## **Documentación del Proyecto**
 
@@ -39,3 +41,15 @@ a instituciones de salud en América Latina.
 
 ### **Semana 8**
 - [Entrega Final y Cierre del Proyecto](Semana-8)
+
+
+---
+
+
+## Links de interes 
+
+- [Repositorio de archivos](https://outlook.office365.com/groups/uniandes.onmicrosoft.com/2025proyectointegradosg4_uniandes/files)
+
+- [Tablero JIRA - Proyecto Integrador de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?groupBy=status&atlOrigin=eyJpIjoiZDM2MDAyNjM1Y2VhNDRmNmEyOThiNWY1MDY1OGRiZjciLCJwIjoiaiJ9)
+
+- [Tablero JIRA - Proyecto Integrador APP](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1?atlOrigin=eyJpIjoiNWY3YjViOGJkOTQ4NDYwZGI1OTgyNWI0MmZkZTk3ZDQiLCJwIjoiaiJ9)
