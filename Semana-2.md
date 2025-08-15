@@ -333,7 +333,7 @@ graph LR
 - Establecer estrategia de testing automatizado
 
 ## **3. Documento de estrategia de pruebas (20 puntos)**
-
+- **[📋 Estrategia de Pruebas (PDF)](https://proyectointegradorg4.github.io/MediSupplyG4/index.html)**
 ### **3.1. Componentes a probar (7 puntos)**
 - **Frontend Web**: React.js con TypeScript, componentes UI, formularios, validaciones
 - **Aplicación Móvil**: React Native, navegación, sincronización de datos, funcionalidades offline
