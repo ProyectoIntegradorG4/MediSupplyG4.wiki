@@ -1344,6 +1344,77 @@ graph TB
 ---
 ---
 
+## 10. Modelos Estrategia de pruebas  
+## 10.1 Modelo de arquitectura
+```mermaid
+flowchart TB
+ subgraph CAPA_PRESENTACION["🎨 CAPA DE PRESENTACIÓN"]
+        AppWeb["📱 App Web React<br>Frontend"]
+        AppMovilIOS["📱 App Móvil iOS<br>React Native"]
+        AppMovilAndroid["📱 App Móvil Android<br>React Native"]
+  end
+ subgraph CAPA_SERVICIOS["⚙️ CAPA MICROSERVICIOS"]
+        ServicioUsuarios["👤 Servicio Usuarios<br>Flask/JWT"]
+        ServicioInventarios["📦 Servicio Inventarios<br>Flask/SQL"]
+        ServicioPedidos["📋 Servicio Pedidos<br>Flask/API"]
+        ServicioLogistica["🚚 Servicio Logística<br>Flask/Maps"]
+        ServicioProveedores["🏢 Servicio Proveedores<br>Flask/API"]
+        ServicioClientes["🏥 Servicio Clientes<br>Flask/DB"]
+        ServicioReportes["📊 Servicio Reportes<br>Flask/BI"]
+        ServicioSeguridad["🔒 Servicio Seguridad<br>Flask/Auth"]
+  end
+ subgraph CAPA_DATOS["🗄️ CAPA DE DATOS"]
+        PostgreSQL["🐘 PostgreSQL<br>Base Datos Principal"]
+        Redis["⚡ Redis<br>Cache/Sesiones"]
+        Almacenamiento["📁 Almacenamiento<br>Archivos/Imágenes/Docs"]
+  end
+ subgraph INFRAESTRUCTURA["☁️ INFRA - CLOUD"]
+        Contenedores["🐳 Contenedores<br>Docker"]
+        AutoScaling["📈 Auto-Scaling<br>Load Balancer"]
+        Monitoreo["📈 Monitoreo<br>CloudWatch/Logs"]
+  end
+    AppWeb --> API_GATEWAY["🚪 API GATEWAY<br>Balanceador de Carga"]
+    AppMovilIOS --> API_GATEWAY
+    AppMovilAndroid --> API_GATEWAY
+    API_GATEWAY --> ServicioUsuarios & ServicioInventarios & ServicioPedidos & ServicioLogistica & ServicioProveedores & ServicioClientes & ServicioReportes & ServicioSeguridad
+    ServicioUsuarios --> PostgreSQL & Redis & Almacenamiento
+    ServicioInventarios --> PostgreSQL & Redis
+    ServicioPedidos --> PostgreSQL & Redis
+    ServicioLogistica --> PostgreSQL
+    ServicioProveedores --> PostgreSQL & Almacenamiento
+    ServicioClientes --> PostgreSQL & Almacenamiento
+    ServicioReportes --> PostgreSQL & Almacenamiento
+    ServicioSeguridad --> PostgreSQL
+    PostgreSQL -.-> Contenedores
+    Redis -.-> Contenedores
+    Almacenamiento -.-> Contenedores
+    Contenedores -.-> AutoScaling
+    AutoScaling -.-> Monitoreo
+
+     AppWeb:::presentacion
+     AppMovilIOS:::presentacion
+     AppMovilAndroid:::presentacion
+     ServicioUsuarios:::servicios
+     ServicioInventarios:::servicios
+     ServicioPedidos:::servicios
+     ServicioLogistica:::servicios
+     ServicioProveedores:::servicios
+     ServicioClientes:::servicios
+     ServicioReportes:::servicios
+     ServicioSeguridad:::servicios
+     PostgreSQL:::datos
+     Redis:::datos
+     Almacenamiento:::datos
+     Contenedores:::infra
+     AutoScaling:::infra
+     Monitoreo:::infra
+    classDef presentacion fill:#e1f5fe
+    classDef servicios fill:#f3e5f5
+    classDef datos fill:#e8f5e8
+    classDef infra fill:#fff3e0
+```
+
+
 
 ## **5. Board del proyecto (10 puntos)**
 
