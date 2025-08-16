@@ -1413,8 +1413,331 @@ flowchart TB
     classDef datos fill:#e8f5e8
     classDef infra fill:#fff3e0
 ```
+## 10.2 Diagrama de contexto
+```mermaid
+flowchart TB
+    %% Fila Superior
+    subgraph top[" "]
+        direction LR
+        Regulatorias[📋 Entidades<br/>Regulatorias]
+        Hospitales[🏥 Hospitales<br/>y Clínicas]
+        Proveedores[🏭 Proveedores<br/>Medicamentos]
+    end
+    
+    %% Fila Central con sistema
+    subgraph middle[" "]
+        direction LR
+        FuerzaVentas[👨‍💼 Fuerza<br/>de Ventas]
+        MediSupply((🎯 MEDISUPPLY<br/>PLATFORM))
+        Bancos[🏦 Sistemas<br/>Bancarios]
+    end
+    
+    %% Fila Inferior
+    subgraph bottom[" "]
+        direction LR
+        Logistica[🚚 Operadores<br/>Logísticos]
+        Administradores[👨‍💻 Administradores<br/>Sistema]
+        IoT[🌡️ Sensores<br/>IoT]
+    end
+    
+    %% Entidades adicionales en los lados
+    Mapas[🗺️ Servicios<br/>de Mapas]
+    
+    %% Conexiones más limpias
+    Regulatorias -.->|Normativas| MediSupply
+    Hospitales -.->|Pedidos| MediSupply
+    Proveedores -.->|Catálogos| MediSupply
+    
+    FuerzaVentas -.->|Visitas| MediSupply
+    MediSupply -.->|Rutas| FuerzaVentas
+    MediSupply -.->|Transacciones| Bancos
+    
+    Logistica -.->|Estados| MediSupply
+    Administradores -.->|Config| MediSupply
+    IoT -.->|Temperatura| MediSupply
+    
+    Mapas -.->|Coordenadas| MediSupply
+    MediSupply -.->|Geo Requests| Mapas
+    
+    %% Ocultar bordes de subgrafos
+    style top fill:none,stroke:none
+    style middle fill:none,stroke:none
+    style bottom fill:none,stroke:none
+    
+    %% Estilos
+    classDef sistema fill:#4CAF50,stroke:#2E7D32,stroke-width:4px,color:#fff
+    classDef entidades fill:#E3F2FD,stroke:#1976D2,stroke-width:2px
+    
+    class MediSupply sistema
+    class Regulatorias,Hospitales,Proveedores,FuerzaVentas,Bancos,Logistica,Administradores,IoT,Mapas entidades
+```
+## 10.3 Modelo de Gui
+```mermaid
+flowchart TB
+    LOGIN[🔐 LOGIN<br/>MFA + Roles]
+    
+    subgraph WEB[💻 APLICACIÓN WEB]
+        DASHBOARD_WEB[📊 Dashboard<br/>Resumen Ejecutivo]
+        PROVEEDORES[🏭 Gestión<br/>Proveedores]
+        INVENTARIOS[📦 Consulta<br/>Inventarios ≤1s]
+        PEDIDOS_WEB[📋 Gestión<br/>Pedidos]
+        RUTAS_WEB[🗺️ Optimización<br/>Rutas ≤3s]
+        REPORTES[📈 Reportes<br/>y Analytics]
+    end
+    
+    subgraph MOBILE_SALES[📱 MÓVIL - VENTAS]
+        DASHBOARD_SALES[👨‍💼 Dashboard<br/>Fuerza Ventas]
+        CLIENTES_MOBILE[🏥 Lista<br/>Clientes]
+        RUTAS_MOBILE[🗺️ Rutas<br/>Diarias]
+        VISITAS[📍 Registro<br/>Visitas + GPS]
+        PEDIDOS_MOBILE[📝 Crear<br/>Pedidos ≤2s]
+        CAMARA[📷 Captura<br/>Evidencia]
+    end
+    
+    subgraph MOBILE_CLIENT[📱 MÓVIL - CLIENTES]
+        REGISTRO[✍️ Registro<br/>Cliente ≤1s]
+        CATALOGO[💊 Catálogo<br/>Productos]
+        PEDIDOS_CLIENT[🛒 Crear<br/>Pedidos]
+        ESTADO_PEDIDOS[📊 Estado<br/>Pedidos ≤1s]
+        ENTREGAS[🚚 Seguimiento<br/>Entregas]
+    end
+    
+    %% Navegación principal
+    LOGIN --> DASHBOARD_WEB
+    LOGIN --> DASHBOARD_SALES  
+    LOGIN --> REGISTRO
+    
+    %% Flujos Web
+    DASHBOARD_WEB --> PROVEEDORES
+    DASHBOARD_WEB --> INVENTARIOS
+    DASHBOARD_WEB --> PEDIDOS_WEB
+    DASHBOARD_WEB --> RUTAS_WEB
+    DASHBOARD_WEB --> REPORTES
+    
+    INVENTARIOS --> PEDIDOS_WEB
+    PEDIDOS_WEB --> RUTAS_WEB
+    
+    %% Flujos Móvil Ventas
+    DASHBOARD_SALES --> CLIENTES_MOBILE
+    DASHBOARD_SALES --> RUTAS_MOBILE
+    RUTAS_MOBILE --> VISITAS
+    VISITAS --> PEDIDOS_MOBILE
+    VISITAS --> CAMARA
+    CLIENTES_MOBILE --> PEDIDOS_MOBILE
+    
+    %% Flujos Móvil Cliente
+    REGISTRO --> CATALOGO
+    CATALOGO --> PEDIDOS_CLIENT
+    PEDIDOS_CLIENT --> ESTADO_PEDIDOS
+    ESTADO_PEDIDOS --> ENTREGAS
+    
+    %% Estilos
+    classDef login fill:#ff6b6b,color:#fff
+    classDef web fill:#4ecdc4,color:#fff
+    classDef mobile_sales fill:#45b7d1,color:#fff
+    classDef mobile_client fill:#96ceb4,color:#fff
+    
+    class LOGIN login
+    class DASHBOARD_WEB,PROVEEDORES,INVENTARIOS,PEDIDOS_WEB,RUTAS_WEB,REPORTES web
+    class DASHBOARD_SALES,CLIENTES_MOBILE,RUTAS_MOBILE,VISITAS,PEDIDOS_MOBILE,CAMARA mobile_sales
+    class REGISTRO,CATALOGO,PEDIDOS_CLIENT,ESTADO_PEDIDOS,ENTREGAS mobile_client
+```
+## 10.4 Modelo de Datos - Entidad - Relacion
+```mermaid
+erDiagram
+    USUARIOS {
+        int usuario_id PK
+        string email UK
+        string nombre
+        enum rol
+        string pais
+        boolean activo
+        datetime ultimo_acceso
+    }
+    
+    CLIENTES {
+        int cliente_id PK
+        string nit UK
+        string razon_social
+        enum tipo_institucion
+        string especialidad_medica
+        json ubicacion_geo
+        string contacto_principal
+    }
+    
+    PROVEEDORES {
+        int proveedor_id PK
+        string nit UK
+        string nombre_comercial
+        json certificaciones
+        string pais_origen
+        float rating_calidad
+        boolean activo
+    }
+    
+    PRODUCTOS {
+        int producto_id PK
+        string codigo_interno UK
+        string codigo_invima
+        string nombre_comercial
+        string principio_activo
+        json condiciones_almacenamiento
+        date fecha_vencimiento
+        decimal precio_unitario
+        int proveedor_id FK
+    }
+    
+    INVENTARIOS {
+        int inventario_id PK
+        int producto_id FK
+        int bodega_id FK
+        int cantidad_disponible
+        int cantidad_reservada
+        string lote
+        string ubicacion_fisica
+        datetime ultima_actualizacion
+    }
+    
+    BODEGAS {
+        int bodega_id PK
+        string codigo UK
+        string nombre
+        json ubicacion_geo
+        string pais
+        boolean cadena_frio
+    }
+    
+    PEDIDOS {
+        int pedido_id PK
+        int cliente_id FK
+        int usuario_vendedor_id FK
+        enum estado
+        datetime fecha_creacion
+        date fecha_requerida
+        decimal valor_total
+        json coordenadas_entrega
+    }
+    
+    DETALLE_PEDIDOS {
+        int detalle_id PK
+        int pedido_id FK
+        int producto_id FK
+        int cantidad_solicitada
+        int cantidad_despachada
+        decimal precio_unitario
+        decimal subtotal
+    }
+    
+    RUTAS {
+        int ruta_id PK
+        int vehiculo_id FK
+        int conductor_id FK
+        datetime fecha_programada
+        json coordenadas_ruta
+        enum estado_ruta
+        int tiempo_estimado_minutos
+        datetime hora_inicio_real
+    }
+    
+    VEHICULOS {
+        int vehiculo_id PK
+        string placa UK
+        enum tipo_vehiculo
+        boolean cadena_frio
+        json ubicacion_actual
+        boolean activo
+    }
+    
+    DETALLE_RUTAS {
+        int detalle_ruta_id PK
+        int ruta_id FK
+        int pedido_id FK
+        int orden_entrega
+        datetime hora_estimada
+        datetime hora_real_entrega
+        enum estado_entrega
+    }
+    
+    TRANSACCIONES_AUDITORIA {
+        int transaccion_id PK
+        string tabla_afectada
+        int registro_id
+        json datos_anteriores
+        json datos_nuevos
+        int usuario_id FK
+        datetime timestamp
+        string ip_origen
+    }
 
+    %% Relaciones principales
+    USUARIOS ||--o{ PEDIDOS : "crea_pedido"
+    CLIENTES ||--o{ PEDIDOS : "solicita"
+    PROVEEDORES ||--o{ PRODUCTOS : "suministra"
+    PRODUCTOS ||--o{ INVENTARIOS : "almacenado_en"
+    PRODUCTOS ||--o{ DETALLE_PEDIDOS : "incluido_en"
+    BODEGAS ||--o{ INVENTARIOS : "contiene"
+    PEDIDOS ||--o{ DETALLE_PEDIDOS : "compuesto_por"
+    PEDIDOS ||--o{ DETALLE_RUTAS : "asignado_a"
+    RUTAS ||--o{ DETALLE_RUTAS : "incluye"
+    VEHICULOS ||--o{ RUTAS : "ejecuta"
+    USUARIOS ||--o{ TRANSACCIONES_AUDITORIA : "genera_auditoria"
 
+```
+## 10.4 Modelo de Datos - Relación Entidades
+
+```mermaid
+flowchart TB
+    subgraph CORE[📊 ENTIDADES CORE]
+        USUARIOS[👤 USUARIOS<br/>usuario_id PK<br/>email, nombre, rol<br/>pais, activo]
+        CLIENTES[🏥 CLIENTES<br/>cliente_id PK<br/>nit, razon_social<br/>tipo_institucion]
+        PROVEEDORES[🏭 PROVEEDORES<br/>proveedor_id PK<br/>nit, nombre_comercial<br/>certificaciones]
+        PRODUCTOS[💊 PRODUCTOS<br/>producto_id PK<br/>codigo_invima<br/>nombre_comercial]
+    end
+    
+    subgraph OPERACIONAL[⚙️ ENTIDADES OPERACIONALES]
+        INVENTARIOS[📦 INVENTARIOS<br/>inventario_id PK<br/>cantidad_disponible<br/>lote, ubicacion_fisica]
+        BODEGAS[🏢 BODEGAS<br/>bodega_id PK<br/>codigo, nombre<br/>ubicacion_geo]
+        PEDIDOS[📋 PEDIDOS<br/>pedido_id PK<br/>estado, fecha_creacion<br/>valor_total]
+        DETALLE_PEDIDOS[📝 DETALLE_PEDIDOS<br/>detalle_id PK<br/>cantidad_solicitada<br/>precio_unitario]
+    end
+    
+    subgraph LOGISTICA[🚚 ENTIDADES LOGÍSTICA]
+        RUTAS[🗺️ RUTAS<br/>ruta_id PK<br/>fecha_programada<br/>coordenadas_ruta]
+        VEHICULOS[🚛 VEHICULOS<br/>vehiculo_id PK<br/>placa, tipo_vehiculo<br/>cadena_frio]
+        DETALLE_RUTAS[📍 DETALLE_RUTAS<br/>detalle_ruta_id PK<br/>orden_entrega<br/>hora_estimada]
+    end
+    
+    subgraph AUDITORIA[🔍 AUDITORÍA]
+        TRANSACCIONES[📊 TRANSACCIONES_AUDITORIA<br/>transaccion_id PK<br/>tabla_afectada<br/>datos_anteriores]
+    end
+    
+    %% Relaciones principales
+    USUARIOS --> PEDIDOS
+    CLIENTES --> PEDIDOS
+    PROVEEDORES --> PRODUCTOS
+    PRODUCTOS --> INVENTARIOS
+    PRODUCTOS --> DETALLE_PEDIDOS
+    BODEGAS --> INVENTARIOS
+    PEDIDOS --> DETALLE_PEDIDOS
+    PEDIDOS --> DETALLE_RUTAS
+    RUTAS --> DETALLE_RUTAS
+    VEHICULOS --> RUTAS
+    USUARIOS --> TRANSACCIONES
+    
+    classDef core fill:#e3f2fd
+    classDef operacional fill:#f3e5f5
+    classDef logistica fill:#e8f5e8
+    classDef auditoria fill:#fff3e0
+    
+    class USUARIOS,CLIENTES,PROVEEDORES,PRODUCTOS core
+    class INVENTARIOS,BODEGAS,PEDIDOS,DETALLE_PEDIDOS operacional
+    class RUTAS,VEHICULOS,DETALLE_RUTAS logistica
+    class TRANSACCIONES auditoria
+
+```
+
+---
+---
 
 ## **5. Board del proyecto (10 puntos)**
 
