@@ -278,10 +278,10 @@ gantt
 
 | Integrante | Reuniones Sincrónicas | Trabajo Individual | Zona Horaria |
 |---|---|---|---|
-| Juan Pablo Rodriguez | Lun/Mié 8:00 PM + Sáb flexible | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
-| Luz Stella Ochoa | Lun/Mié 8:00 PM + Sáb flexible | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
-| Julio César Forero | Lun/Mié 8:00 PM + Sáb flexible | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
-| Wilson Aponte | Lun/Mié 8:00 PM + Sáb flexible | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
+| Juan Pablo Rodriguez | Lun/Mié 8:00 PM + Sáb flexible + Dom flexible (Entrega) | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
+| Luz Stella Ochoa | Lun/Mié 8:00 PM + Sáb flexible  + Dom flexible (Entrega) | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
+| Julio César Forero | Lun/Mié 8:00 PM + Sáb flexible  + Dom flexible (Entrega) | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
+| Wilson Aponte | Lun/Mié 8:00 PM + Sáb flexible  + Dom flexible (Entrega) | 8 horas distribuidas Mar/Jue/Vie | COT (UTC-5) |
 
 **Distribución Semanal**:
 - **4 horas sincrónicas**: 2h Lunes + 2h Miércoles
