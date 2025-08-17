@@ -696,49 +696,135 @@ flowchart LR
 El modelo de dominio representa las entidades principales del sistema MediSupply basado en los requerimientos del enunciado:
 
 ```mermaid
-classDiagram
-    class Producto {
-        +sku
-        +nombre
-        +categoria
-        +fechaVencimiento
+erDiagram
+    USER ||--o{ ROLE : has
+    USER ||--o{ ORDER : creates
+    USER ||--o{ INVENTORY_UPDATE : performs
+    USER }o..|| COUNTRY : belongs_to
+
+    PRODUCT ||--o{ SUPPLIER : supplied_by
+    PRODUCT ||--o{ INVENTORY : stored_in
+    PRODUCT ||--o{ ORDER_ITEM : contains
+    PRODUCT ||--o{ CERTIFICATION : requires
+    
+    SUPPLIER ||--o{ CERTIFICATION : has
+    SUPPLIER ||--o{ PRODUCT : supplies
+    SUPPLIER }o..|| COUNTRY : located_in
+    
+    CUSTOMER ||--o{ ORDER : places
+    CUSTOMER ||--o{ DELIVERY_ADDRESS : has
+    CUSTOMER }o..|| COUNTRY : belongs_to
+    
+    ORDER ||--o{ ORDER_ITEM : contains
+    ORDER ||--o{ ROUTE : assigned_to
+    ORDER ||--o{ DELIVERY : generates
+    ORDER }o..|| COUNTRY : issued_in
+    
+    INVENTORY ||--o{ WAREHOUSE : located_in
+    INVENTORY ||--o{ PRODUCT : stores
+    INVENTORY ||--o{ INVENTORY_UPDATE : tracks
+    INVENTORY }o..|| COUNTRY : managed_in
+    
+    ROUTE ||--o{ DELIVERY : serves
+    ROUTE ||--o{ VEHICLE : uses
+    ROUTE }o..|| COUNTRY : operates_in
+    
+    WAREHOUSE ||--o{ INVENTORY : contains
+    WAREHOUSE ||--o{ LOCATION : has
+
+    USER {
+        int id PK
+        string username
+        string email
+        string password_hash
+        datetime created_at
+        datetime last_login
+        boolean is_active
+    }
+    
+    ROLE {
+        int id PK
+        string name
+        string description
+        json permissions
+    }
+    
+    PRODUCT {
+        int id PK
+        string name
+        string description
+        string sku
+        string category
+        decimal price
+        int min_stock
+        int max_stock
+        boolean requires_cold_chain
+        int shelf_life_days
+    }
+    
+    SUPPLIER {
+        int id PK
+        string name
+        string contact_person
+        string email
+        string phone
+        string address
+        boolean is_certified
+        datetime certification_expiry
+    }
+    
+    CUSTOMER {
+        int id PK
+        string name
+        string contact_person
+        string email
+        string phone
+        string address
+        string customer_type
+        boolean is_active
+    }
+    
+    ORDER {
+        int id PK
+        int customer_id FK
+        int user_id FK
+        string order_number
+        datetime order_date
+        string status
+        decimal total_amount
+        string payment_status
+        datetime delivery_date
+    }
+    
+    INVENTORY {
+        int id PK
+        int product_id FK
+        int warehouse_id FK
+        int quantity
+        int reserved_quantity
+        datetime last_updated
+        string location_code
+        decimal temperature
+        datetime expiry_date
+    }
+    
+    ROUTE {
+        int id PK
+        int vehicle_id FK
+        string route_code
+        datetime departure_time
+        datetime estimated_arrival
+        string status
+        json waypoints
+        decimal total_distance
+    }
+    
+    COUNTRY {
+        int id PK
+        string name
+        string iso_code
     }
 
-    class Proveedor {
-        +id
-        +nombre
-    }
-
-    class Inventario {
-        +idBodega
-        +cantidad
-        +ubicacion
-    }
-
-    class Pedido {
-        +id
-        +fecha
-        +estado
-        +ETA
-    }
-
-    class Ruta {
-        +id
-        +vehiculo
-    }
-
-    class Cliente {
-        +id
-        +nombre
-        +direccion
-    }
-
-    %% Relaciones
-    Producto "1" --> "N" Proveedor : es suministrado por
-    Inventario "1" --> "N" Producto : contiene
-    Pedido "1" --> "N" Producto : incluye
-    Pedido "1" --> "1" Cliente : solicitado por
-    Ruta "1" --> "N" Pedido : entrega
 ```
 
 <!-- JUSTIFICACIÓN DEL MODELO DE DOMINIO -->
@@ -994,7 +1080,8 @@ erDiagram
     USER ||--o{ ROLE : has
     USER ||--o{ ORDER : creates
     USER ||--o{ INVENTORY_UPDATE : performs
-    
+    USER }o..|| COUNTRY : belongs_to
+
     PRODUCT ||--o{ SUPPLIER : supplied_by
     PRODUCT ||--o{ INVENTORY : stored_in
     PRODUCT ||--o{ ORDER_ITEM : contains
@@ -1002,24 +1089,29 @@ erDiagram
     
     SUPPLIER ||--o{ CERTIFICATION : has
     SUPPLIER ||--o{ PRODUCT : supplies
+    SUPPLIER }o..|| COUNTRY : located_in
     
     CUSTOMER ||--o{ ORDER : places
     CUSTOMER ||--o{ DELIVERY_ADDRESS : has
+    CUSTOMER }o..|| COUNTRY : belongs_to
     
     ORDER ||--o{ ORDER_ITEM : contains
     ORDER ||--o{ ROUTE : assigned_to
     ORDER ||--o{ DELIVERY : generates
+    ORDER }o..|| COUNTRY : issued_in
     
     INVENTORY ||--o{ WAREHOUSE : located_in
     INVENTORY ||--o{ PRODUCT : stores
     INVENTORY ||--o{ INVENTORY_UPDATE : tracks
+    INVENTORY }o..|| COUNTRY : managed_in
     
     ROUTE ||--o{ DELIVERY : serves
     ROUTE ||--o{ VEHICLE : uses
+    ROUTE }o..|| COUNTRY : operates_in
     
     WAREHOUSE ||--o{ INVENTORY : contains
     WAREHOUSE ||--o{ LOCATION : has
-    
+
     USER {
         int id PK
         string username
@@ -1057,7 +1149,6 @@ erDiagram
         string email
         string phone
         string address
-        string country
         boolean is_certified
         datetime certification_expiry
     }
@@ -1069,7 +1160,6 @@ erDiagram
         string email
         string phone
         string address
-        string country
         string customer_type
         boolean is_active
     }
@@ -1108,6 +1198,13 @@ erDiagram
         json waypoints
         decimal total_distance
     }
+    
+    COUNTRY {
+        int id PK
+        string name
+        string iso_code
+    }
+
 ```
 
 
