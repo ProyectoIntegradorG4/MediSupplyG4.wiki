@@ -651,15 +651,15 @@ flowchart LR
 
     %% Sistema en el centro - FUNCIONALIDADES MÍNIMAS OBLIGATORIAS
     subgraph MediSupply["Sistema MediSupply"]
-        PW["Portal Web (Backoffice)"]
-        AM["Aplicación Móvil (Ventas / Clientes)"]
+        PW["Portal Web (Backoffice)"]:::internal
+        AM["Aplicación Móvil (Ventas / Clientes)"]:::internal
     end
 
     %% Terceros a la derecha - INTEGRACIONES REQUERIDAS
-    D["Bancos / Pasarelas de pago"]:::actor
-    E["Entidades regulatorias"]:::actor
-    F["Sensores IoT (GPS / Temperatura)"]:::actor
-    G["Servicios de mapas y optimización"]:::actor
+    D["Bancos / Pasarelas de pago"]:::outscope
+    E["Entidades regulatorias"]:::external
+    F["Sensores IoT (GPS / Temperatura)"]:::outscope
+    G["Servicios de mapas y optimización"]:::external
 
     %% Relaciones con etiquetas (sin duplicar flechas)
     A -- "Envía info productos / recibe órdenes" --> PW
@@ -670,14 +670,18 @@ flowchart LR
     MediSupply -- "Datos GPS y temperatura" --> F
     MediSupply -- "Optimización de rutas" --> G
 
-    
     %% Estilos generales para dark mode
     classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef outscope fill:#555555,stroke:#ffffff,stroke-width:2px,color:#cccccc,stroke-dasharray: 5 5;
 ```
+
+- 🟦 **Actor**: usuarios humanos que interactúan con el sistema.  
+- 🟩 **Componente interno**: partes propias del sistema de servicios MediSupply.  
+- 🔘 **Actor externo**: sistemas o entidades externas con las que se integra la plataforma.  
+- ⚫ **Sombreado con línea discontinua**: elementos fuera del alcance de la versión del MVP.  
+
 
 <!-- JUSTIFICACIÓN DEL MODELO DE CONTEXTO -->
 **Actores del Sistema:**
@@ -840,6 +844,8 @@ erDiagram
 <!-- JUSTIFICACIÓN BASADA EN ENUNCIADO Y ACTA DE CONSTITUCIÓN -->
 El modelo de componentes representa la arquitectura modular del sistema MediSupply basada en los requerimientos del enunciado:
 
+El modelo de contexto representa la interacción entre el sistema MediSupply y sus actores externos, basado en los requerimientos del enunciado:
+
 ```mermaid
 flowchart LR
     %% Usuarios y apps - FUNCIONALIDADES MÍNIMAS OBLIGATORIAS
@@ -850,33 +856,33 @@ flowchart LR
     ClientesInst["Clientes Institucionales"]:::actor --> MobileApp
 
     %% Apps -> API Gateway
-    WebApp --> APIGW["API Gateway"]
+    WebApp --> APIGW["API Gateway"]:::gateway
     MobileApp --> APIGW
 
     %% Servicios de dominio - BASADOS EN ÉPICAS DE SEMANA 1
     subgraph Servicios["Servicios de Dominio"]
-        Cat["Catálogo"]
-        Compr["Compras"]
-        Inv["Inventario"]
-        Ord["Órdenes"]
-        Rut["Ruteo"]
-        Track["Tracking"]
-        CRM["CRM Ventas"]
-        Rec["Recomendador"]
-        Alertas["Alertas y Pronósticos"]
-        Int["Integraciones externas"]
+        Cat["Catálogo"]:::internal
+        Compr["Compras"]:::internal
+        Inv["Inventario"]:::internal
+        Ord["Órdenes"]:::internal
+        Rut["Ruteo"]:::internal
+        Track["Tracking"]:::internal
+        CRM["CRM Ventas"]:::internal
+        Rec["Recomendador"]:::internal
+        Alertas["Alertas y Pronósticos"]:::internal
+        Int["Integraciones externas"]:::internal
     end
 
     %% API Gateway -> Servicios
     APIGW --> Servicios
 
     %% Actores externos - INTEGRACIONES REQUERIDAS
-    Proveedores["Proveedores"]:::actor
-    Bancos["Bancos / Pasarelas de pago"]:::actor
-    Reguladores["Entidades regulatorias"]:::actor
-    IoT["Sensores IoT (GPS / Temperatura)"]:::actor
-    Mapas["Servicios de mapas y optimización"]:::actor
-    Salud["Fuentes de datos sanitarios y epidemiológicos"]:::actor
+    Proveedores["Proveedores"]:::external
+    Bancos["Bancos / Pasarelas de pago"]:::outscope
+    Reguladores["Entidades regulatorias"]:::external
+    IoT["Sensores IoT (GPS / Temperatura)"]:::outscope
+    Mapas["Servicios de mapas y optimización"]:::external
+    Salud["Fuentes de datos sanitarios y epidemiológicos"]:::external
 
     %% Servicios -> Actores externos
     Compr --> Proveedores
@@ -889,10 +895,16 @@ flowchart LR
     %% Estilos generales para dark mode
     classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef outscope fill:#555555,stroke:#ffffff,stroke-width:2px,color:#cccccc,stroke-dasharray: 5 5;
 ```
+
+- 🟦 **Actor**: usuarios que interactúan con la aplicación.  
+- 🟩 **Servicio de dominio interno**: funcionalidades propias del sistema.  
+- 🟧 **API Gateway**: punto único de entrada que conecta las aplicaciones con los servicios.  
+- 🔘 **Actor externo**: sistemas o entidades externas con las que se integra la plataforma.  
+- ⚫ **Sombreado con línea discontinua**: elementos no incluídos en la versión del MVP.  
 
 <!-- JUSTIFICACIÓN DEL MODELO DE COMPONENTES -->
 **Servicios de Dominio (Basados en Épicas de Semana 1):**
@@ -923,13 +935,16 @@ El modelo de despliegue representa la infraestructura cloud escalable requerida 
 flowchart LR
     %% Estilos generales para dark mode
     classDef actor fill:#2e86c1,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef client fill:#8e44ad,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef internal fill:#117a65,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef gateway fill:#d35400,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef external fill:#7f8c8d,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef platform fill:#16a085,stroke:#ffffff,stroke-width:1px,color:#ffffff;
+    classDef storage fill:#9b59b6,stroke:#ffffff,stroke-width:1px,color:#ffffff;
     classDef note fill:#34495e,stroke:#ffffff,stroke-width:1px,color:#ecf0f1,font-size:10px;
+    classDef outscope fill:#555555,stroke:#ffffff,stroke-width:2px,color:#cccccc,stroke-dasharray: 5 5;
 
-    %% Usuarios - FUNCIONALIDADES MÍNIMAS OBLIGATORIAS
+    %% Usuarios
     subgraph Usuarios["Usuarios"]
         Compras["Compras / Abastecimiento"]:::actor
         Logistica["Logística"]:::actor
@@ -937,21 +952,21 @@ flowchart LR
         ClientesInst["Clientes Institucionales"]:::actor
     end
 
-    %% Frontends - COMPONENTES WEB Y MÓVIL
-    Compras --> WebBrowser["Navegador Web (HTTPS)"]:::actor
+    %% Clientes (frontends)
+    Compras --> WebBrowser["Navegador Web"]:::client
     Logistica --> WebBrowser
-    Ventas --> MobileApp["App Móvil (iOS/Android)"]:::actor
+    Ventas --> MobileApp["App Móvil iOS/Android"]:::client
     ClientesInst --> MobileApp
 
-    %% Hosting - INFRAESTRUCTURA CLOUD REQUERIDA
-    WebBrowser --> CDN["AWS CloudFront (CDN / Hosting Web)"]:::internal
-    MobileApp --> AppStores["App Store / Google Play"]:::external
+    %% Plataformas externas
+    WebBrowser --> CDN["AWS CloudFront"]:::platform
+    MobileApp --> AppStores["App Store / Google Play"]:::platform
 
-    %% API Gateway - ARQUITECTURA MODULAR
+    %% API Gateway
     CDN --> APIGW["AWS API Gateway"]:::gateway
     AppStores --> APIGW
 
-    %% Backend cluster - SERVICIOS DE DOMINIO
+    %% Backend cluster
     subgraph Cluster["Backend en AWS EKS"]
         Cat["Catálogo"]:::internal
         Compr["Compras"]:::internal
@@ -970,13 +985,13 @@ flowchart LR
     %% Base de datos - SHARDING GEOGRÁFICO REQUERIDO
     Cluster --> DB["Amazon RDS PostgreSQL / MongoDB Atlas (Sharding geográfico)"]:::storage
 
-    %% Actores externos - INTEGRACIONES OBLIGATORIAS
+    %% Actores externos
     Proveedores["Proveedores"]:::external
-    Bancos["Pasarelas de pago"]:::external
+    Bancos["Pasarelas de pago"]:::outscope
     Reguladores["Entidades regulatorias"]:::external
-    IoT["Sensores IoT (HTTPS)"]:::external
-    Mapas["Servicios de mapas (REST APIs)"]:::external
-    Salud["Fuentes sanitarias y epidemiológicas (REST/JSON)"]:::external
+    IoT["Sensores IoT"]:::outscope
+    Mapas["Servicios de mapas"]:::external
+    Salud["Fuentes sanitarias y epidemiológicas"]:::external
 
     %% Conexiones externas
     Compr --> Proveedores
@@ -986,12 +1001,26 @@ flowchart LR
     Rut --> Mapas
     Alertas --> Salud
 
-    %% Notas de decisiones tecnológicas
-    noteCloud[["Ambiente: AWS (CloudFront, API Gateway, EKS, RDS, S3)"]]:::note
+    %% Notas
+    noteCloud[["Infraestructura: AWS (CloudFront, API Gateway, EKS, RDS, S3)"]]:::note
     noteProto[["Protocolos: HTTPS/REST, JSON para intercambio de datos"]]:::note
     APIGW --- noteCloud
     APIGW --- noteProto
+
 ```
+
+- 🟦 Actor: usuarios que interactúan con el sistema.  
+- 🟪 Cliente: aplicaciones cliente en arquitectura cliente-servidor.  
+- 🟩 Componente interno: servicios desplegados en AWS EKS.  
+- 🟧 API Gateway: punto único de entrada que conecta aplicaciones y servicios.  
+- 🟢 Plataforma: infraestructura externa de soporte.  
+- 🟪 Almacenamiento: bases de datos o repositorios de datos.  
+- 🔘 Actor externo: entidades o sistemas externos.  
+- ⚫ Sombreado con línea discontinua: elementos fuera de alcance en esta fase de MVP.  
+- 📝 Nota: decisiones o configuraciones tecnológicas relevantes.  
+
+
+
 
 <!-- JUSTIFICACIÓN DEL MODELO DE DESPLIEGUE -->
 **Infraestructura Cloud (Requerida por Enunciado):**
