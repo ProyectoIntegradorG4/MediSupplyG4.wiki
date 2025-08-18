@@ -431,13 +431,63 @@ graph LR
 **1. Aplicación Bajo Pruebas**
 
 **1.1 Nombre Aplicación:** MediSupply  
-**1.2 Versión:** v1.0 (MVP - Completa)  
+**1.2 Versión:** v1.0 (MVP - Completa) 
 
 **1.3 Descripción:**  
 
 MediSupply es una plataforma tecnológica integral compuesta por una aplicación web y una aplicación móvil, diseñada para optimizar la cadena de suministro de insumos médicos, medicamentos de alta complejidad y equipos biomédicos. La solución atiende a una empresa multinacional con presencia en Colombia, Perú, Ecuador y México, que distribuye productos a más de 2,000 instituciones de salud.  
 
 El sistema unifica los procesos de compras, inventarios, ventas y logística bajo una arquitectura modular de alta disponibilidad (7x24x365), soportando hasta 100 usuarios concurrentes por país y procesando hasta 400 pedidos por minuto en períodos de alta demanda. La plataforma integra módulos de seguridad avanzada, algoritmos de optimización de rutas, recomendación de productos y monitoreo en tiempo real de la cadena de frío.  Involucra un portal web(compras, inventarios, ventas, logísticas) y una app móvil(fuerza de ventas y clientes institucionales). 
+
+Funcionalidades Core: 
+
+Registro de proveedores y productos (individual y masivo) 
+
+Gestión de inventarios, bodegas y rutas logísticas. 
+
+Procesamiento de pedidos y cálculos de entregas 
+
+Registro de clientes institucionales y consultas en tiempo real 
+
+App móvil de fuerza de ventas : registro de visitas, pedidos, evidencias clínicas. 
+
+App móvil de clientes: autogestión  de pedidos, consultas de estados, devoluciones. 
+
+Diagrama de Arquitectura: 
+
+URL: https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2 
+
+ 
+
+Diagrama de Contexto: 
+
+URL: https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2 
+
+Modelo de Datos: 
+
+URL: https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2 
+
+Modelo de GUI: 
+
+URL: https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2 
+
+**2. Contexto de la estrategia de pruebas **
+ 
+**2.1 Objetivos: **
+
+* Validar funcionalidades críticas de la cadena de suministro médica y cumplimiento de tiempos de respuesta. 
+
+* Asegurar atributos de calidad: disponibilidad (99.95%), latencia (<2s), escalabilidad y seguridad. 
+
+* Verificar usabilidad de a GUI(iteración intuitiva en web y móvil) 
+
+* Confirmar consistencia visual(íconos, menús, botones, colores, fuentes) según estándares de diseño. 
+
+* Detectar defectos tempranos y reducir riesgos antes del despliegue en producción. 
+
+* Asegurar la integridad y disponibilidad del sistema bajo condiciones de alta carga y falla 
+
+ 
 ## **4. Visión de arquitectura (20 puntos)**
 
 ### **4.1. Problema de negocio a resolver (1 punto)**
