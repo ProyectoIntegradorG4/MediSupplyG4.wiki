@@ -427,6 +427,7 @@ graph LR
 
 ## **3. Documento de estrategia de pruebas (20 puntos)**
 - **[Estrategia de pruebas.pdf](https://github.com/user-attachments/files/21826400/Estrategia.de.pruebas.pdf)**
+
 **1. Aplicación Bajo Pruebas**
 
 **1.1 Nombre Aplicación:** MediSupply  
