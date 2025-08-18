@@ -471,9 +471,9 @@ Modelo de GUI:
 
 URL: https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Semana-2 
 
-**2. Contexto de la estrategia de pruebas **
+**2. Contexto de la estrategia de pruebas**
  
-**2.1 Objetivos: **
+**2.1 Objetivos:**
 
 * Validar funcionalidades críticas de la cadena de suministro médica y cumplimiento de tiempos de respuesta. 
 
