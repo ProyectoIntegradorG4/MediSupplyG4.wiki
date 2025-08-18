@@ -427,7 +427,16 @@ graph LR
 
 ## **3. Documento de estrategia de pruebas (20 puntos)**
 - **[Estrategia de pruebas.pdf](https://github.com/user-attachments/files/21826400/Estrategia.de.pruebas.pdf)**
+**1. Aplicación Bajo Pruebas**
 
+**1.1 Nombre Aplicación:** MediSupply  
+**1.2 Versión:** v1.0 (MVP - Completa)  
+
+**1.3 Descripción:**  
+
+MediSupply es una plataforma tecnológica integral compuesta por una aplicación web y una aplicación móvil, diseñada para optimizar la cadena de suministro de insumos médicos, medicamentos de alta complejidad y equipos biomédicos. La solución atiende a una empresa multinacional con presencia en Colombia, Perú, Ecuador y México, que distribuye productos a más de 2,000 instituciones de salud.  
+
+El sistema unifica los procesos de compras, inventarios, ventas y logística bajo una arquitectura modular de alta disponibilidad (7x24x365), soportando hasta 100 usuarios concurrentes por país y procesando hasta 400 pedidos por minuto en períodos de alta demanda. La plataforma integra módulos de seguridad avanzada, algoritmos de optimización de rutas, recomendación de productos y monitoreo en tiempo real de la cadena de frío.  Involucra un portal web(compras, inventarios, ventas, logísticas) y una app móvil(fuerza de ventas y clientes institucionales). 
 ## **4. Visión de arquitectura (20 puntos)**
 
 ### **4.1. Problema de negocio a resolver (1 punto)**
