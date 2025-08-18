@@ -87,17 +87,66 @@
 ## **4. Definición de frameworks y ambientes (4 puntos)**
 
 ### **4.1. Se define el framework para pruebas (1 punto)**
-- **Framework de Pruebas**: [Nombre y descripción]
+- **Framework de Pruebas:** Para asegurar eficiencia y control de costos, se selecciona un conjunto consolidado de herramientas que pueden ejecutarse principalmente en entornos locales. El framework base para el backend es **pytest**, que ofrece integración nativa con FastAPI para pruebas unitarias, de integración y funcionales. Para pruebas end-to-end en el frontend se emplea **Cypress** para la web y **Detox** para la aplicación móvil en React Native. Esta combinación permite una cobertura completa y adaptable a las diferentes capas del sistema, sin incurrir en costos adicionales por infraestructura externa.
 
 ### **4.2. Se define el framework para el componente web, alineado con test e internacionalización (1 punto)**
-- **Framework Web**: [Nombre y descripción]
+- **Framework Web:** Se opta por un stack moderno basado en **React 18** con **TypeScript** para garantizar tipado estricto y manejabilidad del código, lo que es fundamental ante la sensibilidad del dominio médico. Para la internacionalización se utiliza **react-i18next**, que permite administrar traducciones específicas para cada país objetivo (Colombia, Perú, Ecuador, México), incluyendo terminología regulatoria y formatos regionales de fecha y moneda.
+  **Componentes principales:**
+  - **React 18:** Aprovecha características concurrentes para una experiencia de usuario fluida y reactiva bajo cargas variables.
+  - **TypeScript:** Facilita la detección temprana de errores relacionados con datos clínicos o transaccionales sensibles.
+  - **react-i18next:** Soporta estrategias de internacionalización avanzadas adaptadas a la regulación médica regional.
+ - **Testing:** 
+  - **Jest** para pruebas unitarias de componentes React.
+  - **React Testing Library** para tests de comportamiento centrados en el usuario.
+  - **Cypress** para pruebas end-to-end del flujo crítico, garantizando cumplimiento de tiempos y funcionalidades.
+  - **MSW (Mock Service Worker)** para la simulación controlada de APIs durante pruebas y desarrollo.
+  - **axe-core** para pruebas automatizadas de accesibilidad.
 
 ### **4.3. Se define el framework para el componente móvil, alineado con test e internacionalización (1 punto)**
-- **Framework Móvil**: [Nombre y descripción]
+**Framework Móvil:** El desarrollo móvil se realiza con **React Native (versión 0.72)** bajo el flujo gestionado de **Expo**, que facilita la integración rápida de módulos nativos como cámara, geolocalización y notificaciones, esenciales para el monitoreo y la logística médica en terreno.
+
+**Componentes principales:**
+- **React Native 0.72:** Brinda soporte multiplataforma para iOS y Android con código compartido.
+- **Expo SDK:** Simplifica la gestión de dependencias y despliegues, acelerando el ciclo de desarrollo.
+- **react-i18next:** Permite una internacionalización coherente con el frontend web, sosteniendo terminologías médicas uniformes para cada país.
+- **AsyncStorage:** Soporta persistencia local para garantizar funcionamiento offline en entornos hospitalarios con conectividad irregular.
+- **React Navigation:** Implementa una navegación optimizada y accesible acorde a los flujos de trabajo de personal de salud.
+- **Testing:**
+  - **Jest** para pruebas unitarias de lógica y componentes.
+  - **Detox** para pruebas end-to-end en simuladores locales, cubriendo funcionalidades críticas como geolocalización y captura de evidencias mediante cámara.
 
 ### **4.4. Se define el ambiente cloud para backend, herramientas para test (1 punto)**
-- **Ambiente Cloud**: [Plataforma y servicios]
-- **Herramientas de Test**: [Lista de herramientas]
+- **Ambiente Cloud:** Se propone desplegar la plataforma backend en AWS con un esquema basado en servicios administrados que garantizan alta disponibilidad y escalabilidad, incluyendo:
+  - **Amazon ECS (Fargate):** Orquestación de contenedores para los microservicios desarrollados en FastAPI, permitiendo escalado automático y despliegue continuo.
+  - **Amazon RDS (PostgreSQL):** Base de datos relacional con configuración multi-AZ para resiliencia y performance.
+  - **Amazon ElastiCache (Redis):** Caché distribuida que mejora la latencia en consultas frecuentes, vital para operaciones en cadena de frío.
+  - **Amazon API Gateway:** Entrada unificada para las APIs, con capacidades integradas de seguridad, limitación de tráfico y monitoreo.
+
+- **Framework Backend:** Se selecciona Python con FastAPI para el desarrollo del backend, dada su capacidad para construir APIs RESTful de alto rendimiento con soporte nativo para programación asíncrona.
+  **Componentes principales:**
+  - **FastAPI:** Framework web ASGI de alto rendimiento, ideal para aplicaciones con alta concurrencia.
+  - **Pydantic:** Validación y serialización de datos para mantener la integridad y seguridad.
+  - **Uvicorn:** Servidor ASGI eficiente para correr la aplicación.
+  - **SQLAlchemy / Tortoise ORM:** ORM para manejo eficiente de bases de datos PostgreSQL.
+  - **Alembic:** Migraciones de esquema para mantener consistencia de la base de datos.
+  - **pytest:** Framework principal para pruebas unitarias, de integración y funcionales.
+  - **httpx:** Cliente HTTP asíncrono para pruebas de endpoints API.
+  - **pytest-cov:** Herramienta para reportes de cobertura.
+
+- **Herramientas de Test**: 
+  - **pytest:** Framework principal para todas las pruebas en backend, soportando testing unitario, integración y funcional con capacidades asincrónicas.
+  - **Jest:** Para pruebas unitarias de frontend web y móvil, permitiendo testing rápido y cobertura basada en JavaScript.
+  - **Cypress:** Motor principal de pruebas end-to-end para la aplicación web, ejecutándose localmente para control y eficiencia.
+  - **Detox:** Herramienta líder para pruebas automáticas end-to-end en React Native, versátil para ejecutar localmente en simuladores.
+  - **Postman:** Para pruebas de carga y estrés, permite ejecutar colecciones de pruebas de APIs y realizar pruebas de rendimiento.
+  - **OWASP ZAP (versión community):** Para análisis básico de seguridad DAST, ejecutable localmente para detectar vulnerabilidades comunes.
+  - **SonarQ:** Para análisis de seguridad y calidad del código en el backend, abarca análisis estático, calidad y vulnerabilidades, compatible con pipelines locales de CI/CD.
+  - **pytest-cov:** Herramienta para generación de informes de cobertura, asegurando el cumplimiento de los estándares de calidad.
+
+  **CICD y DevOps:**
+  - **GitHub Actions** con el fin de integrar las pruebas dentro del ciclo de desarrollo.
+  - **Docker** facilita la coherencia del ambiente de desarrollo, testing y producción, garantizando replicabilidad.
+  - **Docker Compose:** Para orquestar el ambiente de testing local que incluye el backend, bases de datos y servicios auxiliares.
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
 - [ ] [Tarea del plan de trabajo]
