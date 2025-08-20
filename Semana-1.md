@@ -21,6 +21,8 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 | F02 | Generación Rutas de entrega | Generación de rutas optimas de entrega para los vehículos | Alto | Alta | Sí | lsochoa2023 | JulioCesarForero |
 | F03 | Ubicación de camiones en tiempo real | Actualizar la ubicación de cada camión de entrega en tiempo real | Alto | Alta | No | lsochoa2023 | JulioCesarForero |
 | F06 | Generación de estado de pedidos | Creación y visualización de preparación de pedido, novedades de entrega o devoluciones | Alto | Media | No | lsochoa2023 | JulioCesarForero |
+| F06 | Registro de devoluciones y rechazos con evidencia | Debe permitir registrar evidencia fotográfica de entregas, devoluciones y rechazos. | Alto | Media | No | lsochoa2023 | 
+
 
 ### Épica 2: Gestión de compras y proveedores
 
