@@ -21,7 +21,7 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 | F02 | Generación Rutas de entrega | Generación de rutas optimas de entrega para los vehículos | Alto | Alta | Sí | lsochoa2023 | JulioCesarForero |
 | F03 | Ubicación de camiones en tiempo real | Actualizar la ubicación de cada camión de entrega en tiempo real | Alto | Alta | No | lsochoa2023 | JulioCesarForero |
 | F06 | Generación de estado de pedidos | Creación y visualización de preparación de pedido, novedades de entrega o devoluciones | Alto | Media | No | lsochoa2023 | JulioCesarForero |
-| F06 | Registro de devoluciones y rechazos con evidencia | Debe permitir registrar evidencia fotográfica de entregas, devoluciones y rechazos. | Alto | Media | No | lsochoa2023 | 
+| F07 | Registro de devoluciones y rechazos con evidencia | Debe permitir registrar evidencia fotográfica de entregas, devoluciones y rechazos. | Alto | Media | No | lsochoa2023 | 
 
 
 ### Épica 2: Gestión de compras y proveedores
@@ -46,6 +46,7 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 | F04 | Consulta de reportes e informes de ventas | Generación de reportes por producto, cliente, gerente de cuenta o región, filtrado y exportación de información relevante, panel ejecutivo con indicadores clave: ventas por período, cumplimiento de metas, identificación de clientes de alto potencial y productos más vendidos | Alto | Media | Sí | waponteg | JulioCesarForero |
 | F05 | Asignación y gestión de gerentes de cuenta | Asignar uno o más gerentes de cuenta a cada cliente institucional, visualizar cartera de clientes y distribución geográfica de cada gerente, permitir la re-asignación rápida en caso de movimientos internos | Medio | Media | No | waponteg | JulioCesarForero |
 | F06 | Registro y caracterización de clientes institucionales | Permitir registro individual de instituciones con validación automática de NIT, caracterización avanzada: tipo de institución, ubicación, especialidad, nivel de atención, gerente de cuenta asignado, generación automática de perfil de cliente para uso en ventas y segmentación | Alto | Media | No | waponteg | JulioCesarForero |
+| F07 | Gestión de devoluciones y no conformidades | Los clientes institucionales deben poder reportar no conformidades | Alto | Media | No | lsochoa2023 | |
 
 # Componente Móvil
 
