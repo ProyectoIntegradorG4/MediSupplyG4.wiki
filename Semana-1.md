@@ -94,7 +94,7 @@ Garantizar la disponibilidad y entrega a tiempo de los productos a los clientes,
 
 | Responsable | Número de Features | Épicas Asignadas | Features Mandatorias | Features Adicionales |
 |-------------|-------------------|------------------|---------------------|---------------------|
-| **lsochoa2023** | **6** | Épica 1: Gestión de inventario y logística | 3 | 3 |
+| **lsochoa2023** | **10** | Épica 1: Gestión de inventario y logística <br> Épica 2: Gestión de compras y proveedores| 4 | 6 |
 | **waponteg** | **7** | Épica 2: Gestión de compras y proveedores<br>Épica 3: Gestión de ventas y clientes | 4 | 3 |
 | **juanrodriguez-uniandes** | **11** | Épica 1 Móvil: Fuerza Comercial<br>Épica 2 Móvil: Clientes Institucionales<br>Épica 3 Móvil: Autenticación | 8 | 3 |
 | **JulioCesarForero** | **6** | Épica 4: Atributos de Calidad y Arquitectura | 6 | 0 |
