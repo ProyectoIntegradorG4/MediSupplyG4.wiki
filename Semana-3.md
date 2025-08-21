@@ -5,9 +5,9 @@
 ### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
 #### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
-- **Escenario 1**: **Como** usuario **cuando** solicito la generación de rutas de entrega para los vehículos **dado que**  se debe considerar restricciones de tipo de producto como cadenas de frio **quiero** que el sistema calcule la ruta optima automáticamente **para** garantizar entregas eficientes y seguras. **Esto debe suceder** en menos de 3 segundos y el 99% de las veces.
+- **Escenario 1**: **Como** usuario de MediSupply **cuando** solicito la generación de rutas de entrega para los vehículos **dado que**  se debe considerar restricciones de tipo de producto como cadenas de frio **quiero** que el sistema calcule la ruta optima automáticamente **para** garantizar entregas eficientes y seguras. **Esto debe suceder** en menos de 3 segundos y el 99% de las veces.
 
-- **Escenario 2**: [Descripción del escenario]
+- **Escenario 2**: **Como** usuario de MediSupply **cuando** realizo la carga de un catálogo **dado que** el sistema debe soportar registros individuales y masivos **quiero** que el sistema procese y registre la información de forma rápida **para** garantizar que los productos estén disponibles en el inventario. **Esto debe suceder** en menos de 3 segundos el 99% de las veces.
 
 #### **Requisito 2: Disponibilidad del 99.5% durante horarios comerciales (Luz)**
 - **Escenario 1**: [Descripción del escenario]
