@@ -4,19 +4,35 @@
 
 ### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
-#### **Requisito 1: [Nombre del requisito]**
+#### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 2: [Nombre del requisito]**
+#### **Requisito 2: Disponibilidad del 99.5% durante horarios comerciales (Luz)**
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 3: [Nombre del requisito]**
+#### **Requisito 3: Soporte para hasta 1000 usuarios concurrentes (Luz)**
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 4: [Nombre del requisito]**
+#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
+
+#### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Wil)**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
+
+#### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Wil)**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
+
+#### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo(Wil)**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
+
+#### **Requisito 8: Procesamiento de 100 pedidos por minuto(Wil)**
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
