@@ -6,6 +6,7 @@
 
 #### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
 - **Escenario 1**: **Como** usuario web **cuando** consulto la ubicación de un producto en bodega **dado que** el sistema opera de manera normal **quiero** que la respuesta del sistema sea eficiente **para** tener información en tiempo real sobre la disponibilidad. **Esto debe suceder** en menos de 3 segundos y el 95% de las veces.
+
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 2: Disponibilidad del 99.5% durante horarios comerciales (Luz)**
@@ -17,7 +18,8 @@
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
-- **Escenario 1**: [Descripción del escenario]
+- **Escenario 1**: **Como** usuario con movilidad reducida **Cuando** navego la aplicación usando solo el teclado **dado que** necesito acceder a formularios **quiero** que el foco sea visible  **para** completar mis tareas sin depender del mouse. **Esto debe suceder** aplicando los estándares de accesibilidad WCAG 2.1 AA.
+
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Wil)**
