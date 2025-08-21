@@ -5,7 +5,7 @@
 ### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
 #### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
-- **Escenario 1**: **Como** usuario **cuando** solicito la generación de rutas de entrega para los vehículos **dado que**  se debe considerar restricciones de tipo de producto como cadenas de frio **quiero** que el sistema calcule la ruta optima automáticamente **para** garantizar entregas eficientes y seguras. **Esto debe suceder** en menos de 3 segundos y el 95% de las veces.
+- **Escenario 1**: **Como** usuario **cuando** solicito la generación de rutas de entrega para los vehículos **dado que**  se debe considerar restricciones de tipo de producto como cadenas de frio **quiero** que el sistema calcule la ruta optima automáticamente **para** garantizar entregas eficientes y seguras. **Esto debe suceder** en menos de 3 segundos y el 99% de las veces.
 
 - **Escenario 2**: [Descripción del escenario]
 
