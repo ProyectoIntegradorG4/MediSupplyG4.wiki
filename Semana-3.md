@@ -13,8 +13,8 @@
 - **Escenario 1**: **Como** gerente de cuenta **cuando** ingreso al sistema en horario comercial **dado que** el servicio debe estar en línea durante la jornada laboral **quiero** poder ingresar sin interrupciones ni fallos **para** poder gestionar mis pedidos. **Esto debe suceder** con una disponibilidad mínima del 99.95%
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 3: Soporte para hasta 1000 usuarios concurrentes (Luz)**
-- **Escenario 1**: [Descripción del escenario]
+#### **Requisito 3: Soporte para hasta 100 usuarios concurrentes (Luz)**
+- **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos.
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
