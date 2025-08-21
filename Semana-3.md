@@ -14,7 +14,7 @@
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 3: Soporte para hasta 100 usuarios concurrentes (Luz)**
-- **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos el 99.95% de las veces.
+- **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos el 99% de las veces.
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
