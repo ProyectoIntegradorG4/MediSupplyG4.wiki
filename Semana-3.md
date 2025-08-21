@@ -5,7 +5,7 @@
 ### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
 #### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
-- **Escenario 1**: **Como** usuario web **cuando** consulto la ubicación de un producto en bodega **dado que** el sistema opera de manera normal **quiero** que la respuesta del sistema sea eficiente **para** garantizar la respuesta en menos de 3 segundo. **Esto debe suceder** el 95% de las veces.
+- **Escenario 1**: **Como** usuario web **cuando** consulto la ubicación de un producto en bodega **dado que** el sistema opera de manera normal **quiero** que la respuesta del sistema sea eficiente **para** tener información en tiempo real sobre la disponibilidad. **Esto debe suceder** en menos de 3 segundos y el 95% de las veces.
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 2: Disponibilidad del 99.5% durante horarios comerciales (Luz)**
