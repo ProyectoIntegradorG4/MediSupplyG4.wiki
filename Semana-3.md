@@ -10,7 +10,7 @@
 - **Escenario 2**: **Como** usuario de MediSupply **cuando** realizo la carga de un catálogo **dado que** el sistema debe soportar registros individuales y masivos **quiero** que el sistema procese y registre la información de forma rápida **para** garantizar que los productos estén disponibles en el inventario. **Esto debe suceder** en menos de 3 segundos el 99% de las veces.
 
 #### **Requisito 2: Disponibilidad del 99.5% durante horarios comerciales (Luz)**
-- **Escenario 1**: **Como** gerente de cuenta **cuando** ingreso al sistema en horario comercial **dado que** el servicio debe estar en línea durante la jornada laboral **quiero** poder ingresar sin interrupciones ni fallos **para** poder cumplir con mis actividades comerciales. **Esto debe suceder** con una disponibilidad mínima del 99.95%
+- **Escenario 1**: **Como** gerente de cuenta **cuando** ingreso al sistema en horario comercial **dado que** el servicio debe estar en línea durante la jornada laboral **quiero** poder ingresar sin interrupciones ni fallos **para** poder gestionar mis pedidos. **Esto debe suceder** con una disponibilidad mínima del 99.95%
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 3: Soporte para hasta 1000 usuarios concurrentes (Luz)**
