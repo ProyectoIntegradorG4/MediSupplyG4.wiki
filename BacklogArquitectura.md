@@ -141,6 +141,8 @@ Respuestas críticas del sistema deben cumplir tiempos estrictos para operacione
 - Generación de rutas óptimas: ≤3 segundos
 - Actualización de ubicación de camiones: ≤500 milisegundos
 - Procesamiento de pedidos: ≤2 segundos
+- Consulta de estado de pedido por parte del cliente: ≤1 segundos
+- Registro y carga inicial de datos: ≤1 segundos
 
 #### Casos de Prueba Arquitectónica
 ```
