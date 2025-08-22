@@ -6,7 +6,7 @@
 **Rúbrica**: Semana 2 y 3 - Ítem Historias de Usuario - Cubierto por: HU Móvil + HU Web/Backend  
 **Revisado por**: 
 
-## 0. Funcionalidades Mínimas Obligatorias (NO NEGOCIABLES)
+## 1. Funcionalidades Mínimas Obligatorias (NO NEGOCIABLES)
 
 **Según Acta de Constitución y Enunciado del Proyecto, se deben implementar MÍNIMO:**
 
@@ -40,7 +40,7 @@
 
 **TOTAL: 14 FUNCIONALIDADES MÍNIMAS + 6 ATRIBUTOS = 20 ELEMENTOS OBLIGATORIOS**
 
-## 1. Definición de Roles de Usuario
+## 2. Definición de Roles de Usuario
 
 ```mermaid
 graph TD
@@ -89,7 +89,7 @@ graph TD
 - **Cliente Institucional**: 4 funcionalidades móviles obligatorias
 - **Auditor Regulatorio**: 6 atributos de calidad obligatorios
 
-## 2. Historias de Usuario - Componente Móvil
+## 3. Historias de Usuario - Componente Móvil
 
 ### HU-MOV-001: Consulta de Clientes (OBLIGATORIA)
 **Como** Gerente de Cuenta  
@@ -582,7 +582,7 @@ Feature: Consulta de Entregas Programadas
 **Épica**: EP-002 (Gestión de Clientes Institucionales)  
 **Feature**: F03 (Seguimiento de Entregas)
 
-## 3. Historias de Usuario - Componente Web
+## 4. Historias de Usuario - Componente Web
 
 ### HU-WEB-001: Registro de Proveedores y Carga de Productos (OBLIGATORIA)
 **Como** Administrador de Compras  
@@ -1384,7 +1384,7 @@ Feature: Tácticas de Optimización de Latencia
 
 **NOTA CRÍTICA**: Estas 23 historias son OBLIGATORIAS según el Acta de Constitución. No se puede reducir el alcance sin incumplir los compromisos del proyecto.
 
-## 6. Definition of Ready (DoR) Global
+## 5. Definition of Ready (DoR) Global
 
 - [ ] Historia escrita en formato estándar (Como... Quiero... Para...)
 - [ ] Criterios de aceptación en formato Gherkin
@@ -1395,7 +1395,7 @@ Feature: Tácticas de Optimización de Latencia
 - [ ] APIs necesarias documentadas
 - [ ] Criterios de prueba definidos
 
-## 7. Definition of Done (DoD) Global
+## 6. Definition of Done (DoD) Global
 
 - [ ] Código implementado según estándares del equipo
 - [ ] Revisión de código completada (2 aprobaciones)
@@ -1407,7 +1407,7 @@ Feature: Tácticas de Optimización de Latencia
 - [ ] Código desplegado en ambiente de desarrollo
 - [ ] Sin defectos críticos o bloqueantes
 
-## 8. Métricas de Seguimiento
+## 9. Métricas de Seguimiento
 
 ### Métricas Críticas - Funcionalidades Mínimas Obligatorias
 | Métrica | Objetivo | Frecuencia | Responsable |
@@ -1437,7 +1437,7 @@ Feature: Tácticas de Optimización de Latencia
 
 ---
 
-## 9. Resumen de Cumplimiento - Funcionalidades Mínimas Obligatorias
+## 10. Resumen de Cumplimiento - Funcionalidades Mínimas Obligatorias
 
 ### ✅ COMPONENTE WEB - 5 Funcionalidades Obligatorias
 1. **Registro de proveedores y carga de productos** - HU-WEB-001
