@@ -11,7 +11,8 @@
 
 #### **Requisito 2: Disponibilidad del 99.95% durante horarios comerciales (Luz)**
 - **Escenario 1**: **Como** gerente de cuenta **cuando** ingreso al sistema en horario comercial  desde el dispositivo móvil **dado que** el servicio debe estar en línea durante la jornada laboral **quiero** poder ingresar sin interrupciones ni fallos **para** poder crear en el sistema mis pedidos. **Esto debe suceder** con una disponibilidad mínima mensual del 99.95%
-- **Escenario 2**: [Descripción del escenario]
+
+- **Escenario 2**: **Como** usuario encargado de logística en MediSupply en la aplicación WEB **cuando** necesito localizar un producto en bodega para preparar un despacho durante horario comercial **dado que** esta consulta es crítica para la operación y el sistema está desplegado en alta disponibilidad, **quiero** que la funcionalidad de localización de productos en bodega esté operativa y si interrupción **para** garantizar la continuidad del alistamiento y las entregas sin retrasos. **Esto debe suceder** en una disponibilidad superior o igual al 99.95% dentro del horario comercial.
 
 #### **Requisito 3: Soporte para hasta 100 usuarios concurrentes (Luz)**
 - **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos el 99% de las veces.
