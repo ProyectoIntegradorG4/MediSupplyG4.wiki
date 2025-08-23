@@ -29,8 +29,8 @@
 
 - **Escenario 2**: **Como** usuario encargado de bodega, **cuando** recibo un lote nuevo de medicamentos que debo almacenar, **dado que** necesito ubicar los espacios disponibles y evitar duplicar referencias en distintas zonas, **quiero** consultar en el sistema la ubicación actual de ese producto, **para** colocar el nuevo lote en la misma sección y mantener el orden del inventario. **Esto debe suceder** en menos de 1 minuto garantizando que el 99.95% de las consultas se devuelvan en la ubicación correcta.
 
-#### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Wil)**
-- **Escenario 1**: [Descripción del escenario]
+#### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Luz)**
+- **Escenario 1**: **Como** gerente de cuenta de MediSupply, **cuando** ingreso un nuevo hospital a la plataforma, **dado que** debo caracterizarlo con nivel de atención, especialidad y la ubicación, **quiero** que el sistema registre y guarde la información en tiempo real, **para** que el hospital quede habilitado de inmediato para hacer pedidos. **Esto debe suceder** en menos de 1 segundo y el 99.95% de las veces.
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo(Wil)**
