@@ -41,7 +41,8 @@
 
 #### **Requisito 8: Procesamiento de 100 pedidos por minuto(Luz)**
 - **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias,**quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
-- **Escenario 2**: [Descripción del escenario]
+
+- **Escenario 2**: **Como** administrador del sistema, **cuando** se abren operaciones en un nuevo país, **dado que** aumenta el número de usuarios, **quiero** que el sistema siga respondiendo rápido, **para** no afectar la experiencia de usuario. **Esto debe suceder** soportando 100 usuarios concurrentes por país y con una disponibilidad del 99.95%.
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
