@@ -47,12 +47,14 @@
 #### **Requisito 9: Control de acceso y autenticación**
 - **Escenario 1**: Autenticación y control de roles
 **Como** usuario del sistema web y/o Movil,**cuando** inicio sesión para cargar proveedores, consultar inventario o gestionar pedidos,**dado que** el acceso involucra datos confidenciales y operaciones críticas, **quiero** que se requiera autenticación y validación por rol antes de permitirme visualizar o modificar información, **para** prevenir el acceso no autorizado o por usuarios que intenten obtener privilegios indebidos.
+
 - **Escenario 2**: Creación de cuentas controlada
 **Como** administrador de sistema, **cuando** se intenten crear cuentas nuevas de vendedores/usuarios, **dado que** un atacante puede intentar crear cuentas falsas o privilegiadas, **quiero** que todo intento de creación de cuentas requiera validación y registro en auditoría, **para** garantizar que sólo usuarios verificados puedan operar en el sistema con los privilegios correctos.
 
 #### **Requisito 10: Integridad de datos en operaciones críticas**
 - **Escenario 1: Protección de escritura y actualización**  
 **Como** usuario autorizado, **cuando** registro o modifico pedidos, ubicaciones de producto o datos de clientes, **dado que** errores o ataques pueden intentar alterar información crítica, **quiero** que cada operación sea protegida por mecanismos de integridad, **para** garantizar que ningún dato fue cambiado de forma inadvertida, maliciosa o sin trazabilidad.
+
 - **Escenario 2: Evidencia y trazabilidad antirepudio**  
 **Como** auditor o supervisor, **cuando** reviso el historial de pedidos y registros, **dado que** un usuario podría negar acciones previas o manipular evidencias, **quiero** que las acciones sobre el sistema sean irrefutables, manteniendo evidencias (timestamp, usuario), **para** evitar el repudio y asegurar la integridad y trazabilidad de todas las operaciones.
 
@@ -60,8 +62,10 @@
 - **Escenario 1: Aislamiento de sesiones**  
 **Como** administrador, **cuando** el sistema procesa consultas o carga masiva de catálogos, productos y clientes,  
 **dado que** en condiciones de alta concurrencia hay riesgo de acceso cruzado a datos, **quiero** que el sistema garantice el aislamiento de cada sesión, **para** evitar la exposición de información privada y la obtención de privilegios no autorizados.
+
 - **Escenario 2: Restricción de consultas y reportes**  
 **Como** gerente de cuenta, **cuando** consulto reportes de ventas e inventario, **dado que** el sistema debe mostrar solamente los datos asignados a mi usuario/institución, **quiero** que no pueda acceder por error, a los datos de otras instituciones, **para** proteger la confidencialidad de la información comercial y médica.
+
 - **Escenario 3: Cifrado de información crítica**  
 **Como** encargado de bodega o representante comercial, **cuando** consulto la ubicación o estado de productos y pedidos, **dado que** esta información puede revelar inventarios, clientes y patrones de compra, **quiero** que todos los datos sean transmitidos y almacenados cifrados (TLS), **para** evitar la exposición o fuga de información privada por interceptación o acceso no autorizado.
 
