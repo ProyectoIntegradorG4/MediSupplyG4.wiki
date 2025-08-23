@@ -111,25 +111,8 @@
   - Móvil: [Número] puntos/semana ([Número] desarrolladores)
   - Backend: [Número] puntos/semana ([Número] desarrolladores)
 
-## **3. Documento de estrategia de pruebas (6 puntos)**
-
-### **3.1. El documento incluye componentes a probar (2 puntos)**
-- **Frontend Web**: [Componentes a probar]
-- **Aplicación Móvil**: [Componentes a probar]
-- **Backend**: [Componentes a probar]
-
-### **3.2. El documento incluye alcance de las pruebas (unitarias, módulo, integrales) (2 puntos)**
-- **Pruebas Unitarias**: [Herramientas y alcance]
-- **Pruebas de Integración**: [Herramientas y alcance]
-- **Pruebas de Sistema**: [Herramientas y alcance]
-
-### **3.3. El documento incluye tipos de pruebas (manuales, automáticas, rendimiento, usabilidad, seguridad, internacionalización) (2 puntos)**
-- **Pruebas Manuales**: [Tipos de pruebas manuales]
-- **Pruebas Automáticas**: [Tipos de pruebas automáticas]
-- **Pruebas de Rendimiento**: [Herramientas y alcance]
-- **Pruebas de Usabilidad**: [Tipos de pruebas de usabilidad]
-- **Pruebas de Seguridad**: [Herramientas y alcance]
-- **Pruebas de Internacionalización**: [Tipos de pruebas de internacionalización]
+## **3. Documento de estrategia de pruebas (6 puntos) **
+[Estrategia de pruebas S3.pdf](https://github.com/user-attachments/files/21953583/Estrategia.de.pruebas.S3.pdf)
 
 ## **4. Definición de frameworks y ambientes (4 puntos)**
 
