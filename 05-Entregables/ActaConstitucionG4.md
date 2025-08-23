@@ -37,6 +37,7 @@ de Software
 | 1.0 | 09/08/2025 | **ENTREGA INICIAL**: Acta de Constitución G4 (ActaConstitucionG4.md) | Equipo Grupo 4 | Equipo completo | Equipo completo |
 | 1.1 | 14/08/2025 | **REFORMULACIÓN COMPLETA**: Creación de Acta Constitucion con estructura PMBOK | Julio César Forero | Equipo Grupo 4  | Equipo Grupo 4  |
 | 1.2 | 14/08/2025 | **VERSIÓN actualizada basado en Feedback** reformulado con clasificación Supuestos/Restricciones Negocio vs Tecnología | Julio César Forero |  Equipo Grupo 4 | Equipo Grupo 4  |
+| 1.3 | 14/08/2025 | **VERSIÓN actualizada en algunos apartados** adición de nuevos criterios cuantitativos | Luz Stella Ochoa |  Equipo Grupo 4 | Equipo Grupo 4  |
 
 
 
