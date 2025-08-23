@@ -31,6 +31,7 @@
 
 #### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Luz)**
 - **Escenario 1**: **Como** gerente de cuenta de MediSupply, **cuando** ingreso un nuevo hospital a la plataforma, **dado que** debo caracterizarlo con nivel de atención, especialidad y la ubicación, **quiero** que el sistema registre y guarde la información en tiempo real, **para** que el hospital quede habilitado de inmediato para hacer pedidos. **Esto debe suceder** en menos de 1 segundo y el 99.95% de las veces.
+
 - **Escenario 2**: **Como** cliente institucional que se registra por primera vez, **cuando**  cuando ingreso mis datos básico, **dado que** el sistema debe validar automáticamente el número de identificación tributaria, **quiero** que si el número es válido, mi cuenta quede creada y activa inmediatamente, **para** poder iniciar a crear pedidos sin intervención de un agente de un agente de cuenta. **Esto debe suceder** con un tiempo menor a 1 segundo y el 99.95% de las veces.
 
 #### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo(Wil)**
