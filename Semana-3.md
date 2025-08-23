@@ -4,41 +4,41 @@
 
 ### **1.1. Se incluyen al menos dos escenarios de calidad por cada requisito definido (20 puntos)**
 
-#### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas (Luz)**
+#### **Requisito 1: Tiempo de respuesta < 3 segundos para operaciones críticas**
 - **Escenario 1**: **Como** usuario de MediSupply **cuando** solicito la generación de rutas de entrega para los vehículos **dado que**  se debe considerar restricciones de tipo de producto como cadenas de frio **quiero** que el sistema calcule la ruta optima automáticamente **para** garantizar entregas eficientes y seguras. **Esto debe suceder** en menos de 3 segundos y el 99.95% de las veces.
 
 - **Escenario 2**: **Como** usuario de MediSupply **cuando** realizo la carga de un catálogo **dado que** el sistema debe soportar registros individuales y masivos **quiero** que el sistema procese y registre la información de forma rápida **para** garantizar que los productos estén disponibles en el inventario. **Esto debe suceder** en menos de 3 segundos el 99.95% de las veces.
 
-#### **Requisito 2: Disponibilidad del 99.95% durante horarios comerciales (Luz)**
+#### **Requisito 2: Disponibilidad del 99.95% durante horarios comerciales**
 - **Escenario 1**: **Como** gerente de cuenta **cuando** ingreso al sistema en horario comercial  desde el dispositivo móvil **dado que** el servicio debe estar en línea durante la jornada laboral **quiero** poder ingresar sin interrupciones ni fallos **para** poder crear en el sistema mis pedidos. **Esto debe suceder** con una disponibilidad mínima mensual del 99.95%
 
 - **Escenario 2**: **Como** usuario encargado de logística en MediSupply en la aplicación WEB **cuando** necesito localizar un producto en bodega para preparar un despacho durante horario comercial **dado que** esta consulta es crítica para la operación y el sistema está desplegado en alta disponibilidad, **quiero** que la funcionalidad de localización de productos en bodega esté operativa y si interrupción **para** garantizar la continuidad del alistamiento y las entregas sin retrasos. **Esto debe suceder** en una disponibilidad superior o igual al 99.95% dentro del horario comercial.
 
-#### **Requisito 3: Soporte para hasta 100 usuarios concurrentes (Luz)**
+#### **Requisito 3: Soporte para hasta 100 usuarios concurrentes**
 - **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos el 99.95% de las veces.
 
 - **Escenario 2**: **Como** administrador del sistema, **cuando** se abren operaciones en un nuevo país, **dado que** aumenta el número de usuarios, **quiero** que el sistema siga respondiendo rápido, **para** no afectar la experiencia de usuario. **Esto debe suceder** soportando 100 usuarios concurrentes por país y con una disponibilidad del 99.95%.
 
-#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
+#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA**
 - **Escenario 1**: **Como** usuario con movilidad reducida **Cuando** navego la aplicación usando solo el teclado **dado que** necesito acceder a formularios **quiero** que el foco sea visible  **para** completar mis tareas sin depender del mouse. **Esto debe suceder** aplicando los estándares de accesibilidad WCAG 2.1 AA.
 
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Luz)**
+#### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo**
 - **Escenario 1**: **Como** encargado de bodega, **cuando** recibo la orden de preparación del pedido de un hospital, **dado que** el producto debe localizarse rápidamente para cumplir la promesa de entrega en menos de 24 horas, **quiero** que el sistema me muestre la ubicación exacta del producto, **para** recogerlo de inmediato y agilizar la preparación. **Esto debe suceder** con una respuesta del sistema en menos de 1 segundo el 99.95% de las veces.
 
 - **Escenario 2**: **Como** usuario encargado de bodega, **cuando** recibo un lote nuevo de medicamentos que debo almacenar, **dado que** necesito ubicar los espacios disponibles y evitar duplicar referencias en distintas zonas, **quiero** consultar en el sistema la ubicación actual de ese producto, **para** colocar el nuevo lote en la misma sección y mantener el orden del inventario. **Esto debe suceder** en menos de 1 minuto garantizando que el 99.95% de las consultas se devuelvan en la ubicación correcta.
 
-#### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Luz)**
+#### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo**
 - **Escenario 1**: **Como** gerente de cuenta de MediSupply, **cuando** ingreso un nuevo hospital a la plataforma, **dado que** debo caracterizarlo con nivel de atención, especialidad y la ubicación, **quiero** que el sistema registre y guarde la información en tiempo real, **para** que el hospital quede habilitado de inmediato para hacer pedidos. **Esto debe suceder** en menos de 1 segundo y el 99.95% de las veces.
 
 - **Escenario 2**: **Como** cliente institucional que se registra por primera vez, **cuando**  cuando ingreso mis datos básico, **dado que** el sistema debe validar automáticamente el número de identificación tributaria, **quiero** que si el número es válido, mi cuenta quede creada y activa inmediatamente, **para** poder iniciar a crear pedidos sin intervención de un agente de un agente de cuenta. **Esto debe suceder** con un tiempo menor a 1 segundo y el 99.95% de las veces.
 
-#### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo(Wil)**
-- **Escenario 1**: [Descripción del escenario]
+#### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo**
+- **Escenario 1**: **Como** cliente institucional, **cuando** consulto en la aplicación móvil el estado de un pedido de medicamentos, **dado que** se debe planear cirugías y tratamientos que dependen de la llegada oportuna de los insumos, **quiero** que el sistema me muestre de inmediato si el pedido está recibido, en preparación, en tránsito, entregado o devuelto, **para** poder coordinar recursos clínicos y evitar suspensiones de procedimientos.  **Esto debe suceder** con tiempo de respuesta menor a 1 segundo y el 99.95% de las veces que se realice la consulta.
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 8: Procesamiento de 100 pedidos por minuto(Luz)**
+#### **Requisito 8: Procesamiento de 100 pedidos por minuto**
 - **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias, **quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
 
 - **Escenario 2**: [Descripción del escenario]
