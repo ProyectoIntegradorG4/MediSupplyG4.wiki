@@ -44,7 +44,7 @@
 
 - **Escenario 2**: **Como** gerente de cuenta de MediSupply, **cuando** registro múltiples pedidos en línea desde la aplicación móvil durante mis visitas hospitalarias, **dado que** los 150 gerentes de cuenta pueden estar generando órdenes de forma concurrente, **quiero** que el sistema procese todos los pedidos de manera continua, **para** garantizar que los hospitales y clínicas reciban confirmación inmediata de sus órdenes. **Esto debe suceder** con capacidad de procesar 100 pedidos por minuto de forma sostenida, sin perdida de pedidos ni retrasos de confirmación el 99.95% de las veces.
 
-#### **Requisito 9: Control de acceso y autenticación
+#### **Requisito 9: Control de acceso y autenticación**
 - **Escenario 1**: Autenticación y control de roles
 **Como** usuario del sistema web y/o Movil,**cuando** inicio sesión para cargar proveedores, consultar inventario o gestionar pedidos,**dado que** el acceso involucra datos confidenciales y operaciones críticas, **quiero** que se requiera autenticación y validación por rol antes de permitirme visualizar o modificar información, **para** prevenir el acceso no autorizado o por usuarios que intenten obtener privilegios indebidos.
 - **Escenario 2**: Creación de cuentas controlada
