@@ -19,10 +19,10 @@
 
 - **Escenario 2**: **Como** administrador del sistema, **cuando** se abren operaciones en un nuevo país, **dado que** aumenta el número de usuarios, **quiero** que el sistema siga respondiendo rápido, **para** no afectar la experiencia de usuario. **Esto debe suceder** soportando 100 usuarios concurrentes por país y con una disponibilidad del 99.95%.
 
-#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA**
+#### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA e interfaz intuitiva y multilenguaje**
 - **Escenario 1**: **Como** usuario con movilidad reducida **Cuando** navego la aplicación usando solo el teclado **dado que** necesito acceder a formularios **quiero** que el foco sea visible  **para** completar mis tareas sin depender del mouse. **Esto debe suceder** aplicando los estándares de accesibilidad WCAG 2.1 AA.
 
-- **Escenario 2**: [Descripción del escenario]
+- **Escenario 2**: **Como** administrador de un laboratorio, **cuando** ingreso al sistema y selecciono el idioma inglés, **dado que** parte de mi personal maneja ese idioma, **quiero** que todos los menús, botones y mensajes se muestren en inglés, **para** operar el sistema sin necesidad de traducción adicional. **Esto debe suceder** mostrando traducciones completas en el 100% de las pantallas el el 100% de las veces que ingrese al sistema.
 
 #### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo**
 - **Escenario 1**: **Como** encargado de bodega, **cuando** recibo la orden de preparación del pedido de un hospital, **dado que** el producto debe localizarse rápidamente para cumplir la promesa de entrega en menos de 24 horas, **quiero** que el sistema me muestre la ubicación exacta del producto, **para** recogerlo de inmediato y agilizar la preparación. **Esto debe suceder** con una respuesta del sistema en menos de 1 segundo el 99.95% de las veces.
