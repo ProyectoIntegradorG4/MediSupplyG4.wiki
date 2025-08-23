@@ -42,7 +42,7 @@
 #### **Requisito 8: Procesamiento de 100 pedidos por minuto**
 - **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias, **quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
 
-- **Escenario 2**: [Descripción del escenario]
+- **Escenario 2**: **Como** gerente de cuenta de MediSupply, **cuando** registro múltiples pedidos en línea desde la aplicación móvil durante mis visitas hospitalarias, **dado que** los 150 gerentes de cuenta pueden estar generando órdenes de forma concurrente, **quiero** que el sistema procese todos los pedidos de manera continua, **para** garantizar que los hospitales y clínicas reciban confirmación inmediata de sus órdenes. **Esto debe suceder** con capacidad de procesar 100 pedidos por minuto de forma sostenida, sin perdida de pedidos ni retrasos de confirmación el 99.95% de las veces.
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
