@@ -24,8 +24,9 @@
 
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Wil)**
-- **Escenario 1**: [Descripción del escenario]
+#### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Luz)**
+- **Escenario 1**: **Como** encargado de bodega, **cuando** recibo la orden de preparación del pedido de un hospital, **dado que** el producto debe localizarse rápidamente para cumplir la promesa de entrega en menos de 24 horas, **quiero** que el sistema me muestre la ubicación exacta del producto, **para** recogerlo de inmediato y agilizar la preparación. **Esto debe suceder** con una respuesta del sistema en menos de 1 segundo el 99.95% de las veces.
+
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 6: Registro y carga inicial de datos en menos de 1 segundo (Wil)**
