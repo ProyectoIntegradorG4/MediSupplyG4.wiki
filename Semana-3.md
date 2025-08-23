@@ -44,6 +44,113 @@
 
 - **Escenario 2**: **Como** gerente de cuenta de MediSupply, **cuando** registro múltiples pedidos en línea desde la aplicación móvil durante mis visitas hospitalarias, **dado que** los 150 gerentes de cuenta pueden estar generando órdenes de forma concurrente, **quiero** que el sistema procese todos los pedidos de manera continua, **para** garantizar que los hospitales y clínicas reciban confirmación inmediata de sus órdenes. **Esto debe suceder** con capacidad de procesar 100 pedidos por minuto de forma sostenida, sin perdida de pedidos ni retrasos de confirmación el 99.95% de las veces.
 
+#### **Requisito 9: Control de acceso y autenticación
+
+- **Escenario 1**: Autenticación y control de roles
+**Como** usuario del sistema web y/o Movil,  
+**cuando** inicio sesión para cargar proveedores, consultar inventario o gestionar pedidos,  
+**dado que** el acceso involucra datos confidenciales y operaciones críticas,  
+**quiero** que se requiera autenticación y validación por rol antes de permitirme visualizar o modificar información,  
+**para** prevenir el acceso no autorizado o por usuarios que intenten obtener privilegios indebidos.
+
+- **Escenario 2**: Creación de cuentas controlada
+**Como** administrador de sistema,  
+**cuando** se intenten crear cuentas nuevas de vendedores/usuarios,  
+**dado que** un atacante puede intentar crear cuentas falsas o privilegiadas,  
+**quiero** que todo intento de creación de cuentas requiera validación y registro en auditoría,  
+**para** garantizar que sólo usuarios verificados puedan operar en el sistema con los privilegios correctos.
+
+
+## 2. Protección de datos sensibles en tránsito y reposo
+
+### Escenario 1: Cifrado de información crítica
+**Como** encargado de bodega o representante comercial,  
+**cuando** consulto la ubicación o estado de productos y pedidos,  
+**dado que** esta información puede revelar inventarios, clientes y patrones de compra,  
+**quiero** que todos los datos sean transmitidos y almacenados cifrados (TLS y cifrado de base de datos),  
+**para** evitar la exposición o fuga de información privada por interceptación o acceso no autorizado.
+
+### Escenario 2: Auditoría y anonimización de logs
+**Como** auditor o responsable de seguridad,  
+**cuando** reviso logs de acceso y acciones sobre productos, clientes y pedidos,  
+**dado que** estos logs pueden contener datos sensibles,  
+**quiero** que sólo usuarios con rol de auditoría puedan consultar estos registros y que los datos personales aparezcan anonimizados,  
+**para** asegurarse de que la consulta/el reporte no exponga información confidencial innecesaria.
+
+---
+
+## 3. Integridad de datos en operaciones críticas
+
+### Escenario 1: Protección de escritura y actualización
+**Como** usuario autorizado,  
+**cuando** registro o modifica pedidos, ubicaciones de producto o datos de clientes,  
+**dado que** errores o ataques pueden intentar alterar información crítica,  
+**quiero** que cada operación sea protegida por mecanismos de integridad (hash de la transacción, firma digital, registro inmutable de auditoría),  
+**para** poder garantizar que ningún dato fue cambiado de forma inadvertida, maliciosa o sin trazabilidad.
+
+### Escenario 2: Evidencia y trazabilidad antirepudio
+**Como** auditor o supervisor,  
+**cuando** reviso el historial de pedidos y registros,  
+**dado que** un usuario podría negar acciones previas o manipular evidencias,  
+**quiero** que las acciones sobre el sistema sean irrefutables, manteniendo evidencias (timestamp, usuario, hash),  
+**para** evitar el repudio y asegurar la integridad y trazabilidad de todas las operaciones.
+
+---
+
+## 4. Prevención de exposición de datos en acciones concurrentes o masivas
+
+### Escenario 1: Aislamiento y auditoría de sesiones
+**Como** administrador,  
+**cuando** el sistema procesa consultas o carga masiva de catálogos, productos y clientes,  
+**dado que** en condiciones de alta concurrencia hay riesgo de acceso cruzado a datos,  
+**quiero** que el sistema garantice el aislamiento de cada sesión y audite los intentos de acceso cruzado,  
+**para** evitar la exposición de información privada y la obtención de privilegios no autorizados.
+
+### Escenario 2: Restricción de consultas y reportes
+**Como** gerente de cuenta,  
+**cuando** consulto reportes de ventas e inventario,  
+**dado que** el sistema debe mostrar solamente los datos asignados a mi usuario/institución,  
+**quiero** que no pueda acceder, ni por error ni por diseño, a los datos de otras instituciones,  
+**para** proteger la confidencialidad de la información comercial y médica.
+
+---
+
+## 5. Verificación de integridad tras restauraciones y fallos
+
+### Escenario 1: Comprobación post-restauración
+**Como** responsable de TI,  
+**cuando** ocurre una restauración desde backup o recuperación ante falla,  
+**dado que** pueden presentarse alteraciones o pérdidas de consistencia,  
+**quiero** que el sistema verifique la integridad de toda la información restaurada (comprobando hashes, registros de auditoría, consistencia cruzada),  
+**para** garantizar que la información sensible, comercial y médica no fue corrompida ni alterada.
+
+### Escenario 2: Registro de historiales y cambios
+**Como** auditor,  
+**cuando** se detectan diferencias entre copias de inventario, clientes y pedidos antes/después de una restauración de datos,  
+**dado que** una acción maliciosa podría intentar borrar evidencias,  
+**quiero** que el sistema registre toda restauración y cambio, asociando usuario, fecha y huella digital del registro,  
+**para** poder verificar el historial completo de modificaciones y evitar el repudio de acciones tras un incidente.
+
+---
+
+## 6. Monitoreo y alerta ante intentos de acceso/modificación no autorizados
+
+### Escenario 1: Alerta ante acceso indebido
+**Como** responsable de seguridad,  
+**cuando** un usuario intenta acceder a registros fuera de sus permisos,  
+**dado que** esto puede indicar intento de suplantación o de obtención de privilegios,  
+**quiero** que el sistema genere alertas automáticas, bloquee la acción y registre el evento en un log de seguridad,  
+**para** prevenir exposición de información y ataques.
+
+### Escenario 2: Validación y alerta por cambios masivos
+**Como** usuario autorizado,  
+**cuando** realizo cambios masivos en registros críticos,  
+**dado que** una mala práctica o ataque puede alterar información sensible,  
+**quiero** que el sistema valide la consistencia post-cambios y genere alertas si se detectan anomalías,  
+**para** detectar intentos de manipulación y asegurar la integridad de datos.
+
+---
+
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
 ### **2.1. Se incluyen las historias de usuario web y móvil para el proyecto (15 puntos)**
