@@ -83,7 +83,7 @@ Línea 241: "Nos proponemos reducir en un 60% las pérdidas por vencimiento y en
 ## 2. Objetivos del Proyecto
 
 ### 2.1 Objetivo General
-Entregar un prototipo funcional que demuestre las funcionalidades mínimas obligatorias establecidas en el enunciado del proyecto, implementando tanto el componente web como las aplicaciones móviles, junto con la evidencia de implementación de tácticas para los 6 atributos de calidad requeridos.
+Entregar un prototipo funcional que demuestre las funcionalidades mínimas obligatorias establecidas en el enunciado del proyecto, implementando tanto el componente web como las aplicaciones móviles, junto con la evidencia de implementación de tácticas de arquitectura para los 6 atributos de calidad requeridos: seguridad, integridad, confidencialidad, escalabilidad y latencia.
 
 <!-- 
 JUSTIFICACIÓN OBJETIVO GENERAL - FUNCIONALIDADES MÍNIMAS OBLIGATORIAS:
