@@ -36,7 +36,8 @@
 
 #### **Requisito 7: Respuesta a consultas de estado en menos de 1 segundo**
 - **Escenario 1**: **Como** cliente institucional, **cuando** consulto en la aplicación móvil el estado de un pedido de medicamentos, **dado que** se debe planear cirugías y tratamientos que dependen de la llegada oportuna de los insumos, **quiero** que el sistema me muestre de inmediato si el pedido está recibido, en preparación, en tránsito, entregado o devuelto, **para** poder coordinar recursos clínicos y evitar suspensiones de procedimientos.  **Esto debe suceder** con tiempo de respuesta menor a 1 segundo y el 99.95% de las veces que se realice la consulta.
-- **Escenario 2**: [Descripción del escenario]
+
+- **Escenario 2**: **Como** gerente de cuenta de MediSupply, **cuando** estoy en visita con una clínica o consulto desde la aplicación móvil el estado de un pedido previo realizado por dicha institución, **dado que** necesito dar información precisa al cliente para mantener su confianza, **quiero** que el sistema me devuelva el estado del pedido, **para** brindar  respuestas rápidas. **Esto debe suceder** contiempo de respuesta menor a 1 segundo y el 99.95% de las veces que se realice la consulta.
 
 #### **Requisito 8: Procesamiento de 100 pedidos por minuto**
 - **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias, **quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
