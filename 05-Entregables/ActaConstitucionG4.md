@@ -120,7 +120,7 @@ Líneas 640-645: EVIDENCIAS (6 atributos de calidad obligatorios)
 - **Plataforma Web**: Módulos principales operativos (compras, inventarios, ventas, logística)
 - **Aplicación Móvil**: Disponible en **Android e iOS**
 - **Sistema de Alertas**: Vencimiento implementado y funcional
-- **Módulo de Trazabilidad**: Completo y operativo
+- **Módulo de Trazabilidad**: Registro completo de la cadena de suministro desde proveedor hasta entrega al cliente.
 - **API REST**: Consulta de inventario con respuesta **≤2 segundos**
 - **Disponibilidad**: **99.95% mensual requerida**
 - **Latencia**: Respuestas **≤2 segundos para consultas críticas**
