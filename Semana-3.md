@@ -16,15 +16,12 @@
 
 #### **Requisito 3: Soporte para hasta 100 usuarios concurrentes (Luz)**
 - **Escenario 1**: **Como** administrador de bodega **cuando** 100 usuarios accedan de forma simultanea al sistema **dado** que el sistema se encuentra en condiciones normales **quiero que** todas las operaciones críticas funcionen normalmente **para** garantizar la operación sin interrupciones. **Esto debe suceder** manteniendo tiempos de respuesta menores a 3 segundos el 99% de las veces.
-- **Escenario 2**: [Descripción del escenario]
+
+- **Escenario 2**: **Como** administrador del sistema, **cuando** se abren operaciones en un nuevo país, **dado que** aumenta el número de usuarios, **quiero** que el sistema siga respondiendo rápido, **para** no afectar la experiencia de usuario. **Esto debe suceder** soportando 100 usuarios concurrentes por país y con una disponibilidad del 99.95%.
 
 #### **Requisito 4: Cumplimiento de estándares WCAG 2.1 AA(Luz)**
 - **Escenario 1**: **Como** usuario con movilidad reducida **Cuando** navego la aplicación usando solo el teclado **dado que** necesito acceder a formularios **quiero** que el foco sea visible  **para** completar mis tareas sin depender del mouse. **Esto debe suceder** aplicando los estándares de accesibilidad WCAG 2.1 AA.
 
-- **Escenario 2**: [Descripción del escenario]
-
-#### **Requisito 5: El sistema debe garantizar que 100% de os accesos a informaicon sencible (Luz)**
-- **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
 #### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Wil)**
@@ -42,7 +39,7 @@
 #### **Requisito 8: Procesamiento de 100 pedidos por minuto(Luz)**
 - **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias,**quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
 
-- **Escenario 2**: **Como** administrador del sistema, **cuando** se abren operaciones en un nuevo país, **dado que** aumenta el número de usuarios, **quiero** que el sistema siga respondiendo rápido, **para** no afectar la experiencia de usuario. **Esto debe suceder** soportando 100 usuarios concurrentes por país y con una disponibilidad del 99.95%.
+- **Escenario 2**: [Descripcion escenario]
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
