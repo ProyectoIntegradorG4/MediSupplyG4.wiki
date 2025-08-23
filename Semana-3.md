@@ -23,6 +23,10 @@
 
 - **Escenario 2**: [Descripción del escenario]
 
+#### **Requisito 5: El sistema debe garantizar que 100% de os accesos a informaicon sencible (Luz)**
+- **Escenario 1**: [Descripción del escenario]
+- **Escenario 2**: [Descripción del escenario]
+
 #### **Requisito 5: Localización de productos en bodega menor o igual a 1 segundo (Wil)**
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
@@ -35,8 +39,8 @@
 - **Escenario 1**: [Descripción del escenario]
 - **Escenario 2**: [Descripción del escenario]
 
-#### **Requisito 8: Procesamiento de 100 pedidos por minuto(Wil)**
-- **Escenario 1**: [Descripción del escenario]
+#### **Requisito 8: Procesamiento de 100 pedidos por minuto(Luz)**
+- **Escenario 1**: **Como** cliente institucional, **cuando** múltiples hospitales realizan pedidos simultáneamente, **dado que** la demanda aumenta en campañas sanitarias,**quiero** que los pedidos sean procesados, **para** garantizar la disponibilidad de insumos. **Esto debe suceder** soportando 100 pedidos por minuto durante 1 hora.
 - **Escenario 2**: [Descripción del escenario]
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
