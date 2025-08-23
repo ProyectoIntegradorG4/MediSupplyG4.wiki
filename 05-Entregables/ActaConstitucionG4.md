@@ -108,9 +108,12 @@ Líneas 640-645: EVIDENCIAS (6 atributos de calidad obligatorios)
 ### 2.3 Criterios de Evaluación de Objetivos
 
 #### **Criterios Cuantitativos Específicos**
-- **Reducción de Pérdidas**: Reducir pérdidas por vencimientos en **60% en 1 año**
+- **Reducción de Pérdidas**: Reducir pérdidas por vencimientos  y deterioro de medicamentos en **60% en 1 año**
 - **Optimización de Pedidos**: Reducir pedidos rechazados en **30% en 2 años**
 - **Mejora de Entrega**: Mejorar tiempo de entrega a **≤24 horas para instituciones críticas**
+- **Crecimiento de clientes**: incrementar en un **5% anual el número de clientes institucionales**
+- **Satisfacción del cliente**: Alcanzar un porcentaje mayor a **90% de satisfacción en clientes institucionales, medido semestralmente.**
+- **Incremento en pedidos procesados**: Lograr un **12% de crecimiento anual en el volumen de pedidos mensuales.**
 
 #### **Criterios Técnicos de Aceptación**
 - **Plataforma Web**: Módulos principales operativos (compras, inventarios, ventas, logística)
