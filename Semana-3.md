@@ -59,8 +59,7 @@
 #### **Requisito 11: Prevención de exposición y protección de datos en acciones concurrentes o masivas**
 - **Escenario 1: Aislamiento de sesiones**  
 **Como** administrador, **cuando** el sistema procesa consultas o carga masiva de catálogos, productos y clientes,  
-**dado que** en condiciones de alta concurrencia hay riesgo de acceso cruzado a datos, **quiero** que el sistema garantice el aislamiento de cada sesión,  
-**para** evitar la exposición de información privada y la obtención de privilegios no autorizados.
+**dado que** en condiciones de alta concurrencia hay riesgo de acceso cruzado a datos, **quiero** que el sistema garantice el aislamiento de cada sesión, **para** evitar la exposición de información privada y la obtención de privilegios no autorizados.
 - **Escenario 2: Restricción de consultas y reportes**  
 **Como** gerente de cuenta, **cuando** consulto reportes de ventas e inventario, **dado que** el sistema debe mostrar solamente los datos asignados a mi usuario/institución, **quiero** que no pueda acceder por error, a los datos de otras instituciones, **para** proteger la confidencialidad de la información comercial y médica.
 - **Escenario 3: Cifrado de información crítica**  
