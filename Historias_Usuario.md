@@ -1359,8 +1359,8 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-WEB-006  |Registro de Vendedores (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** registrar vendedores individualmente<br>**Para** gestionar la fuerza comercial | 3 | 9|Alta |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-007  |Listar Vendedores| **Como** Administrador de Ventas <br>**Quiero** ver un listado de los vendedores<br>**Para** poder consultar o buscar un un vendedor del listado. | 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-008  |Creación de Planes de Venta (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** crear planes de venta <br>**Para** establecer metas de ventas| 5 | 15| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-009  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-010  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-009  |Listado de Planes de Venta (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** un listado de planes de venta<br>**Para** poder consultar o buscar los planes de venta creados| 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-010  |Consulta de Reportes e Informes de Vendedores (OBLIGATORIA)| **Como** Supervisor de Ventas <br>**Quiero** consultar reportes e informes de los vendedores <br>**Para** monitorear el desempeño comercial y tomar decisiones informadas| 5 | 15| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-011  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-012  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-013  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
