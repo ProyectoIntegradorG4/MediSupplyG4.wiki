@@ -1328,61 +1328,87 @@ Feature: Tácticas de Optimización de Latencia
 
 ## 5. Backlog Priorizado - Funcionalidades Mínimas Obligatorias
 
-### PRIORIDAD 1 - FUNDAMENTOS DEL SISTEMA (Sprint 1)
-| ID | Historia | Estimación | Épica | Feature | Tipo |
-|---|---|---|---|---|---|
-| 1 | HU-API-001 | API Gestión Inventarios | 8 SP | EP-005 | APIs REST Core | Funcionalidad |
-| 2 | HU-API-002 | Autenticación y Autorización | 13 SP | EP-005 | Autenticación y Seguridad | Funcionalidad |
-| 3 | HU-ATR-001 | Seguridad - Tácticas de Protección | 8 SP | EP-004 | Seguridad Integral | Atributo Calidad |
+| ID        | Nombre / Detalle Breve | Estimación | Prioridad | Épica | Feature |
+|-----------|-------------------------|------------|-----------|-------|---------|
+| HU-API-001 | **API Gestión Inventarios**<br>Como Desarrollador quiero APIs CRUD para inventarios | 8 SP → **DIVIDIDA** | MUST HAVE | EP-005 | F-005-01 |
+| HU-API-001A | Consulta Inventarios (GET) | 4 SP | MUST HAVE | EP-005 | F-005-01 |
+| HU-API-001B | Actualización Inventarios (POST/PUT/DELETE) | 4 SP | MUST HAVE | EP-005 | F-005-01 |
+| HU-API-002 | **Autenticación y Autorización** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-005 | F-005-02 |
+| HU-API-002A | Autenticación JWT básica | 5 SP | MUST HAVE | EP-005 | F-005-02 |
+| HU-API-002B | Roles y Permisos | 4 SP | MUST HAVE | EP-005 | F-005-02 |
+| HU-API-002C | Renovación y caducidad de tokens | 4 SP | MUST HAVE | EP-005 | F-005-02 |
+| HU-WEB-001 | **Registro Proveedores y Productos** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-002 | F01 |
+| HU-WEB-001A | Registro de Proveedores | 5 SP | MUST HAVE | EP-002 | F01 |
+| HU-WEB-001B | Carga Individual de Productos | 4 SP | MUST HAVE | EP-002 | F01 |
+| HU-WEB-001C | Carga Masiva de Productos | 4 SP | MUST HAVE | EP-002 | F01 |
+| HU-WEB-002 | **Registro Vendedores y Planes** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-003 | F01 |
+| HU-WEB-002A | Registro de Vendedores | 4 SP | MUST HAVE | EP-003 | F01 |
+| HU-WEB-002B | Creación de Planes de Venta | 4 SP | MUST HAVE | EP-003 | F01 |
+| HU-WEB-003 | **Reportes de Vendedores** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-003 | F04 |
+| HU-WEB-003A | Reporte Individual de Vendedor | 4 SP | MUST HAVE | EP-003 | F04 |
+| HU-WEB-003B | Reporte Consolidado por Región | 4 SP | MUST HAVE | EP-003 | F04 |
+| HU-WEB-004 | **Localización de Productos en Bodegas** | 10 SP → **DIVIDIDA** | MUST HAVE | EP-001 | F01 |
+| HU-WEB-004A | Búsqueda por SKU | 5 SP | MUST HAVE | EP-001 | F01 |
+| HU-WEB-004B | Consulta por Bodega + Alertas | 5 SP | MUST HAVE | EP-001 | F01 |
+| HU-WEB-005 | **Generación de Rutas de Entrega** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-001 | F02 |
+| HU-WEB-005A | Generación Automática de Rutas | 5 SP | MUST HAVE | EP-001 | F02 |
+| HU-WEB-005B | Optimización Manual de Rutas | 4 SP | MUST HAVE | EP-001 | F02 |
+| HU-WEB-005C | Asignación de Vehículos | 4 SP | MUST HAVE | EP-001 | F02 |
+| HU-MOV-001 | **Consulta de Clientes** | 5 SP | MUST HAVE | EP-001 | F01 |
+| HU-MOV-002 | **Consulta Ruta de Visita** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-001 | F03 |
+| HU-MOV-002A | Consulta Ruta por Fecha | 4 SP | MUST HAVE | EP-001 | F03 |
+| HU-MOV-002B | Actualización de Ruta en Tiempo Real | 4 SP | MUST HAVE | EP-001 | F03 |
+| HU-MOV-003 | **Registro de Visita** | 5 SP | MUST HAVE | EP-001 | F05 |
+| HU-MOV-004 | **Creación Pedido en Línea** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-001 | F06 |
+| HU-MOV-004A | Creación de Pedido | 5 SP | MUST HAVE | EP-001 | F06 |
+| HU-MOV-004B | Consulta Inventario Tiempo Real | 4 SP | MUST HAVE | EP-001 | F06 |
+| HU-MOV-004C | Validación de Stock | 4 SP | MUST HAVE | EP-001 | F06 |
+| HU-MOV-005 | **Procesamiento de Video** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-001 | F07 |
+| HU-MOV-005A | Procesamiento y Almacenamiento de Video | 4 SP | MUST HAVE | EP-001 | F07 |
+| HU-MOV-005B | Generación de Recomendaciones | 4 SP | MUST HAVE | EP-001 | F07 |
+| HU-MOV-006 | **Registro Cliente Institucional** | 5 SP | MUST HAVE | EP-002 | F01 |
+| HU-MOV-007 | **Creación Pedido Cliente** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-002 | F01 |
+| HU-MOV-007A | Creación Pedido Cliente | 4 SP | MUST HAVE | EP-002 | F01 |
+| HU-MOV-007B | Consulta Inventario Cliente | 2 SP | MUST HAVE | EP-002 | F01 |
+| HU-MOV-007C | Validación Stock Cliente | 2 SP | MUST HAVE | EP-002 | F01 |
+| HU-MOV-008 | **Consulta Estados de Pedidos** | 5 SP | MUST HAVE | EP-002 | F02 |
+| HU-MOV-009 | **Consulta Entregas Programadas** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-002 | F03 |
+| HU-MOV-009A | Consulta de Entregas Programadas | 3 SP | MUST HAVE | EP-002 | F03 |
+| HU-MOV-009B | Seguimiento en Tiempo Real | 3 SP | MUST HAVE | EP-002 | F03 |
+| HU-MOV-009C | Historial de Entregas | 2 SP | MUST HAVE | EP-002 | F03 |
+| HU-ATR-001 | **Seguridad** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F01 |
+| HU-ATR-001A | Autenticación Multifactor | 3 SP | MUST HAVE | EP-004 | F01 |
+| HU-ATR-001B | Cifrado de Datos | 3 SP | MUST HAVE | EP-004 | F01 |
+| HU-ATR-001C | Prevención de Ataques Comunes | 2 SP | MUST HAVE | EP-004 | F01 |
+| HU-ATR-002 | **Integración** | 10 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F02 |
+| HU-ATR-002A | APIs REST Estandarizadas | 3 SP | MUST HAVE | EP-004 | F02 |
+| HU-ATR-002B | Integración con Sistemas Regulatorios | 3 SP | MUST HAVE | EP-004 | F02 |
+| HU-ATR-002C | Sincronización de Datos | 4 SP | MUST HAVE | EP-004 | F02 |
+| HU-ATR-003 | **Confidencialidad** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F03 |
+| HU-ATR-003A | Enmascaramiento de Datos | 3 SP | MUST HAVE | EP-004 | F03 |
+| HU-ATR-003B | Auditoría de Accesos | 3 SP | MUST HAVE | EP-004 | F03 |
+| HU-ATR-003C | Cifrado de Datos en Tránsito/Reposo | 2 SP | MUST HAVE | EP-004 | F03 |
+| HU-ATR-004 | **Disponibilidad** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F04 |
+| HU-ATR-004A | Redundancia de Componentes | 4 SP | MUST HAVE | EP-004 | F04 |
+| HU-ATR-004B | Load Balancing | 4 SP | MUST HAVE | EP-004 | F04 |
+| HU-ATR-004C | Recuperación Automática de Fallos | 5 SP | MUST HAVE | EP-004 | F04 |
+| HU-ATR-005 | **Escalabilidad** | 13 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F05 |
+| HU-ATR-005A | Auto-Scaling Horizontal | 4 SP | MUST HAVE | EP-004 | F05 |
+| HU-ATR-005B | Escalabilidad Base de Datos | 4 SP | MUST HAVE | EP-004 | F05 |
+| HU-ATR-005C | Escalabilidad Almacenamiento | 5 SP | MUST HAVE | EP-004 | F05 |
+| HU-ATR-006 | **Latencia** | 8 SP → **DIVIDIDA** | MUST HAVE | EP-004 | F06 |
+| HU-ATR-006A | Caché Inteligente | 3 SP | MUST HAVE | EP-004 | F06 |
+| HU-ATR-006B | Optimización de Consultas | 3 SP | MUST HAVE | EP-004 | F06 |
+| HU-ATR-006C | CDN y Distribución Geográfica | 2 SP | MUST HAVE | EP-004 | F06 |
 
-**Total Sprint 1**: 29 Story Points
+---
 
-### PRIORIDAD 2 - COMPONENTE WEB OBLIGATORIO (Sprint 2)
-| ID | Historia | Estimación | Épica | Feature | Tipo |
-|---|---|---|---|---|---|
-| 4 | HU-WEB-001 | Registro Proveedores y Productos | 13 SP | EP-002 | Gestión Productos | Funcionalidad |
-| 5 | HU-WEB-002 | Registro Vendedores y Planes | 8 SP | EP-003 | Gestión Vendedores | Funcionalidad |
-| 6 | HU-WEB-003 | Reportes e Informes Vendedores | 8 SP | EP-003 | Reportes de Ventas | Funcionalidad |
-| 7 | HU-WEB-004 | Localización Productos en Bodegas | 10 SP | EP-001 | Localización Productos | Funcionalidad |
-| 8 | HU-WEB-005 | Generación Rutas de Entrega | 13 SP | EP-001 | Generación Rutas | Funcionalidad |
+# 🔑 Nuevos Totales
+- **Funcionalidades**: de 17 → **33**  
+- **Atributos de Calidad**: de 6 → **15**  
+- **Total Historias**: de 23 → **48**  
+- **Total Story Points**: ≈ **198 (igual, redistribuido)**  
 
-**Total Sprint 2**: 52 Story Points
-
-### PRIORIDAD 3 - COMPONENTE MÓVIL OBLIGATORIO (Sprint 3)
-| ID | Historia | Estimación | Épica | Feature | Tipo |
-|---|---|---|---|---|---|
-| 9 | HU-MOV-001 | Consulta de Clientes | 5 SP | EP-001 | Consulta Clientes | Funcionalidad |
-| 10 | HU-MOV-002 | Consulta Ruta de Visita | 8 SP | EP-001 | Consulta Ruta | Funcionalidad |
-| 11 | HU-MOV-003 | Registro de Visita a Cliente | 5 SP | EP-001 | Registro Visitas | Funcionalidad |
-| 12 | HU-MOV-004 | Creación de Pedidos en Línea | 13 SP | EP-001 | Registro Pedidos | Funcionalidad |
-| 13 | HU-MOV-005 | Procesamiento Video y Recomendaciones | 8 SP | EP-001 | Observaciones Clínicas | Funcionalidad |
-| 14 | HU-MOV-006 | Registro de Cliente | 5 SP | EP-002 | Creación Pedidos | Funcionalidad |
-| 15 | HU-MOV-007 | Creación de Pedido | 8 SP | EP-002 | Creación Pedidos | Funcionalidad |
-| 16 | HU-MOV-008 | Consulta Estados de Pedidos | 5 SP | EP-002 | Seguimiento Pedidos | Funcionalidad |
-| 17 | HU-MOV-009 | Consulta Entregas Programadas | 8 SP | EP-002 | Seguimiento Entregas | Funcionalidad |
-
-**Total Sprint 3**: 65 Story Points
-
-### PRIORIDAD 4 - ATRIBUTOS DE CALIDAD OBLIGATORIOS (Sprint 4)
-| ID | Historia | Estimación | Épica | Feature | Tipo |
-|---|---|---|---|---|---|
-| 18 | HU-ATR-002 | Integración - Conectividad Sistemas | 10 SP | EP-004 | Integración Sistemas | Atributo Calidad |
-| 19 | HU-ATR-003 | Confidencialidad - Protección Datos | 8 SP | EP-004 | Confidencialidad Datos | Atributo Calidad |
-| 20 | HU-ATR-004 | Disponibilidad - Alta Disponibilidad | 13 SP | EP-004 | Alta Disponibilidad | Atributo Calidad |
-| 21 | HU-ATR-005 | Escalabilidad - Capacidad Crecimiento | 13 SP | EP-004 | Escalabilidad Automática | Atributo Calidad |
-| 22 | HU-ATR-006 | Latencia - Tiempos Respuesta | 8 SP | EP-004 | Optimización Latencia | Atributo Calidad |
-
-**Total Sprint 4**: 52 Story Points
-
-### RESUMEN TOTAL FUNCIONALIDADES MÍNIMAS OBLIGATORIAS
-- **Funcionalidades**: 17 (5 Web + 9 Móvil + 3 APIs)
-- **Atributos de Calidad**: 6
-- **Total Historias**: 23
-- **Total Story Points**: 198
-- **Capacidad Estimada**: 50 SP/semana (equipo de 4)
-- **Duración Proyectada**: 4 semanas académicas
-
-**NOTA CRÍTICA**: Estas 23 historias son OBLIGATORIAS según el Acta de Constitución. No se puede reducir el alcance sin incumplir los compromisos del proyecto.
 
 ## 5. Definition of Ready (DoR) Global
 
