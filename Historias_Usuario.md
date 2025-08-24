@@ -840,59 +840,45 @@ Feature: Registro de Vendedores y Planes de Venta
 **Feature**: F01 (Registro y gestión de vendedores)
 
 ---
-### HU-WEB-006: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
+### HU-WEB-007: Listar Vendedores
 **Como** Administrador de Ventas  
-**Quiero** registrar vendedores individualmente y crear planes de venta  
-**Para** gestionar la fuerza comercial y establecer metas de ventas
+**Quiero** ver un listado de los vendedores 
+**Para** poder consultar o buscar un un vendedor del listado. 
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
 Feature: Registro de Vendedores y Planes de Venta
   Como Administrador de Ventas
-  Quiero registrar vendedores y crear planes
-  Para gestionar fuerza comercial
+  Quiero ver un listado de los vendedores 
+  Para poder consultar o buscar un un vendedor del listado.
 
-  Scenario: Registro exitoso de vendedor
-    Given que soy un administrador de ventas autenticado
-    And estoy en la pantalla de registro de vendedores
-    When completo los datos personales del vendedor
-    And asigno territorio y credenciales
-    And confirmo el registro
-    Then el vendedor se registra exitosamente
-    And recibe credenciales por email
-    And se crea usuario en el sistema
-
-  Scenario: Creación de plan de venta
-    Given que estoy creando un plan de venta
-    When defino metas por producto y zona
-    And asigno objetivos a vendedores específicos
-    And establezco período de vigencia
-    Then el plan se crea exitosamente
-    And se notifica a los vendedores asignados
-    And se activa el seguimiento automático
-
-  Scenario: Asignación de territorio
-    Given que estoy registrando un vendedor
-    When selecciono territorio de asignación
-    And visualizo la distribución geográfica
-    Then se valida que no haya conflictos
-    And se asigna el territorio correctamente
-    And se actualiza el mapa de cobertura
+  Scenario: Consulta del listado de vendedores
+  Given que soy Administrador de Ventas autenticado
+  And existen vendedores registrados en el sistema
+  When ingreso al módulo "Vendedores"
+  And solicito ver el listado
+  Then el sistema muestra la lista de vendedores con sus datos principales (nombre, documento, correo, teléfono, zona asignada, estado)
+  And puedo buscar un vendedor por nombre, documento o correo
+  And puedo filtrar por zona asignada o estado
+  And puedo exportar el listado a Excel o PDF
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Formulario de registro de vendedores diseñado
-- [ ] Sistema de asignación territorial definido
-- [ ] Estructura de planes de venta especificada
-- [ ] APIs de gestión de vendedores implementadas
+- [ ] Campos a mostrar definidos
+- [ ] Reglas de búsqueda y filtrado especificadas
+- [ ] Diseño de la vista de listado aprobado
+- [ ] API de consulta de vendedores disponible con soporte para filtros
+- [ ] Criterios de exportación (Excel/PDF) documentados.
+- [ ] Objetivo de rendimiento definido para la consulta
 
 **Definition of Done (DoD)**:
-- [ ] Registro de vendedores funcional
-- [ ] Creación de planes de venta implementada
-- [ ] Asignación territorial funcionando
-- [ ] Notificaciones automáticas activas
+- [ ] Listado de vendedores visible en la aplicación con los campos definidos.
+- [ ] Funcionalidad de búsqueda y filtrado operativa.
+- [ ] Exportación de resultados a Excel y PDF implementada.
+- [ ] Manejo de estados: vacío, cargando y error con mensajes claros.
+- [ ] Consulta del listado responde en ≤3 segundos.
 
-**Estimación**: 8 Story Points  
+**Estimación**: 3 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-003 (Gestión de Ventas y Clientes)  
 **Feature**: F01 (Registro y gestión de vendedores)
