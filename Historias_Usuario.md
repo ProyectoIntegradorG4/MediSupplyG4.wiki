@@ -1339,9 +1339,16 @@ Scenario: Acceso autorizado según rol de usuario
 
 # 📋 Tabla Final de Historias de Usuario - Proyecto MediSupply
 
+| ID        | Nombre | Descripción | PHU | Estimación Horas | Prioridad |Requisito Calidad |
+|-----------|-------------------------|------------|-----------|-------|---------|----------|
+| HU-MOV-001 | Ingreso App Movil | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> 
+**Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta ||
+
+
+
+
 | ID        | Nombre / Detalle Breve | Estimación | Prioridad | Épica | Feature |
 |-----------|-------------------------|------------|-----------|-------|---------|
-| HU-API-001 | API Gestión Inventarios – Consulta | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-01 |
 | HU-API-002 | API Gestión Inventarios – Actualización | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-01 |
 | HU-API-003 | Autenticación JWT básica | 5 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-02 |
 | HU-API-004 | Roles y Permisos | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-02 |
