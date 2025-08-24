@@ -1348,9 +1348,14 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-MOV-005   |Creación de Pedidos en Línea (OBLIGATORIA)| **Como** Gerente de Cuenta <br>**Quiero** crear un pedido en línea con consulta de inventario en tiempo real<br>**Para** agilizar el proceso de ventas y responder inmediatamente a la demanda del cliente | 5 | 15 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-006   |Cargar Evidencia Foto/Video y Redactar Comentario (OBLIGATORIA)| **Como** Gerente de Cuenta <br>**Quiero** cargar una Foto/Video como evidencia del correcto uso del equipo, brindando un comentario de recomendación. <br>**Para** mejorar la calidad de las visitas y proporcionar valor agregado al cliente| 8 | 24 | Baja |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-007   |Registro de Cliente (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** registrarme en la aplicación móvil <br>**Para** acceder a los servicios de autogestión y realizar pedidos| 8 | 24 | Alta |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-008   |Creación de Pedido (OBLIGATORIA)| **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-009   || **Como** Cliente Institucional <br>**Quiero** crear un nuevo pedido basado en el inventario disponible actualmente <br>**Para** solicitar productos médicos de manera autónoma y eficiente| 5 | 15| Media|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-010   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-011   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-012   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 ---
 
-# 🔑 Totales Finales
+# Totales Finales
 - **Funcionalidades**: 33  
 - **Atributos de Calidad**: 15  
 - **Total Historias**: 48  
