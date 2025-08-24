@@ -73,18 +73,8 @@
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
-[Listado de Historias de Ususario](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Historias_Usuario)
-
 ### **2.3. Se realiza la priorización de las historias según la importancia (10 puntos)**
-
-#### **Prioridad ALTA (Must Have)**
-- [Lista de historias de prioridad alta]
-
-#### **Prioridad MEDIA (Should Have)**
-- [Lista de historias de prioridad media]
-
-#### **Prioridad BAJA (Could Have)**
-- [Lista de historias de prioridad baja]
+[Listado de Historias de Usuario con priorización](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Historias_Usuario)
 
 ### **2.4. Se define la capacidad del grupo en términos de puntos de historia por semana (10 puntos)**
 - **Capacidad del equipo**: 16 puntos de historia por semana
@@ -155,7 +145,7 @@
   - **Docker Compose:** Para orquestar el ambiente de testing local que incluye el backend, bases de datos y servicios auxiliares.
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
-(Tablero de Actividades)[https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status]
-(Tablero de HU)[https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1]
+[Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)
+{Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 
