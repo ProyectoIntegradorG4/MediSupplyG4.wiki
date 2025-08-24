@@ -1356,9 +1356,9 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-WEB-003  |Carga de Productos Individual (OBLIGATORIA) | **Como** Administrador de Compras <br>**Quiero** cargar productos médicos de manera individual<br>**Para** mantener un catálogo actualizado de productos disponibles para la venta| 5 |15 | Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-004  |Carga de Productos Masiva (OBLIGATORIA)| **Como** Administrador de Compras <br>**Quiero**  cargar productos médicos de manera masiva<br>**Para** mantener un catálogo actualizado de productos disponibles para la venta| 8 | 24| Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-005  |Lista de Productos| **Como** Administrador de Compras <br>**Quiero** consultar un listado de los productos <br>**Para**  tener acceso inmediato de los productos disponibles para la venta| 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-006  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-007  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-008  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-006  |Registro de Vendedores (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** registrar vendedores individualmente<br>**Para** gestionar la fuerza comercial | 3 | 9|Alta |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-007  |Listar Vendedores| **Como** Administrador de Ventas <br>**Quiero** ver un listado de los vendedores<br>**Para** poder consultar o buscar un un vendedor del listado. | 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-008  |Creación de Planes de Venta (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** crear planes de venta <br>**Para** establecer metas de ventas| 5 | 15| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-009  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-010  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-011  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
