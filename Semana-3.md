@@ -145,7 +145,7 @@
   - **Docker Compose:** Para orquestar el ambiente de testing local que incluye el backend, bases de datos y servicios auxiliares.
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
-[Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)
-{Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
+[Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)<br>
+[Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 
