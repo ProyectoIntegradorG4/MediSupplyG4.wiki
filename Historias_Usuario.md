@@ -302,9 +302,9 @@ Feature: Creación de Pedidos en Línea
 
 ---
 
-### HU-MOV-005: Procesamiento de Video y Generación de Recomendación (OBLIGATORIA)
+### HU-MOV-005: Cargar Evidencia Foto/Video y Redactar Comentario (OBLIGATORIA)
 **Como** Gerente de Cuenta  
-**Quiero** procesar video y generar recomendaciones automáticas  
+**Quiero** cargar una Foto/Video como evidencia del correcto uso del equipo, brindando un comentario de recomendación.  
 **Para** mejorar la calidad de las visitas y proporcionar valor agregado al cliente
 
 **Criterios de Aceptación (Gherkin)**:
