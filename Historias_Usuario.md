@@ -1411,7 +1411,7 @@ Scenario: Acceso autorizado según rol de usuario
 ### Métricas de Calidad y Rendimiento
 | Métrica | Objetivo | Frecuencia | Responsable |
 |---|---|---|---|
-| **Velocity del Equipo** | **50 SP/semana** | **Semanal** | **Scrum Master** |
+| **Velocity del Equipo** | **16 PHU/semana** | **Semanal** | **Scrum Master** |
 | **Burndown de Sprint** | **Tendencia descendente** | **Diaria** | **Todo el equipo** |
 | **Defect Rate** | **< 10% historias con defectos** | **Semanal** | **QA Lead** |
 | **Cycle Time** | **< 5 días por historia** | **Continua** | **Tech Lead** |
@@ -1429,45 +1429,39 @@ Scenario: Acceso autorizado según rol de usuario
 
 ## 10. Resumen de Cumplimiento - Funcionalidades Mínimas Obligatorias
 
-### ✅ COMPONENTE WEB - 5 Funcionalidades Obligatorias
-1. **Registro de proveedores y carga de productos** - HU-WEB-001
-2. **Registro de vendedores y creación de planes de venta** - HU-WEB-002
-3. **Consulta de reportes e informes de los vendedores** - HU-WEB-003
-4. **Consulta y localización de productos en bodegas** - HU-WEB-004
-5. **Generación de rutas de entrega** - HU-WEB-005
+### ✅ COMPONENTE WEB - 9 Funcionalidades Obligatorias
+1. **Registro de Proveedores** - HU-WEB-001
+2. **Carga de Productos Individual** - HU-WEB-003
+3. **Carga de Productos Masiva** - HU-WEB-004
+4. **Registro de Vendedores ** - HU-WEB-006
+5. **Creación de Planes de Venta** - HU-WEB-008
+6. **Listado de Planes de Venta** - HU-WEB-009
+7. **Consulta de Reportes e Informes de Vendedores** - HU-WEB-010
+8. **Consulta y Localización de Productos en Bodegas ** - HU-WEB-011
+9. **Generación de Rutas de Entrega ** - HU-WEB-012
 
 ### ✅ COMPONENTE MÓVIL - 9 Funcionalidades Obligatorias
 **Fuerza de Ventas (5):**
-1. **Consulta de clientes** - HU-MOV-001
-2. **Consulta de ruta de visita** - HU-MOV-002
-3. **Registro de la visita de un cliente** - HU-MOV-003
-4. **Creación de un pedido en línea** - HU-MOV-004
-5. **Procesamiento de video y generación de recomendación** - HU-MOV-005
+1. **Consulta de clientes** - HU-MOV-002
+2. **Consulta de ruta de visita** - HU-MOV-003
+3. **Registro de Visita a Cliente ** - HU-MOV-004
+4. **Creación de Pedidos en Línea ** - HU-MOV-005
+5. **Cargar Evidencia Foto/Video y Redactar Comentario ** - HU-MOV-006
 
 **Clientes Institucionales (4):**
-6. **Registro de cliente** - HU-MOV-006
-7. **Creación de pedido** - HU-MOV-007
-8. **Consulta de los estados de los pedidos** - HU-MOV-008
-9. **Consulta de las entregas programadas** - HU-MOV-009
+6. **Registro de cliente** - HU-MOV-007
+7. **Creación de pedido** - HU-MOV-008
+8. **Consulta de los estados de los pedidos** - HU-MOV-009
+9. **Consulta de las entregas programadas** - HU-MOV-010
 
-### ✅ ATRIBUTOS DE CALIDAD - 6 Obligatorios
-1. **Seguridad** - HU-ATR-001
-2. **Integración** - HU-ATR-002
-3. **Confidencialidad** - HU-ATR-003
-4. **Disponibilidad** - HU-ATR-004
-5. **Escalabilidad** - HU-ATR-005
-6. **Latencia** - HU-ATR-006
 
-### ✅ APIS Y BACKEND - 2 Funcionalidades Obligatorias
-1. **API de Gestión de Inventarios** - HU-API-001
-2. **Sistema de Autenticación y Autorización** - HU-API-002
-
-**TOTAL: 22 HISTORIAS DE USUARIO OBLIGATORIAS + 6 ATRIBUTOS DE CALIDAD = 28 ELEMENTOS MÍNIMOS**
+**TOTAL: 18 HISTORIAS DE USUARIO OBLIGATORIAS - Total PHU: 95  Comprometidos obligatorios + 17 PHU adicional comprometidos**
+**TOTAL PHU COMPROMETIDOS SEGUN CAPACIDAD EQUIPO :112**
 
 ---
 
-*Documento controlado - Versión 2.0 - Proyecto MediSupply 2025*  
-*ACTUALIZADO: 14 Agosto 2025 - JulioCesarForero*  
-*ENFOQUE: 22 Funcionalidades Mínimas Obligatorias + 6 Atributos de Calidad*  
+*Documento controlado - Versión 2.1 - Proyecto MediSupply 2025*  
+*ACTUALIZADO: 24 Agosto 2025 - Luz Stella Ochoa*  
+*ENFOQUE: 18 Funcionalidades Mínimas Obligatorias*  
 *ALINEADO CON: Acta de Constitución G4 + Entrega Semana 1*  
 *PRIORIDAD: Cumplimiento 100% de compromisos del enunciado del proyecto*
