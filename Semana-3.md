@@ -87,12 +87,10 @@
 - [Lista de historias de prioridad baja]
 
 ### **2.4. Se define la capacidad del grupo en términos de puntos de historia por semana (10 puntos)**
-- **Capacidad del equipo**: [Número] puntos de historia por semana
-- **Velocidad promedio**: [Número] puntos por desarrollador por semana
-- **Distribución por componente**:
-  - Web: [Número] puntos/semana ([Número] desarrolladores)
-  - Móvil: [Número] puntos/semana ([Número] desarrolladores)
-  - Backend: [Número] puntos/semana ([Número] desarrolladores)
+- **Capacidad del equipo**: 16 puntos de historia por semana
+- **Velocidad promedio**: 4 puntos por desarrollador por semana
+- **Capacidad total del equipo**: 112 puntos de historia por las 7 semanas
+  
 
 ## **3. Documento de estrategia de pruebas (6 puntos) **
 [Estrategia de pruebas S3.pdf](https://github.com/user-attachments/files/21953583/Estrategia.de.pruebas.S3.pdf)
@@ -157,16 +155,7 @@
   - **Docker Compose:** Para orquestar el ambiente de testing local que incluye el backend, bases de datos y servicios auxiliares.
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
+(Tablero de Actividades)[https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status]
+(Tablero de HU)[https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1]
 
-## **6. Showcase (10 puntos)**
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
+
