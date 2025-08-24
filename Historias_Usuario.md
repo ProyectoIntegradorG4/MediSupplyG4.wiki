@@ -1344,62 +1344,9 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-MOV-001   | Ingreso App Movil       | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> **Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta |Requisito 9: Control de acceso y autenticación|
 | HU-MOV-002   | Consulta de Clientes (OBLIGATORIA)| **Como** Gerente de Cuenta<br> **Quiero** consultar un listado de los clientes asignados a mi territorio <br> **Para** tener acceso inmediato a información de contacto y datos de clientes durante visitas | 5 | 15 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-003   | Consulta de Ruta de Visita (OBLIGATORIA)| **Como** Como Gerente de Cuenta <br> **Quiero** consultar, dada una fecha, la ruta de visitas sugerida que debo hacer <br> **Para** optimizar mi tiempo y cumplir con el plan de visitas establecido | 8 | 24 | Baja |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-004   |Registro de Visita a Cliente (OBLIGATORIA)| **Como** Gerente de Cuenta <br> **Quiero** registrar una visita a un cliente<br> **Para** mantener un historial completo de interacciones y seguimiento comercial | 3 | 9 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 
 
-
-| ID        | Nombre / Detalle Breve | Estimación | Prioridad | Épica | Feature |
-|-----------|-------------------------|------------|-----------|-------|---------|
-| HU-API-002 | API Gestión Inventarios – Actualización | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-01 |
-| HU-API-003 | Autenticación JWT básica | 5 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-02 |
-| HU-API-004 | Roles y Permisos | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-02 |
-| HU-API-005 | Renovación y caducidad de tokens | 4 SP | MUST HAVE | EP-005 (APIs e Integración) | F-005-02 |
-| HU-WEB-001 | Registro de Proveedores | 5 SP | MUST HAVE | EP-002 (Compras y Proveedores) | F01 |
-| HU-WEB-002 | Carga Individual de Productos | 4 SP | MUST HAVE | EP-002 (Compras y Proveedores) | F01 |
-| HU-WEB-003 | Carga Masiva de Productos | 4 SP | MUST HAVE | EP-002 (Compras y Proveedores) | F01 |
-| HU-WEB-004 | Registro de Vendedores | 4 SP | MUST HAVE | EP-003 (Ventas y Clientes) | F01 |
-| HU-WEB-005 | Creación de Planes de Venta | 4 SP | MUST HAVE | EP-003 (Ventas y Clientes) | F01 |
-| HU-WEB-006 | Reporte Individual de Vendedor | 4 SP | MUST HAVE | EP-003 (Ventas y Clientes) | F04 |
-| HU-WEB-007 | Reporte Consolidado por Región | 4 SP | MUST HAVE | EP-003 (Ventas y Clientes) | F04 |
-| HU-WEB-008 | Búsqueda de Productos por SKU | 5 SP | MUST HAVE | EP-001 (Inventario y Logística) | F01 |
-| HU-WEB-009 | Consulta por Bodega + Alertas | 5 SP | MUST HAVE | EP-001 (Inventario y Logística) | F01 |
-| HU-WEB-010 | Generación Automática de Rutas | 5 SP | MUST HAVE | EP-001 (Inventario y Logística) | F02 |
-| HU-WEB-011 | Optimización Manual de Rutas | 4 SP | MUST HAVE | EP-001 (Inventario y Logística) | F02 |
-| HU-WEB-012 | Asignación de Vehículos | 4 SP | MUST HAVE | EP-001 (Inventario y Logística) | F02 |
-| HU-MOV-001 | Consulta de Clientes | 5 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F01 |
-| HU-MOV-002 | Consulta Ruta por Fecha | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F03 |
-| HU-MOV-003 | Actualización de Ruta en Tiempo Real | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F03 |
-| HU-MOV-004 | Registro de Visita Cliente | 5 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F05 |
-| HU-MOV-005 | Creación de Pedido en Línea | 5 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F06 |
-| HU-MOV-006 | Consulta de Inventario Tiempo Real (Móvil) | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F06 |
-| HU-MOV-007 | Validación de Stock (Móvil) | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F06 |
-| HU-MOV-008 | Procesamiento y Almacenamiento de Video | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F07 |
-| HU-MOV-009 | Generación de Recomendaciones | 4 SP | MUST HAVE | EP-001 (Fuerza Comercial en Campo) | F07 |
-| HU-MOV-010 | Registro Cliente Institucional | 5 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F01 |
-| HU-MOV-011 | Creación Pedido Cliente | 4 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F01 |
-| HU-MOV-012 | Consulta Inventario Cliente | 2 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F01 |
-| HU-MOV-013 | Validación Stock Cliente | 2 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F01 |
-| HU-MOV-014 | Consulta Estados de Pedidos | 5 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F02 |
-| HU-MOV-015 | Consulta de Entregas Programadas | 3 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F03 |
-| HU-MOV-016 | Seguimiento en Tiempo Real de Entregas | 3 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F03 |
-| HU-MOV-017 | Historial de Entregas | 2 SP | MUST HAVE | EP-002 (Clientes Institucionales) | F03 |
-| HU-ATR-001 | Autenticación Multifactor | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F01 |
-| HU-ATR-002 | Cifrado de Datos | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F01 |
-| HU-ATR-003 | Prevención de Ataques Comunes | 2 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F01 |
-| HU-ATR-004 | APIs REST Estandarizadas | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F02 |
-| HU-ATR-005 | Integración con Sistemas Regulatorios | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F02 |
-| HU-ATR-006 | Sincronización de Datos | 4 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F02 |
-| HU-ATR-007 | Enmascaramiento de Datos Sensibles | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F03 |
-| HU-ATR-008 | Auditoría de Accesos | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F03 |
-| HU-ATR-009 | Cifrado de Datos en Tránsito/Reposo | 2 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F03 |
-| HU-ATR-010 | Redundancia de Componentes Críticos | 4 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F04 |
-| HU-ATR-011 | Load Balancing Automático | 4 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F04 |
-| HU-ATR-012 | Recuperación Automática de Fallos | 5 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F04 |
-| HU-ATR-013 | Auto-Scaling Horizontal | 4 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F05 |
-| HU-ATR-014 | Escalabilidad de Base de Datos | 4 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F05 |
-| HU-ATR-015 | Escalabilidad de Almacenamiento | 5 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F05 |
-| HU-ATR-016 | Caché Inteligente | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F06 |
-| HU-ATR-017 | Optimización de Consultas BD | 3 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F06 |
-| HU-ATR-018 | CDN y Distribución Geográfica | 2 SP | MUST HAVE | EP-004 (Atributos de Calidad) | F06 |
 
 ---
 
