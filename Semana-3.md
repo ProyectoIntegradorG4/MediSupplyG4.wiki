@@ -73,28 +73,7 @@
 
 ## **2. Documento con historias de usuario (alto nivel funcional y detalladas arquitectura) en la plataforma seleccionada. Priorización. (50 puntos)**
 
-### **2.1. Se incluyen las historias de usuario web y móvil para el proyecto (15 puntos)**
-
-#### **Componente Web**
-- **HU-W1**: [Historia de usuario web]
-- **HU-W2**: [Historia de usuario web]
-- **HU-W3**: [Historia de usuario web]
-
-#### **Componente Móvil**
-- **HU-M1**: [Historia de usuario móvil]
-- **HU-M2**: [Historia de usuario móvil]
-- **HU-M3**: [Historia de usuario móvil]
-
-### **2.2. Se detallan las historias de arquitectura (15 puntos)**
-
-#### **Arquitectura de Seguridad**
-- **HU-A1**: [Historia de arquitectura]
-- **HU-A2**: [Historia de arquitectura]
-- **HU-A3**: [Historia de arquitectura]
-
-#### **Arquitectura de Integración**
-- **HU-A4**: [Historia de arquitectura]
-- **HU-A5**: [Historia de arquitectura]
+[Listado de Historias de Ususario](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/Historias_Usuario)
 
 ### **2.3. Se realiza la priorización de las historias según la importancia (10 puntos)**
 
