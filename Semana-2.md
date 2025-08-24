@@ -404,26 +404,290 @@ graph LR
   - *Acta de Constitución*: REST-T004 - Escalabilidad: Capacidad para atender hasta 100 usuarios concurrentes por país, con picos de 400 transacciones por minuto
 
 ### **2.5. Backlog de arquitectura (10 puntos)**
-<!-- JUSTIFICACIÓN BASADA EN ENUNCIADO Y ACTA DE CONSTITUCIÓN -->
-- **Definir arquitectura de microservicios**
-  - *Justificación*: "arquitectura modular, integrada y altamente disponible. El sistema web será utilizado principalmente por los equipos administrativos, operativos y directivos"
-  <!-- Líneas 321-322 del enunciado:  -->
-  - *Acta de Constitución*: OBJ-004 - Demostrar 6 atributos de calidad con tácticas específicas implementadas
 
-- **Definir patrones de diseño que favorecen los atributos de calidad a Implementar**<!-- (MVC, Repository, Observer) -->
-  - *Justificación*: "entorno altamente exigente en términos de disponibilidad, rendimiento, seguridad y capacidad de evolución. cualquier interrupción, error o latencia puede tener consecuencias clínicas, regulatorias y financieras significativas"
-  <!-- Líneas 324-325 del enunciado:  -->
-  - *Semana 1*: Épica 4 incluye "Arquitectura: Patrones arquitectónicos para atributos de calidad"
+Architectural Significant Requirements (ASRs)
 
-- **Configurar infraestructura cloud escalable**
-  - *Justificación*: "disponibilidad ≥ 99.95% mensual. Los servicios críticos deben estar distribuidos en al menos dos zonas de disponibilidad por país/región"
-  <!-- Líneas 540-542 del enunciado: -->
-  - *Acta de Constitución*: REST-T008 - Infraestructura: Despliegue en la nube con disponibilidad ≥99.95% mensual
+### 2.1 ASR-001: Disponibilidad Crítica
+**Categoría**: Atributo de Calidad  
+**Prioridad**: CRÍTICA  
+<!-- **Referencia**: Enunciado líneas 500-501, 540-541
 
-- **Establecer estrategia de testing automatizado**
-  - *Justificación*: "Backups automatizados con pruebas regulares de recuperación (disaster recovery en menos de 6 horas)"
-  <!-- Líneas 577-578 del enunciado:  -->
-  - *Semana 1*: Épica 4 incluye "Testing automatizado como parte de los atributos de calidad"
+#### Solicitud Textual del Cliente
+**Líneas 500-501**: *"7x24x365 para todos los módulos administrativos y de consulta."*
+
+**Líneas 540-541**: *"Toda la solución (aplicativo web, API, base de datos y aplicación móvil) debe estar diseñada con una meta de disponibilidad ≥ 99.95% mensual."*
+
+**Líneas 541-542**: *"Los módulos de consulta y creación de pedidos deben tener tolerancia a fallos y resiliencia a caídas parciales (por ejemplo, una bodega puede estar fuera de línea sin afectar todo el sistema)."*
+
+**Líneas 544-545**: *"El sistema debe estar preparado para realizar mantenimientos sin afectar la operación (zero-downtime deployment)."*
+
+**Líneas 546-547**: *"Los servicios críticos deben estar distribuidos en al menos dos zonas de disponibilidad por país/región."* -->
+
+#### Descripción
+El sistema debe mantener disponibilidad ≥99.95% mensual para módulos administrativos y de consulta, operando 7x24x365.
+
+#### Criterios de Aceptación
+- Disponibilidad mensual ≥99.95%
+- Tolerancia a fallos con resiliencia a caídas parciales
+- Zero-downtime deployment para mantenimientos
+- Servicios distribuidos en al menos 2 zonas por país/región
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: Sistema en operación normal
+WHEN: Falla un nodo de servicio crítico
+THEN: Sistema continúa operando sin interrupción perceptible
+AND: Tiempo de recuperación < 30 segundos
+```
+
+#### Tácticas Arquitectónicas
+- **Redundancia**: Servicios distribuidos en múltiples zonas
+- **Failover automático**: Load balancers con health checks
+- **Circuit breaker**: Aislamiento de fallos en servicios
+- **Graceful degradation**: Funcionalidad limitada vs fallo total
+
+---
+
+### 2.2 ASR-002: Latencia Ultra-Baja
+**Categoría**: Atributo de Calidad  
+**Prioridad**: CRÍTICA  
+<!-- **Referencia**: Enunciado líneas 355-365, 388-391
+
+#### Solicitud Textual del Cliente
+**Líneas 355-356**: *"Consulta de inventario en tiempo real: respuesta en ≤ 2 segundos desde la aplicación móvil o web."*
+
+**Líneas 357-358**: *"Localización de un producto en bodega: respuesta en ≤ 1 segundo."*
+
+**Líneas 359-360**: *"Generación de rutas logísticas para hasta 20 camiones: cálculo en ≤ 5 segundos."*
+
+**Línea 365**: *"Consulta de estado de pedido por cliente institucional: respuesta en ≤ 1 segundo."*
+
+**Líneas 388-389**: *"La aplicación Web deberá contar con un sistema de gestión de inventarios que permita localizar un producto en una bodega en menos de un segundo."*
+
+**Líneas 390-391**: *"El algoritmo de recomendación debe entregar la solución óptima de cumplimiento de una orden de compra en menos de 2 segundos."*
+
+**Líneas 373-374**: *"Un producto será localizado en la bodega en menos de un segundo"*
+
+**Líneas 376-377**: *"La generación de las rutas de entrega de los camiones de forma óptima. Este cálculo se debe realizar en menos de 3 segundos."*
+
+**Líneas 378-380**: *"La aplicación web le debe permitir al encargado de logística observar la ubicación de todos los camiones disponibles, los cuales se deben poder ver en tiempo real en un mapa. La actualización del mapa y cada uno de los camiones debe refrescarse en menos de 500 milisegundos."*
+
+**Líneas 474-475**: *"A la fuerza de ventas, le debe permitir consultar la ruta de visitas programada para un día, indicando los tiempos de desplazamiento y si debe haber cambios en la ruta para optimizar su tiempo. Registro de visitas a clientes, y creación de pedidos en línea con consulta de la disponibilidad de productos en tiempo real. La aplicación debe calcular el tiempo de entrega y notificar en menos de 2 segundos al vendedor la fecha de entrega de los productos."*
+
+**Líneas 502-504**: *"Respuestas de consulta inferiores a 2 segundos en tareas críticas (como localizar un producto o consultar un pedido)."* -->
+
+#### Descripción
+Respuestas críticas del sistema deben cumplir tiempos estrictos para operaciones en tiempo real.
+
+#### Criterios de Aceptación
+- Localización de productos en bodega: ≤1 segundo
+- Consulta de inventario en tiempo real: ≤2 segundos
+- Generación de rutas óptimas: ≤3 segundos
+- Actualización de ubicación de camiones: ≤500 milisegundos
+- Procesamiento de pedidos: ≤2 segundos
+- Consulta de estado de pedido por parte del cliente: ≤1 segundos
+- Registro y carga inicial de datos: ≤1 segundos
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: 100 usuarios concurrentes consultando inventario
+WHEN: Se ejecuta búsqueda de producto por SKU
+THEN: Respuesta del sistema ≤2 segundos en 95% de casos
+AND: Respuesta del sistema ≤3 segundos en 99% de casos
+```
+
+#### Tácticas Arquitectónicas
+- **Caching**: Redis para consultas frecuentes
+- **Database indexing**: Índices optimizados en PostgreSQL
+- **Data locality**: Sharding geográfico por país
+- **Async processing**: Operaciones no críticas en background
+
+---
+
+### 2.3 ASR-003: Escalabilidad Elástica
+**Categoría**: Atributo de Calidad  
+**Prioridad**: ALTA  
+<!-- **Referencia**: Enunciado líneas 505-507, 527-533
+
+#### Solicitud Textual del Cliente
+**Líneas 505-507**: *"Capacidad para atender hasta 100 usuarios concurrentes por país, con picos de 400 transacciones por minuto en campañas sanitarias."*
+
+**Líneas 527-530**: *"La plataforma debe soportar el crecimiento proyectado de la compañía por los próximos 5 años: Incremento de hasta 100% en volumen de productos activos (de 5,500 a 11,000 referencias). Incremento de hasta 300% en volumen de transacciones por expansión regional."*
+
+**Líneas 531-532**: *"Soporte para 100 usuarios concurrentes por país, con picos de 400 usuarios totales en eventos sanitarios."*
+
+**Líneas 533-534**: *"El sistema debe ser capaz de añadir nodos de procesamiento en la nube de forma automática ante picos de carga (autoescalado horizontal)."*
+
+**Líneas 535-536**: *"La base de datos debe permitir sharding geográfico para balancear la carga por país o centro de distribución."*
+
+**Líneas 515-516**: *"El módulo de ventas deberá procesar 100 pedidos por minuto, pero podría subir a 400 pedidos por minuto hasta por periodos de una hora."*
+
+**Líneas 360-363**: *"Procesamiento de pedidos simultáneos: Capacidad base: 100 pedidos/minuto. Escalamiento en campañas o emergencias: hasta 400 pedidos/minuto durante 1 hora"* -->
+
+#### Descripción
+Sistema debe escalar automáticamente para soportar carga variable por país y campañas sanitarias.
+
+#### Criterios de Aceptación
+- Capacidad base: 100 usuarios concurrentes por país
+- Escalamiento en picos: hasta 400 transacciones/minuto durante 1 hora
+- Auto-scaling horizontal automático
+- Soporte para crecimiento 300% en volumen de transacciones (5 años)
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: Sistema operando con carga normal (100 usuarios/país)
+WHEN: Se detecta pico de 400 transacciones/minuto
+THEN: Sistema escala automáticamente en <2 minutos
+AND: Performance se mantiene dentro de SLAs
+AND: Sistema escala hacia abajo al normalizar carga
+```
+
+#### Tácticas Arquitectónicas
+- **Horizontal scaling**: Kubernetes auto-scaling
+- **Load balancing**: Distribution de carga inteligente
+- **Resource pooling**: Pool de conexiones dinámico
+- **Microservices**: Escalamiento independiente por servicio
+
+---
+
+### 2.4 ASR-004: Seguridad Multicapa
+**Categoría**: Atributo de Calidad  
+**Prioridad**: CRÍTICA  
+<!-- **Referencia**: Enunciado líneas 509-510, 567-582
+
+#### Solicitud Textual del Cliente
+**Líneas 509-510**: *"Cifrado de datos sensibles, autenticación multifactor, trazabilidad de movimientos y validación de integridad de datos."*
+
+**Líneas 567-568**: *"Autenticación multifactor para todos los usuarios administrativos y comerciales."*
+
+**Líneas 568-569**: *"Encriptación de datos sensibles (productos de uso restringido, información institucional, trazabilidad de medicamentos)."*
+
+**Líneas 570-575**: *"Protección contra ataques comunes: CSRF, XSS, SQL Injection, directory traversal"*
+
+**Líneas 577-578**: *"Registro y auditoría de todas las operaciones sensibles, incluyendo: Pedidos, devoluciones, modificaciones de inventario, cambios regulatorios."*
+
+**Líneas 580-581**: *"Alertas en menos de 2 segundos ante operaciones sospechosas (accesos desde ubicaciones no permitidas, duplicación de pedidos, acceso a productos restringidos sin permisos)."*
+
+**Líneas 582-583**: *"Backups automatizados con pruebas regulares de recuperación (disaster recovery en menos de 6 horas)."*
+
+**Líneas 461-462**: *"Seguridad reforzada para instituciones públicas o de alto riesgo (cifrado, control de acceso por perfil, trazabilidad)."* -->
+
+#### Descripción
+Protección integral de datos sensibles con cumplimiento regulatorio para sector farmacéutico.
+
+#### Criterios de Aceptación
+- Autenticación multifactor obligatoria
+- Cifrado de datos sensibles (medicamentos controlados, info institucional)
+- Trazabilidad completa de transacciones
+- Protección contra CSRF, XSS, SQL Injection, Directory Traversal
+- Alertas de operaciones sospechosas en <2 segundos
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: Usuario intenta acceso con credenciales válidas
+WHEN: Se detecta acceso desde ubicación no autorizada
+THEN: Sistema requiere factor adicional de autenticación
+AND: Se genera alerta automática en <2 segundos
+AND: Transacción se registra en auditoría
+```
+
+#### Tácticas Arquitectónicas
+- **Defense in depth**: Múltiples capas de seguridad
+- **Zero trust**: Verificación continua de identidad
+- **Encryption**: Datos en tránsito y reposo
+- **Audit logging**: Registro inmutable de transacciones
+
+---
+
+### 2.5 ASR-005: Integración Multi-Sistema
+**Categoría**: Restricción Técnica  
+**Prioridad**: ALTA  
+<!-- **Referencia**: Enunciado líneas 507-508, 343-344
+
+#### Solicitud Textual del Cliente
+**Líneas 507-508**: *"Conectividad con el módulo móvil, sensores de monitoreo de temperatura (IoT), sistemas regulatorios y plataformas bancarias."*
+
+**Líneas 343-344**: *"Integración con módulos de ventas e inventarios, para obtener información en tiempo real sobre demanda estimada, ventas históricas y eventos estacionales."*
+
+**Líneas 112-114**: *"El proceso de compras incluye integración con sistemas regulatorios locales para verificar certificados sanitarios, autorizaciones de comercialización y fechas de vencimiento."*
+
+**Líneas 398-400**: *"Es importante poder contar con una herramienta que permite la asociación de productos a condiciones tributarias y regulatorias específicas por país. Debe ser posible cargar la información de catálogos Externos en menos de 3 segundos."*
+
+**Líneas 409-410**: *"El Módulo de Rutas debe permitir la planeación y visualización de rutas de entrega con asignación automática de pedidos a vehículos, incluyendo la consulta en tiempo real del estado de cada camión y visualización en mapa con actualización cada 500 milisegundos."* -->
+
+#### Descripción
+Conectividad robusta con sistemas externos críticos para operación multinacional.
+
+#### Criterios de Aceptación
+- APIs funcionales con sistemas regulatorios (FDA, EMA, INVIMA, DIGEMID, COFEPRIS)
+- Integración con plataformas bancarias
+- Conectividad con sensores IoT (GPS, temperatura)
+- Servicios de mapas para optimización de rutas
+- Tolerancia a fallos de sistemas externos
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: Sistema integrando con API regulatoria externa
+WHEN: API externa no responde en 10 segundos
+THEN: Sistema activa modo degradado
+AND: Operación continúa con datos cached
+AND: Se programa re-intento automático
+```
+
+#### Tácticas Arquitectónicas
+- **API Gateway**: Punto único de integración
+- **Circuit breaker**: Aislamiento de fallos externos
+- **Retry patterns**: Reintentos con backoff exponencial
+- **Data synchronization**: Sincronización eventual con sistemas externos
+
+---
+
+### 2.6 ASR-006: Confidencialidad Regulatoria
+**Categoría**: Atributo de Calidad  
+**Prioridad**: CRÍTICA  
+<!-- **Referencia**: Enunciado líneas 112-113, 398-400
+
+#### Solicitud Textual del Cliente
+**Líneas 112-113**: *"La compañía trabaja con una red de más de 400 proveedores certificados, tanto nacionales como internacionales, los cuales deben cumplir con estrictas normativas sanitarias (FDA, EMA, INVIMA, DIGEMID, COFEPRIS, entre otras)."*
+
+**Líneas 398-400**: *"Es importante poder contar con una herramienta que permite la asociación de productos a condiciones tributarias y regulatorias específicas por país. Debe ser posible cargar la información de catálogos Externos en menos de 3 segundos. La consulta del historial de compras por producto, proveedor y país se debe poder hacer en menos de dos segundos."*
+
+**Líneas 561-562**: *"Se deben documentar interfaces de integración con módulos externos (sistemas regulatorios, bancos, dispositivos IoT) para facilitar evolución."*
+
+**Líneas 568-569**: *"Encriptación de datos sensibles (productos de uso restringido, información institucional, trazabilidad de medicamentos)."*
+
+**Líneas 461-462**: *"Seguridad reforzada para instituciones públicas o de alto riesgo (cifrado, control de acceso por perfil, trazabilidad)."*
+
+**Línea 39**: *"MediSupply es una empresa multinacional, que tiene presencia en Colombia, Perú, Ecuador y México"* (Regulaciones por país) -->
+
+#### Descripción
+Protección de información sensible según normativas farmacéuticas multinacionales.
+
+#### Criterios de Aceptación
+- Clasificación de datos por nivel de sensibilidad
+- Acceso basado en roles y país de operación
+- Encriptación específica para medicamentos controlados
+- Cumplimiento con normativas locales (FDA, INVIMA, etc.)
+- Data residency por país cuando sea requerido
+
+#### Casos de Prueba Arquitectónica
+```
+GIVEN: Usuario con rol "Vendedor Colombia"
+WHEN: Intenta acceder a información de medicamentos controlados México
+THEN: Sistema deniega acceso
+AND: Se registra intento en auditoría
+AND: Se mantiene trazabilidad de la decisión
+```
+
+#### Tácticas Arquitectónicas
+- **Role-based access control**: Autorización granular
+- **Data classification**: Etiquetado automático de sensibilidad
+- **Geographic partitioning**: Datos por jurisdicción
+- **Encryption at rest**: Protección de datos almacenados
+
+---
+
+
 
 ## **3. Documento de estrategia de pruebas (20 puntos)**
 - **[Estrategia de pruebas.pdf](https://github.com/user-attachments/files/21826400/Estrategia.de.pruebas.pdf)**
