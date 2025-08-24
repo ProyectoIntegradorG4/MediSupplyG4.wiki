@@ -25,7 +25,7 @@ a instituciones de salud en América Latina.
 - [Documento del Alcance y Arquitectura](Semana-2)
 
 ### **Semana 3**
-- [Escenarios de Calidad y Historias de Usuario](Semana-3)
+- [Escenarios de Calidad e Historias de Usuario](Semana-3)
 
 ### **Semana 4**
 - [Modelos de Arquitectura y Patrones de Diseño](Semana-4)
