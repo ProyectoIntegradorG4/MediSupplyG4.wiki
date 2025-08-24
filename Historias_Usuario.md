@@ -664,27 +664,17 @@ Scenario: Listado de proveedores
 **Feature**: F01 (Gestión y registro de productos médicos)
 
 ---
-### HU-WEB-001: Registro de Proveedores y Carga de Productos (OBLIGATORIA)
+### HU-WEB-003: Carga de Productos Individual (OBLIGATORIA) 
 **Como** Administrador de Compras  
-**Quiero** registrar proveedores y cargar productos médicos de manera individual y masiva  
+**Quiero** cargar productos médicos de manera individual
 **Para** mantener un catálogo actualizado de productos disponibles para la venta
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
-Feature: Registro de Proveedores y Carga de Productos
+Feature: Carga de Productos Individual
   Como Administrador de Compras
-  Quiero registrar proveedores y cargar productos
-  Para mantener catálogo actualizado
-
-  Scenario: Registro individual de proveedor
-    Given que soy un administrador de compras autenticado
-    And estoy en la pantalla de registro de proveedores
-    When completo los datos del proveedor
-    And adjunto certificados sanitarios requeridos
-    And confirmo el registro
-    Then el proveedor se registra exitosamente
-    And recibo confirmación de registro
-    And se valida la información automáticamente
+  Quiero cargar productos médicos de manera individual
+  Para mantener un catálogo actualizado de productos disponibles para la venta
 
   Scenario: Carga individual de producto
     Given que estoy registrando un producto
@@ -694,8 +684,40 @@ Feature: Registro de Proveedores y Carga de Productos
     Then el producto se registra en el catálogo
     And se asigna automáticamente al proveedor
     And se genera SKU único
+```
 
-  Scenario: Carga masiva de productos
+**Definition of Ready (DoR)**:
+- [ ] Campos obligatorios definidos
+- [ ] Validaciones de formato y obligatoriedad documentadas
+- [ ] Diseño de formulario de carga aprobado
+- [ ] APIs de registro de producto disponibles
+- [ ] Criterios de error definidos (ej. mensaje en caso de datos incompletos o inválidos)
+
+**Definition of Done (DoD)**:
+- [ ] Registro individual de productos funcionando en la aplicación web
+- [ ] Validaciones automáticas activas en todos los campos obligatorios
+- [ ] Mensajes de error claros mostrados al usuario en caso de fallas
+- [ ] Producto guardado correctamente en el catálogo y visible en el listado
+
+**Estimación**: 5 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-002 (Gestión de Compras y Proveedores)  
+**Feature**: F01 (Gestión y registro de productos médicos)
+
+---
+### HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
+**Como** Administrador de Compras  
+**Quiero** cargar productos médicos de manera masiva
+**Para** mantener un catálogo actualizado de productos disponibles para la venta
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Carga de Productos Masiva
+  Como Administrador de Compras
+  Quiero cargar productos médicos de manera masiva
+  Para mantener un catálogo actualizado de productos disponibles para la venta
+
+   Scenario: Carga masiva de productos
     Given que tengo un archivo Excel con productos
     When subo el archivo al sistema
     And valido el formato de datos
@@ -705,18 +727,20 @@ Feature: Registro de Proveedores y Carga de Productos
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Formularios de registro diseñados
-- [ ] Plantilla de carga masiva definida
-- [ ] Validaciones de datos especificadas
-- [ ] APIs de registro implementadas
+- [ ] Plantilla de carga masiva definida y aprobada (Excel/CSV)
+- [ ] Especificación de campos obligatorios y reglas de validación documentadas
+- [ ] Diseño de la interfaz de carga masiva aprobado
+- [ ]  APIs de carga masiva disponibles y probadas en ambiente de desarrollo
+- [ ] Criterios de error y mensajes de validación definidos
 
 **Definition of Done (DoD)**:
-- [ ] Registro individual funcionando
-- [ ] Carga masiva implementada
-- [ ] Validaciones automáticas activas
-- [ ] Generación automática de SKUs
+- [ ] Funcionalidad de carga masiva implementada y disponible en el sistema web
+- [ ] Validaciones automáticas activas sobre todos los registros cargados
+- [ ] Productos válidos y registrados correctamente en el catálogo
+- [ ] Errores de validación mostrados en pantalla
+- [ ] Procesamiento del archivo completado en menos de 3 segundos para cargas estándar
 
-**Estimación**: 13 Story Points  
+**Estimación**: 8 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-002 (Gestión de Compras y Proveedores)  
 **Feature**: F01 (Gestión y registro de productos médicos)
