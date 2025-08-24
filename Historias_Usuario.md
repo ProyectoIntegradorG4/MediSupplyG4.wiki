@@ -1339,9 +1339,10 @@ Scenario: Acceso autorizado según rol de usuario
 
 # 📋 Tabla Final de Historias de Usuario - Proyecto MediSupply
 
-| ID        | Nombre                  | Descripción              | PHU | Estimación<br> Horas | Prioridad |Requisito Calidad |
-|-----------|-------------------------|--------------------------|-----|----------------------|-----------|------------------|
-| HU-MOV-001| Ingreso App Movil       | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> **Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta |Requisito 9: Control de acceso y autenticación|
+| ID           | Nombre                  | Descripción              | PHU | Estimación<br> Horas | Prioridad |Requisito Calidad |
+|--------------|-------------------------|--------------------------|-----|----------------------|-----------|------------------|
+| HU-MOV-001   | Ingreso App Movil       | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> **Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta |Requisito 9: Control de acceso y autenticación|
+| HU-MOV-002   | Consulta de Clientes (OBLIGATORIA)| **Como** Gerente de Cuenta<br> **Quiero** consultar un listado de los clientes asignados a mi territorio <br> **Para** tener acceso inmediato a información de contacto y datos de clientes durante visitas | 5 | 15 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 
 
 
