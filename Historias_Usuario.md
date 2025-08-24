@@ -763,7 +763,7 @@ Feature: Lista de Productos
   And existen productos registrados en el catálogo
   When ingreso al módulo "Productos"
   And solicito ver el listado
-  Then el sistema muestra la lista de productos con sus datos principales (nombre, SKU, categoría, precio, estado)
+  Then el sistema muestra la lista de productos con sus datos principales
   And puedo filtrar por categoría, país, estado y rango de precio
   And puedo ordenar por nombre, SKU o fecha de actualización
   And puedo paginar los resultados
@@ -937,7 +937,52 @@ Feature: Registro de Vendedores y Planes de Venta
 
 ---
 
-### HU-WEB-003: Consulta de Reportes e Informes de Vendedores (OBLIGATORIA)
+### HU-WEB-009: Listado de Planes de Venta (OBLIGATORIA)
+**Como** Administrador de Ventas  
+**Quiero** un listado de planes de venta
+**Para** poder consultar o buscar los planes de venta creados
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Registro de Vendedores y Planes de Venta
+  Como Administrador de Ventas
+  Quiero un listado de planes de venta
+  Para poder consultar o buscar los planes de venta creados
+
+Scenario: Consulta del listado de planes de venta
+  Given que soy Administrador de Ventas autenticado
+  And existen planes de venta registrados en el sistema
+  When ingreso al módulo "Planes de Venta"
+  And solicito ver el listado
+  Then el sistema muestra la lista de planes con sus datos principales 
+  And puedo buscar un plan por nombre o periodo
+  And puedo filtrar por producto, región o estado
+  And puedo exportar el listado a Excel o PDF
+
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Campos a mostrar definidos
+- [ ] Reglas de búsqueda y filtrado especificadas
+- [ ] Diseño de la vista de listado aprobado
+- [ ] API de consulta de planes de venta disponible con soporte para filtros
+- [ ] Criterios de exportación (Excel/PDF) documentados.
+- [ ] Objetivo de rendimiento definido para la consulta
+
+**Definition of Done (DoD)**:
+- [ ] Listado de planes de venta visible en la aplicación con los campos definidos.
+- [ ] Funcionalidad de búsqueda y filtrado operativa.
+- [ ] Exportación de resultados a Excel y PDF implementada.
+- [ ] Manejo de estados: vacío, cargando y error con mensajes claros.
+- [ ] Consulta del listado responde en ≤3 segundos.
+
+**Estimación**: 3 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-003 (Gestión de Ventas y Clientes)  
+**Feature**: F01 (Registro y gestión de vendedores)
+
+---
+### HU-WEB-010: Consulta de Reportes e Informes de Vendedores (OBLIGATORIA)
 **Como** Supervisor de Ventas  
 **Quiero** consultar reportes e informes de los vendedores  
 **Para** monitorear el desempeño comercial y tomar decisiones informadas
@@ -988,14 +1033,14 @@ Feature: Consulta de Reportes de Vendedores
 - [ ] Exportación en múltiples formatos
 - [ ] Programación de envíos automáticos
 
-**Estimación**: 8 Story Points  
+**Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-003 (Gestión de Ventas y Clientes)  
 **Feature**: F04 (Consulta de reportes e informes de ventas)
 
 ---
 
-### HU-WEB-004: Consulta y Localización de Productos en Bodegas (OBLIGATORIA)
+### HU-WEB-011: Consulta y Localización de Productos en Bodegas (OBLIGATORIA)
 **Como** Supervisor de Inventario  
 **Quiero** consultar y localizar productos en las diferentes bodegas  
 **Para** optimizar la gestión de inventarios y responder consultas de disponibilidad
@@ -1044,14 +1089,14 @@ Feature: Consulta y Localización de Productos en Bodegas
 - [ ] Alertas de stock funcionando
 - [ ] Mapa visual de bodegas disponible
 
-**Estimación**: 10 Story Points  
+**Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-001 (Gestión de Inventario y Logística)  
 **Feature**: F01 (Localización de productos en bodegas)
 
 ---
 
-### HU-WEB-005: Generación de Rutas de Entrega (OBLIGATORIA)
+### HU-WEB-012: Generación de Rutas de Entrega (OBLIGATORIA)
 **Como** Supervisor de Logística  
 **Quiero** generar rutas óptimas de entrega para los vehículos  
 **Para** optimizar la distribución y reducir costos de transporte
@@ -1102,464 +1147,148 @@ Feature: Generación de Rutas de Entrega
 - [ ] Asignación de vehículos funcionando
 - [ ] Visualización en mapa integrada
 
-**Estimación**: 13 Story Points  
+**Estimación**: 8 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-001 (Gestión de Inventario y Logística)  
 **Feature**: F02 (Generación de rutas de entrega)
 
-## 4. Historias de Usuario - Backend/APIs
+---
 
-### HU-API-001: API de Gestión de Inventarios (OBLIGATORIA)
-**Como** Desarrollador del Sistema  
-**Quiero** APIs REST para operaciones CRUD de inventarios  
-**Para** soportar las funcionalidades web y móvil
+### HU-WEB-013: Login de Usuario a la aplicación WEB (OBLIGATORIA)
+**Como** Usuario de la aplicación web  
+**Quiero** poder loguearme a la aplicación  
+**Para** tener acceso inmediato a información a la que tengo acceso
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
-Feature: API Gestión Inventarios
-  Como Desarrollador del Sistema
-  Quiero APIs REST de inventarios
-  Para soportar aplicaciones cliente
+Feature: Usuario de la aplicación web
+  Como Supervisor de Logística
+  Quiero poder loguearme a la aplicación 
+  Para tener acceso inmediato a información a la que tengo acceso
 
-  Scenario: Consulta de inventario por SKU
-    Given que tengo un token de autenticación válido
-    When hago GET /api/v1/inventory/SKU123
-    Then recibo status 200
-    And recibo datos completos del inventario
-    And el tiempo de respuesta es menor a 500ms
-    And la respuesta incluye stock, ubicación, lote
+ Scenario: Inicio de sesión exitoso
+  Given que soy un usuario registrado en el sistema
+  And tengo credenciales válidas (usuario y contraseña)
+  When ingreso mis credenciales en el formulario de login
+  And confirmo el inicio de sesión
+  Then el sistema valida mis credenciales
+  And me muestra la pantalla principal con las opciones correspondientes
 
-  Scenario: Actualización de stock
-    Given que tengo permisos de escritura
-    When hago PUT /api/v1/inventory/SKU123
-    And envío nueva cantidad de stock
-    Then recibo status 200
-    And el stock se actualiza en base de datos
-    And se genera evento de auditoría
-    And se notifica a suscriptores en tiempo real
-
-  Scenario: Validación de datos
-    Given que intento actualizar inventario
-    When envío datos inválidos (stock negativo)
-    Then recibo status 400
-    And recibo mensaje de error descriptivo
-    And no se modifica la base de datos
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Especificación OpenAPI documentada
-- [ ] Modelo de datos de inventario definido
-- [ ] Requerimientos de seguridad especificados
-- [ ] Casos de prueba de API definidos
+- [ ] Campos de login definidos (usuario, contraseña)
+- [ ] Reglas de validación de credenciales especificadas.
+- [ ] Política de autenticación definida.
+- [ ] lujos de error documentados (credenciales inválidas, usuario bloqueado, error de servidor).
+- [ ] Diseño del formulario de login aprobado.
+- [ ] API de autenticación disponible.
+- [ ] Mensajes de error y confirmación definidos.
 
 **Definition of Done (DoD)**:
-- [ ] Endpoints REST implementados
-- [ ] Documentación Swagger generada
-- [ ] Validaciones de entrada implementadas
-- [ ] Pruebas de integración pasando
-- [ ] Logging y monitoreo configurado
+- [ ] Login implementado con validación de credenciales.
+- [ ] Autenticación activa según políticas de seguridad.
+- [ ] Acceso al sistema restringido por rol (solo ve las opciones permitidas).
+- [ ] Mensajes de error claros mostrados al usuario
+- [ ] Tiempo de respuesta del login ≤ 2 segundos.
 
-**Estimación**: 8 Story Points  
+**Estimación**:  Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
-**Épica**: EP-005 (APIs e Integración)  
-**Feature**: F-005-01 (APIs REST Core)
+**Épica**:  
+**Feature**: 
 
 ---
 
-### HU-API-002: Sistema de Autenticación y Autorización (OBLIGATORIA)
+### HU-WEB-014: Sistema de Autenticación
 **Como** Administrador del Sistema  
-**Quiero** un sistema robusto de autenticación y autorización  
+**Quiero** un sistema autenticación 
 **Para** controlar el acceso seguro a las funcionalidades del sistema
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
-Feature: Autenticación y Autorización
-  Como Administrador del Sistema
-  Quiero sistema de auth seguro
-  Para controlar acceso al sistema
+Feature: Administrador del Sistema 
+  Como Supervisor de Logística
+  Quiero un sistema autenticación 
+  Para controlar el acceso seguro a las funcionalidades del sistema
 
-  Scenario: Login exitoso
-    Given que un usuario tiene credenciales válidas
-    When hace POST /api/v1/auth/login
-    And envía email y password correctos
-    Then recibe status 200
-    And recibe JWT token válido
-    And el token expira en 24 horas
-    And se registra el evento de login
+ Scenario: Inicio de sesión exitoso
+  Given que soy un usuario registrado en el sistema
+  And tengo credenciales válidas (usuario y contraseña)
+  When ingreso mis credenciales en el formulario de login
+  And confirmo el inicio de sesión
+  Then el sistema valida mis credenciales
+  And me muestra la pantalla principal con las opciones correspondientes
 
-  Scenario: Autorización por roles
-    Given que un usuario tiene rol "Gerente"
-    When accede a endpoint que requiere rol "Supervisor"
-    Then recibe status 403 Forbidden
-    And recibe mensaje de permisos insuficientes
-    And se registra intento de acceso no autorizado
-
-  Scenario: Renovación de token
-    Given que tengo un token próximo a expirar
-    When hago POST /api/v1/auth/refresh
-    Then recibo nuevo token válido
-    And el token anterior se invalida
-    And mantengo la misma sesión de usuario
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Roles y permisos del sistema definidos
-- [ ] Estrategia de tokens JWT especificada
-- [ ] Requerimientos de seguridad documentados
-- [ ] Integración con base de datos de usuarios
+- [ ] Campos de login definidos (usuario, contraseña)
+- [ ] Reglas de validación de credenciales especificadas.
+- [ ] Política de autenticación definida.
+- [ ] lujos de error documentados (credenciales inválidas, usuario bloqueado, error de servidor).
+- [ ] Diseño del formulario de login aprobado.
+- [ ] API de autenticación disponible.
+- [ ] Mensajes de error y confirmación definidos.
 
 **Definition of Done (DoD)**:
-- [ ] JWT authentication implementado
-- [ ] Sistema de roles y permisos funcionando
-- [ ] Endpoints de auth seguros
-- [ ] Middleware de autorización implementado
-- [ ] Pruebas de seguridad pasando
+- [ ] Login implementado con validación de credenciales.
+- [ ] Autenticación activa según políticas de seguridad.
+- [ ] Acceso al sistema restringido por rol (solo ve las opciones permitidas).
+- [ ] Mensajes de error claros mostrados al usuario
+- [ ] Tiempo de respuesta del login ≤ 2 segundos.
 
-**Estimación**: 13 Story Points  
+**Estimación**:  Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
-**Épica**: EP-005 (APIs e Integración)  
-**Feature**: F-005-02 (Autenticación y Seguridad)
+**Épica**:  
+**Feature**: 
 
 ---
 
-## 4.1 Historias de Usuario - Atributos de Calidad Obligatorios
-
-### HU-ATR-001: Seguridad - Tácticas de Protección y Autenticación (OBLIGATORIA)
-**Como** Auditor de Seguridad  
-**Quiero** implementar tácticas de seguridad robustas  
-**Para** proteger el sistema contra amenazas y accesos no autorizados
+### HU-WEB-013: Login de Usuario a la aplicación WEB (OBLIGATORIA)
+**Como** Usuario de la aplicación web  
+**Quiero** poder loguearme a la aplicación  
+**Para** tener acceso inmediato a información a la que tengo acceso
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
-Feature: Tácticas de Seguridad
-  Como Auditor de Seguridad
-  Quiero implementar tácticas de protección
-  Para proteger el sistema contra amenazas
+Feature: Usuario de la aplicación web
+  Como Supervisor de Logística
+  Quiero poder loguearme a la aplicación 
+  Para tener acceso inmediato a información a la que tengo acceso
 
-  Scenario: Autenticación multifactor
-    Given que un usuario intenta acceder al sistema
-    When proporciona credenciales válidas
-    And se solicita código de verificación
-    Then debe ingresar código de segundo factor
-    And el acceso se registra en auditoría
-    And se valida la ubicación del acceso
+ Scenario: Inicio de sesión exitoso
+  Given que soy un usuario registrado en el sistema
+  And tengo credenciales válidas (usuario y contraseña)
+  When ingreso mis credenciales en el formulario de login
+  And confirmo el inicio de sesión
+  Then el sistema valida mis credenciales
+  And me muestra la pantalla principal con las opciones correspondientes
 
-  Scenario: Cifrado de datos sensibles
-    Given que se transmiten datos médicos
-    When se envían por la red
-    Then todos los datos están cifrados con TLS 1.3
-    And los datos en reposo están cifrados con AES-256
-    And las claves de cifrado se rotan automáticamente
-
-  Scenario: Prevención de ataques comunes
-    Given que el sistema está expuesto a internet
-    When se detectan intentos de ataque
-    Then se bloquean IPs maliciosas automáticamente
-    And se implementa rate limiting por usuario
-    And se registran todos los intentos de acceso
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Política de seguridad definida
-- [ ] Requerimientos de cifrado especificados
-- [ ] Estrategia de autenticación multifactor diseñada
-- [ ] Plan de respuesta a incidentes documentado
+- [ ] Campos de login definidos (usuario, contraseña)
+- [ ] Reglas de validación de credenciales especificadas.
+- [ ] Política de autenticación definida.
+- [ ] lujos de error documentados (credenciales inválidas, usuario bloqueado, error de servidor).
+- [ ] Diseño del formulario de login aprobado.
+- [ ] API de autenticación disponible.
+- [ ] Mensajes de error y confirmación definidos.
 
 **Definition of Done (DoD)**:
-- [ ] MFA implementado y funcionando
-- [ ] Cifrado end-to-end activo
-- [ ] Protección contra ataques implementada
-- [ ] Auditoría de seguridad funcionando
-- [ ] Pruebas de penetración pasando
+- [ ] Login implementado con validación de credenciales.
+- [ ] Autenticación activa según políticas de seguridad.
+- [ ] Acceso al sistema restringido por rol (solo ve las opciones permitidas).
+- [ ] Mensajes de error claros mostrados al usuario
+- [ ] Tiempo de respuesta del login ≤ 2 segundos.
 
-**Estimación**: 8 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F01 (Seguridad Integral)
+**Estimación**:  Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**:  
+**Feature**: 
 
 ---
 
-### HU-ATR-002: Integración - Conectividad entre Sistemas (OBLIGATORIA)
-**Como** Arquitecto de Sistemas  
-**Quiero** implementar tácticas de integración robustas  
-**Para** conectar el sistema con sistemas externos y garantizar interoperabilidad
-
-**Criterios de Aceptación (Gherkin)**:
-```gherkin
-Feature: Tácticas de Integración
-  Como Arquitecto de Sistemas
-  Quiero implementar conectividad robusta
-  Para integrar con sistemas externos
-
-  Scenario: APIs REST funcionales
-    Given que el sistema debe integrarse con sistemas externos
-    When se solicitan datos de inventario
-    Then las APIs responden en menos de 2 segundos
-    And los datos están en formato estándar (JSON)
-    And se manejan errores de manera elegante
-    And se implementa retry automático
-
-  Scenario: Integración con sistemas regulatorios
-    Given que se requiere validar certificados sanitarios
-    When se consulta un sistema regulatorio
-    Then la conexión se establece de manera segura
-    And se valida la autenticidad de la respuesta
-    And se cachean resultados para optimizar rendimiento
-    And se maneja fallo graceful del sistema externo
-
-  Scenario: Sincronización de datos
-    Given que hay múltiples fuentes de datos
-    When se actualiza información en un sistema
-    Then se propaga la actualización a todos los sistemas
-    And se mantiene consistencia de datos
-    And se resuelven conflictos automáticamente
-```
-
-**Definition of Ready (DoR)**:
-- [ ] Arquitectura de integración diseñada
-- [ ] APIs externas documentadas
-- [ ] Estrategia de sincronización definida
-- [ ] Plan de manejo de fallos especificado
-
-**Definition of Done (DoD)**:
-- [ ] APIs REST funcionando
-- [ ] Integración con sistemas externos activa
-- [ ] Sincronización de datos implementada
-- [ ] Manejo de fallos funcionando
-- [ ] Pruebas de integración pasando
-
-**Estimación**: 10 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F02 (Integración de Sistemas)
-
----
-
-### HU-ATR-003: Confidencialidad - Protección de Datos Sensibles (OBLIGATORIA)
-**Como** Oficial de Cumplimiento  
-**Quiero** implementar tácticas de confidencialidad  
-**Para** proteger información médica sensible y cumplir regulaciones
-
-**Criterios de Aceptación (Gherkin)**:
-```gherkin
-Feature: Tácticas de Confidencialidad
-  Como Oficial de Cumplimiento
-  Quiero proteger datos sensibles
-  Para cumplir regulaciones de privacidad
-
-  Scenario: Enmascaramiento de datos sensibles
-    Given que se muestran datos médicos
-    When se accede desde diferentes roles
-    Then los datos se enmascaran según permisos
-    And solo usuarios autorizados ven información completa
-    And se registra cada acceso a datos sensibles
-    And se implementa principio de menor privilegio
-
-  Scenario: Auditoría de acceso a datos
-    Given que se accede a información confidencial
-    When un usuario consulta datos médicos
-    Then se registra timestamp, usuario y datos consultados
-    And se genera alerta para accesos sospechosos
-    And se mantiene trazabilidad completa
-    And se pueden generar reportes de auditoría
-
-  Scenario: Cifrado de datos en tránsito y reposo
-    Given que se transmiten datos médicos
-    When se envían entre sistemas
-    Then todos los datos están cifrados
-    And las claves de cifrado se gestionan de manera segura
-    And se implementa rotación automática de claves
-    And se valida integridad de datos
-```
-
-**Definition of Ready (DoR)**:
-- [ ] Política de confidencialidad definida
-- [ ] Requerimientos regulatorios documentados
-- [ ] Estrategia de enmascaramiento diseñada
-- [ ] Plan de auditoría especificado
-
-**Definition of Done (DoD)**:
-- [ ] Enmascaramiento de datos implementado
-- [ ] Auditoría de acceso funcionando
-- [ ] Cifrado end-to-end activo
-- [ ] Trazabilidad completa implementada
-- [ ] Cumplimiento regulatorio verificado
-
-**Estimación**: 8 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F03 (Confidencialidad de Datos)
-
----
-
-### HU-ATR-004: Disponibilidad - Alta Disponibilidad del Sistema (OBLIGATORIA)
-**Como** Ingeniero de Operaciones  
-**Quiero** implementar tácticas de alta disponibilidad  
-**Para** garantizar que el sistema esté operativo 99.95% del tiempo
-
-**Criterios de Aceptación (Gherkin)**:
-```gherkin
-Feature: Tácticas de Alta Disponibilidad
-  Como Ingeniero de Operaciones
-  Quiero implementar alta disponibilidad
-  Para garantizar 99.95% uptime mensual
-
-  Scenario: Redundancia de componentes críticos
-    Given que el sistema debe estar siempre disponible
-    When un servidor de base de datos falla
-    Then el sistema continúa funcionando
-    And se activa automáticamente el servidor de respaldo
-    And no hay pérdida de datos
-    And se notifica al equipo de operaciones
-
-  Scenario: Load balancing automático
-    Given que hay múltiples instancias del sistema
-    When la carga aumenta significativamente
-    Then se distribuye la carga automáticamente
-    And se crean nuevas instancias según necesidad
-    And el rendimiento se mantiene estable
-    And se monitorea la salud de cada instancia
-
-  Scenario: Recuperación automática de fallos
-    Given que un componente del sistema falla
-    When se detecta el fallo
-    Then se inicia recuperación automática
-    And se redirige el tráfico a componentes sanos
-    And se registra el incidente para análisis
-    And se notifica al equipo de soporte
-```
-
-**Definition of Ready (DoR)**:
-- [ ] Arquitectura de alta disponibilidad diseñada
-- [ ] Estrategia de redundancia definida
-- [ ] Plan de recuperación de desastres documentado
-- [ ] Requerimientos de SLA especificados
-
-**Definition of Done (DoD)**:
-- [ ] Redundancia de componentes implementada
-- [ ] Load balancing funcionando
-- [ ] Recuperación automática activa
-- [ ] Monitoreo de disponibilidad funcionando
-- [ ] SLA de 99.95% cumplido
-
-**Estimación**: 13 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F04 (Alta Disponibilidad)
-
----
-
-### HU-ATR-005: Escalabilidad - Capacidad de Crecimiento (OBLIGATORIA)
-**Como** Arquitecto de Sistemas  
-**Quiero** implementar tácticas de escalabilidad  
-**Para** que el sistema pueda crecer según la demanda
-
-**Criterios de Aceptación (Gherkin)**:
-```gherkin
-Feature: Tácticas de Escalabilidad
-  Como Arquitecto de Sistemas
-  Quiero implementar escalabilidad
-  Para que el sistema crezca con la demanda
-
-  Scenario: Auto-scaling horizontal
-    Given que el sistema debe manejar picos de carga
-    When la demanda aumenta significativamente
-    Then se crean automáticamente nuevas instancias
-    And la carga se distribuye entre todas las instancias
-    And el rendimiento se mantiene estable
-    And se optimiza el uso de recursos
-
-  Scenario: Escalabilidad de base de datos
-    Given que la base de datos debe manejar más datos
-    When se alcanza el límite de capacidad
-    Then se implementa particionamiento automático
-    And se distribuyen los datos entre múltiples nodos
-    And las consultas se optimizan automáticamente
-    And se mantiene la consistencia de datos
-
-  Scenario: Escalabilidad de almacenamiento
-    Given que se requiere más espacio de almacenamiento
-    When se alcanza el límite actual
-    Then se expande automáticamente el almacenamiento
-    And se distribuyen los datos de manera eficiente
-    And se mantiene el rendimiento de acceso
-    And se implementa backup automático
-```
-
-**Definition of Ready (DoR)**:
-- [ ] Arquitectura de escalabilidad diseñada
-- [ ] Estrategia de auto-scaling definida
-- [ ] Plan de particionamiento de base de datos especificado
-- [ ] Requerimientos de crecimiento documentados
-
-**Definition of Done (DoD)**:
-- [ ] Auto-scaling horizontal implementado
-- [ ] Escalabilidad de base de datos funcionando
-- [ ] Escalabilidad de almacenamiento activa
-- [ ] Monitoreo de escalabilidad funcionando
-- [ ] Pruebas de carga pasando
-
-**Estimación**: 13 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F05 (Escalabilidad Automática)
-
----
-
-### HU-ATR-006: Latencia - Tiempos de Respuesta Optimizados (OBLIGATORIA)
-**Como** Ingeniero de Rendimiento  
-**Quiero** implementar tácticas de optimización de latencia  
-**Para** garantizar respuestas < 2 segundos en consultas críticas
-
-**Criterios de Aceptación (Gherkin)**:
-```gherkin
-Feature: Tácticas de Optimización de Latencia
-  Como Ingeniero de Rendimiento
-  Quiero optimizar tiempos de respuesta
-  Para garantizar respuestas menos de 2 segundos
-
-  Scenario: Caché inteligente
-    Given que se requieren consultas frecuentes
-    When se accede a datos de inventario
-    Then se sirven desde caché cuando es posible
-    And el caché se actualiza automáticamente
-    And se implementa estrategia de invalidación
-    And se optimiza el tamaño del caché
-
-  Scenario: Optimización de consultas
-    Given que se ejecutan consultas complejas
-    When se consulta la base de datos
-    Then las consultas están optimizadas
-    And se utilizan índices apropiados
-    And se implementa paginación eficiente
-    And se monitorea el tiempo de ejecución
-
-  Scenario: CDN y distribución geográfica
-    Given que hay usuarios en múltiples ubicaciones
-    When se accede a recursos estáticos
-    Then se sirven desde el CDN más cercano
-    And se optimiza la latencia de red
-    And se implementa compresión de datos
-    And se monitorea la latencia por región
-```
-
-**Definition of Ready (DoR)**:
-- [ ] Estrategia de caché definida
-- [ ] Plan de optimización de consultas especificado
-- [ ] Estrategia de CDN diseñada
-- [ ] Requerimientos de latencia documentados
-
-**Definition of Done (DoD)**:
-- [ ] Sistema de caché implementado
-- [ ] Consultas optimizadas funcionando
-- [ ] CDN configurado y funcionando
-- [ ] Monitoreo de latencia activo
-- [ ] Latencia < 2 segundos verificada
-
-**Estimación**: 8 Story Points  
-**Prioridad**: MUST HAVE (Atributo de Calidad Obligatorio)  
-**Épica**: EP-004 (Atributos de Calidad y Arquitectura)  
-**Feature**: F06 (Optimización de Latencia)
 
 ## 5. Backlog Priorizado - Funcionalidades Mínimas Obligatorias
 
