@@ -795,7 +795,110 @@ Feature: Lista de Productos
 **Feature**: F01 (Gestión y registro de productos médicos)
 ---
 
-### HU-WEB-002: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
+### HU-WEB-006: Registro de Vendedores (OBLIGATORIA)
+**Como** Administrador de Ventas  
+**Quiero** registrar vendedores individualmente 
+**Para** gestionar la fuerza comercial
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Registro de Vendedores y Planes de Venta
+  Como Administrador de Ventas
+  Quiero registrar vendedores individualmente
+  Para gestionar fuerza comercial
+
+  Scenario: Registro exitoso de vendedor
+    Given que soy un administrador de ventas autenticado
+    And estoy en la pantalla de registro de vendedores
+    When completo los datos personales del vendedor
+    And asigno territorio y credenciales
+    And confirmo el registro
+    Then el vendedor se registra exitosamente
+    And recibe credenciales por email
+    And se crea usuario en el sistema
+
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Campos obligatorios definidos
+- [ ] Validaciones de formato y obligatoriedad documentadas
+- [ ] Diseño del formulario de registro aprobado.
+- [ ] APIs de registro de vendedores disponibles.
+- [ ] Reglas de negocio definidas
+- [ ] Mensajes de error y confirmación definidos.
+
+**Definition of Done (DoD)**:
+- [ ] Registro individual de vendedores funcionando en la aplicación web.
+- [ ] Validaciones automáticas activas en todos los campos obligatorios.
+- [ ] Mensajes de error claros al ingresar datos inválidos o duplicados.
+- [ ] Vendedor registrado correctamente y visible en el listado de la fuerza comercial.
+- [ ] Acceso al sistema habilitado según rol/permisos asignados.
+
+**Estimación**: 3 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-003 (Gestión de Ventas y Clientes)  
+**Feature**: F01 (Registro y gestión de vendedores)
+
+---
+### HU-WEB-006: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
+**Como** Administrador de Ventas  
+**Quiero** registrar vendedores individualmente y crear planes de venta  
+**Para** gestionar la fuerza comercial y establecer metas de ventas
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Registro de Vendedores y Planes de Venta
+  Como Administrador de Ventas
+  Quiero registrar vendedores y crear planes
+  Para gestionar fuerza comercial
+
+  Scenario: Registro exitoso de vendedor
+    Given que soy un administrador de ventas autenticado
+    And estoy en la pantalla de registro de vendedores
+    When completo los datos personales del vendedor
+    And asigno territorio y credenciales
+    And confirmo el registro
+    Then el vendedor se registra exitosamente
+    And recibe credenciales por email
+    And se crea usuario en el sistema
+
+  Scenario: Creación de plan de venta
+    Given que estoy creando un plan de venta
+    When defino metas por producto y zona
+    And asigno objetivos a vendedores específicos
+    And establezco período de vigencia
+    Then el plan se crea exitosamente
+    And se notifica a los vendedores asignados
+    And se activa el seguimiento automático
+
+  Scenario: Asignación de territorio
+    Given que estoy registrando un vendedor
+    When selecciono territorio de asignación
+    And visualizo la distribución geográfica
+    Then se valida que no haya conflictos
+    And se asigna el territorio correctamente
+    And se actualiza el mapa de cobertura
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Formulario de registro de vendedores diseñado
+- [ ] Sistema de asignación territorial definido
+- [ ] Estructura de planes de venta especificada
+- [ ] APIs de gestión de vendedores implementadas
+
+**Definition of Done (DoD)**:
+- [ ] Registro de vendedores funcional
+- [ ] Creación de planes de venta implementada
+- [ ] Asignación territorial funcionando
+- [ ] Notificaciones automáticas activas
+
+**Estimación**: 8 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-003 (Gestión de Ventas y Clientes)  
+**Feature**: F01 (Registro y gestión de vendedores)
+
+---
+### HU-WEB-006: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
 **Como** Administrador de Ventas  
 **Quiero** registrar vendedores individualmente y crear planes de venta  
 **Para** gestionar la fuerza comercial y establecer metas de ventas
