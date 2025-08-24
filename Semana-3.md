@@ -1,4 +1,4 @@
-# Semana 3 - Escenarios de Calidad y Historias de Usuario
+# Semana 3 - Escenarios de Calidad e Historias de Usuario
 
 ## **1. Hoja de trabajo escenarios de calidad (20 puntos)**
 
