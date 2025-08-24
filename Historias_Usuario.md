@@ -584,6 +584,86 @@ Feature: Consulta de Entregas Programadas
 
 ## 4. Historias de Usuario - Componente Web
 
+### HU-WEB-001: Registro de Proveedores (OBLIGATORIA)
+**Como** Administrador de Compras  
+**Quiero** registrar proveedores 
+**Para** garantizar un portafolio actualizado para los procesos de adquisición
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Registro de Proveedores
+  Como Administrador de Compras
+  Quiero registrar proveedores
+  Para garantizar un portafolio actualizado para los procesos de adquisición
+
+  Scenario: Registro individual de proveedor
+    Given que soy un administrador de compras autenticado
+    And estoy en la pantalla de registro de proveedores
+    When completo los datos del proveedor
+    And adjunto certificados sanitarios requeridos
+    And confirmo el registro
+    Then el proveedor se registra exitosamente
+    And recibo confirmación de registro
+    And se valida la información automáticamente
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Formularios de registro diseñados
+- [ ] Validaciones de datos especificadas
+- [ ] APIs de registro implementadas
+
+**Definition of Done (DoD)**:
+- [ ] Registro individual funcionando
+- [ ] Validaciones automáticas activas
+- [ ] Generación automática de SKUs
+
+**Estimación**: 5 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-002 (Gestión de Compras y Proveedores)  
+**Feature**: F01 (Gestión y registro de productos médicos)
+
+---
+### HU-WEB-002: Listado de Proveedores
+**Como** Administrador de Compras  
+**Quiero**  poder ver el listado de proveedores creados
+**Para** consultar o buscar los proveedores creados
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Listado de Proveedores
+  Como Administrador de Compras
+  Quiero poder ver el listado de proveedores creados
+  Para consultar o buscar los proveedores creados
+
+Scenario: Listado de proveedores
+  Given que existen proveedores registrados en el sistema
+  When ingreso al módulo de proveedores
+  And solicito ver el listado de proveedores
+  Then el sistema muestra la lista completa de proveedores
+  And se visualizan sus datos principales (nombre, NIT, país, estado de certificación)
+  And puedo aplicar filtros por país, tipo de producto o estado de vigencia
+  And puedo exportar el listado a Excel o PDF
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Requerimientos de listado de proveedores documentados
+- [ ] Definición de campos a mostrar (nombre, NIT, país, certificación, estado)
+- [ ] Criterios de filtrado y búsqueda especificados
+- [ ] Diseño de la interfaz de listado aprobado
+- [ ] APIs de consulta de proveedores disponibles
+
+**Definition of Done (DoD)**:
+- [ ] Listado de proveedores visible en la aplicación
+- [ ] Filtros de búsqueda funcionando
+- [ ] Resultados exportables a Excel y PDF
+- [ ] Respuesta del listado en < 2 segundos
+
+**Estimación**: 3 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-002 (Gestión de Compras y Proveedores)  
+**Feature**: F01 (Gestión y registro de productos médicos)
+
+---
 ### HU-WEB-001: Registro de Proveedores y Carga de Productos (OBLIGATORIA)
 **Como** Administrador de Compras  
 **Quiero** registrar proveedores y cargar productos médicos de manera individual y masiva  
