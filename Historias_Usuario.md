@@ -857,10 +857,18 @@ Feature: Registro de Vendedores y Planes de Venta
   And existen vendedores registrados en el sistema
   When ingreso al módulo "Vendedores"
   And solicito ver el listado
-  Then el sistema muestra la lista de vendedores con sus datos principales (nombre, documento, correo, teléfono, zona asignada, estado)
+  Then el sistema muestra la lista de vendedores con sus datos principales
   And puedo buscar un vendedor por nombre, documento o correo
   And puedo filtrar por zona asignada o estado
   And puedo exportar el listado a Excel o PDF
+
+ Scenario: Asignación de territorio
+    Given que estoy registrando un vendedor
+    When selecciono territorio de asignación
+    And visualizo la distribución geográfica
+    Then se valida que no haya conflictos
+    And se asigna el territorio correctamente
+    And se actualiza el mapa de cobertura
 ```
 
 **Definition of Ready (DoR)**:
@@ -884,27 +892,17 @@ Feature: Registro de Vendedores y Planes de Venta
 **Feature**: F01 (Registro y gestión de vendedores)
 
 ---
-### HU-WEB-006: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
+### HU-WEB-008: Creación de Planes de Venta (OBLIGATORIA)
 **Como** Administrador de Ventas  
-**Quiero** registrar vendedores individualmente y crear planes de venta  
-**Para** gestionar la fuerza comercial y establecer metas de ventas
+**Quiero** crear planes de venta
+**Para** establecer metas de ventas
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
 Feature: Registro de Vendedores y Planes de Venta
   Como Administrador de Ventas
-  Quiero registrar vendedores y crear planes
-  Para gestionar fuerza comercial
-
-  Scenario: Registro exitoso de vendedor
-    Given que soy un administrador de ventas autenticado
-    And estoy en la pantalla de registro de vendedores
-    When completo los datos personales del vendedor
-    And asigno territorio y credenciales
-    And confirmo el registro
-    Then el vendedor se registra exitosamente
-    And recibe credenciales por email
-    And se crea usuario en el sistema
+  Quiero crear planes de venta
+  Para establecer metas de ventas
 
   Scenario: Creación de plan de venta
     Given que estoy creando un plan de venta
@@ -914,29 +912,25 @@ Feature: Registro de Vendedores y Planes de Venta
     Then el plan se crea exitosamente
     And se notifica a los vendedores asignados
     And se activa el seguimiento automático
-
-  Scenario: Asignación de territorio
-    Given que estoy registrando un vendedor
-    When selecciono territorio de asignación
-    And visualizo la distribución geográfica
-    Then se valida que no haya conflictos
-    And se asigna el territorio correctamente
-    And se actualiza el mapa de cobertura
+ 
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Formulario de registro de vendedores diseñado
-- [ ] Sistema de asignación territorial definido
-- [ ] Estructura de planes de venta especificada
-- [ ] APIs de gestión de vendedores implementadas
+- [ ] Campos requeridos definidos
+- [ ] Reglas de negocio documentadas
+- [ ] Validaciones de datos especificadas
+- [ ] Diseño de la interfaz de creación de planes aprobado.
+- [ ] API para registrar planes de venta disponible.
+- [ ] Mensajes de error y confirmación definidos.
 
 **Definition of Done (DoD)**:
-- [ ] Registro de vendedores funcional
-- [ ] Creación de planes de venta implementada
-- [ ] Asignación territorial funcionando
-- [ ] Notificaciones automáticas activas
+- [ ] Creación de planes de venta funcionando en la aplicación web.
+- [ ] Validaciones activas en todos los campos obligatorios.
+- [ ] Manejo de errores implementado
+- [ ] Plan de ventas guardado correctamente en la base de datos.
+- [ ] Plan disponible para consulta en el listado de planes de ventas.
 
-**Estimación**: 8 Story Points  
+**Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**: EP-003 (Gestión de Ventas y Clientes)  
 **Feature**: F01 (Registro y gestión de vendedores)
