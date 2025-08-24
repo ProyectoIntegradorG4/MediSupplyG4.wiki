@@ -1402,7 +1402,7 @@ Scenario: Acceso autorizado según rol de usuario
 ### Métricas Críticas - Funcionalidades Mínimas Obligatorias
 | Métrica | Objetivo | Frecuencia | Responsable |
 |---|---|---|---|
-| **Funcionalidades Comprometidas** | **23/23 historias obligatorias** | **Semanal** | **PMs** |
+| **Funcionalidades Comprometidas** | **22/25 historias obligatorias** | **Semanal** | **PMs** |
 | **Progreso hacia Semana 16** | **100% prototipo demostrable** | **Semanal** | **Sponsor** |
 | **Atributos de Calidad** | **6/6 atributos implementados** | **Continua** | **Tech Lead** |
 | **Riesgos Críticos** | **0 riesgos bloqueantes** | **Diario** | **PMs** |
@@ -1455,7 +1455,7 @@ Scenario: Acceso autorizado según rol de usuario
 9. **Consulta de las entregas programadas** - HU-MOV-010
 
 
-**TOTAL: 18 HISTORIAS DE USUARIO OBLIGATORIAS - Total PHU: 95  Comprometidos obligatorios + 17 PHU adicional comprometidos**
+**TOTAL: 18 HISTORIAS DE USUARIO OBLIGATORIAS - Total PHU: 95  Comprometidos obligatorios + 17 PHU adicional comprometidos**<BR>
 **TOTAL PHU COMPROMETIDOS SEGUN CAPACIDAD EQUIPO :112**
 
 ---
