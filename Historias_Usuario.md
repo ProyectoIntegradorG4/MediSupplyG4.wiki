@@ -1369,10 +1369,8 @@ Scenario: Acceso autorizado según rol de usuario
 ---
 
 # Totales Finales
-- **Funcionalidades**: 33  
-- **Atributos de Calidad**: 15  
-- **Total Historias**: 48  
-- **Total Story Points**: ≈ 198 (redistribuidos, no cambiaron)  
+- **Total Historias**: 25  
+- **Total Story Points**: ≈ 124 
 
 
 
