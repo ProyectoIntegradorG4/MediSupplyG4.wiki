@@ -1341,8 +1341,7 @@ Scenario: Acceso autorizado según rol de usuario
 
 | ID        | Nombre | Descripción | PHU | Estimación Horas | Prioridad |Requisito Calidad |
 |-----------|-------------------------|------------|-----------|-------|---------|----------|
-| HU-MOV-001 | Ingreso App Movil | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> 
-**Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta ||
+| HU-MOV-001 | Ingreso App Movil | **Como** Usuario de la aplicacion Movil<br> **Quiero** poder loguearme a la aplicación <br> **Para** tener acceso inmediato a información a la que tengo acceso | 5 | 15 | Alta |Requisito 9: Control de acceso y autenticación|
 
 
 
