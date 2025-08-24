@@ -746,6 +746,54 @@ Feature: Carga de Productos Masiva
 **Feature**: F01 (Gestión y registro de productos médicos)
 
 ---
+### HU-WEB-005: Lista de Productos
+**Como** Administrador de Compras  
+**Quiero** consultar un listado de los productos
+**Para** tener acceso inmediato de los productos disponibles para la venta
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Lista de Productos
+  Como Administrador de Compras
+  Quiero consultar un listado de los productos
+  Para tener acceso inmediato de los productos disponibles para la venta
+
+  Scenario: Consulta del listado de productos
+  Given que soy Administrador de Compras autenticado
+  And existen productos registrados en el catálogo
+  When ingreso al módulo "Productos"
+  And solicito ver el listado
+  Then el sistema muestra la lista de productos con sus datos principales (nombre, SKU, categoría, precio, estado)
+  And puedo filtrar por categoría, país, estado y rango de precio
+  And puedo ordenar por nombre, SKU o fecha de actualización
+  And puedo paginar los resultados
+  And puedo exportar el listado a Excel o PDF
+
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Campos a mostrar definidos
+- [ ] Reglas de filtrado y ordenamiento especificadas
+- [ ] Paginación y límites de página definidos
+- [ ] Diseño de la vista de lista aprobado
+- [ ] API(s) de consulta disponibles con parámetros de filtro
+- [ ] Criterios de exportación (Excel/PDF) acordados
+- [ ] Objetivo de rendimiento definido para la consulta
+
+**Definition of Done (DoD)**:
+- [ ] Listado visible con columnas acordadas
+- [ ] Filtros funcionales
+- [ ] Ordenamiento por todas las columnas
+- [ ] Paginación implementada y usable
+- [ ] Exportación a Excel y PDF operativa
+- [ ] Manejo de estados: vacío, cargando y error con mensajes claros
+- [ ] Métrica de rendimiento cumple el objetivo
+
+**Estimación**: 3 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-002 (Gestión de Compras y Proveedores)  
+**Feature**: F01 (Gestión y registro de productos médicos)
+---
 
 ### HU-WEB-002: Registro de Vendedores y Creación de Planes de Venta (OBLIGATORIA)
 **Como** Administrador de Ventas  
