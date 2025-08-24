@@ -91,7 +91,52 @@ graph TD
 
 ## 3. Historias de Usuario - Componente Móvil
 
-### HU-MOV-001: Consulta de Clientes (OBLIGATORIA)
+### HU-MOV-001: Ingreso App Movil
+**Como** Usuario de la aplicación Movil  
+**Quiero** poder loguearme a la aplicación   
+**Para**  tener acceso inmediato a información a la que tengo acceso
+
+**Criterios de Aceptación (Gherkin)**:
+```gherkin
+Feature: Consulta de Clientes Móvil
+  Como Usuario de la aplicación Movil 
+  Quiero poder loguearme a la aplicación 
+  Para  tener acceso inmediato a información a la que tengo acceso
+
+  Scenario: Inicio de sesión exitoso en la aplicación móvil
+    Given que soy un usuario registrado en el sistema
+    And tengo credenciales válidas (usuario y contraseña)
+    When ingreso mis credenciales en la aplicación móvil
+    And confirmo el inicio de sesión
+    Then el sistema valida mis credenciales
+    And me muestra la pantalla principal con las opciones correspondientes a mi rol
+
+```
+
+**Definition of Ready (DoR)**:
+- [ ] Campos de login definidos (usuario, contraseña).
+- [ ] Políticas de autenticación y seguridad documentadas
+- [ ] Reglas de bloqueo por intentos fallidos especificadas.
+- [ ] API de autenticación móvil disponible y probada.
+- [ ] Diseño de la pantalla de login aprobado para Android/iOS.
+- [ ] Mensajes de error y confirmación definidos.
+
+**Definition of Done (DoD)**:
+- [ ] Inicio de sesión implementado en la app móvil (Android e iOS).
+- [ ] Validación de credenciales activa contra el sistema central.
+- [ ] Autenticación habilitada según políticas de seguridad.
+- [ ] Bloqueo de cuenta por intentos fallidos funcionando.
+- [  Mensajes de error claros mostrados en la app móvil.
+- [ ] Registro de auditoría generado (usuario, fecha, dispositivo, IP, resultado del intento).
+- [ } Tiempo de respuesta del login en móvil ≤ 2 segundos.
+
+**Estimación**: 5 Story Points  
+**Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
+**Épica**: EP-001 (Gestión de Fuerza Comercial en Campo)  
+**Feature**: F01 (Consulta de clientes)
+
+---
+### HU-MOV-002: Consulta de Clientes (OBLIGATORIA)
 **Como** Gerente de Cuenta  
 **Quiero** consultar un listado de los clientes asignados a mi territorio  
 **Para** tener acceso inmediato a información de contacto y datos de clientes durante visitas
@@ -140,7 +185,7 @@ Feature: Consulta de Clientes Móvil
 
 ---
 
-### HU-MOV-002: Consulta de Ruta de Visita (OBLIGATORIA)
+### HU-MOV-003: Consulta de Ruta de Visita (OBLIGATORIA)
 **Como** Gerente de Cuenta  
 **Quiero** consultar, dada una fecha, la ruta de visitas sugerida que debo hacer  
 **Para** optimizar mi tiempo y cumplir con el plan de visitas establecido
@@ -195,7 +240,7 @@ Feature: Consulta de Ruta de Visita
 
 ---
 
-### HU-MOV-003: Registro de Visita a Cliente (OBLIGATORIA)
+### HU-MOV-004: Registro de Visita a Cliente (OBLIGATORIA)
 **Como** Gerente de Cuenta  
 **Quiero** registrar una visita a un cliente  
 **Para** mantener un historial completo de interacciones y seguimiento comercial
@@ -245,7 +290,7 @@ Feature: Registro de Visita a Cliente
 
 ---
 
-### HU-MOV-004: Creación de Pedidos en Línea (OBLIGATORIA)
+### HU-MOV-005: Creación de Pedidos en Línea (OBLIGATORIA)
 **Como** Gerente de Cuenta  
 **Quiero** crear un pedido en línea con consulta de inventario en tiempo real  
 **Para** agilizar el proceso de ventas y responder inmediatamente a la demanda del cliente
@@ -302,7 +347,7 @@ Feature: Creación de Pedidos en Línea
 
 ---
 
-### HU-MOV-005: Cargar Evidencia Foto/Video y Redactar Comentario (OBLIGATORIA)
+### HU-MOV-006: Cargar Evidencia Foto/Video y Redactar Comentario (OBLIGATORIA)
 **Como** Gerente de Cuenta  
 **Quiero** cargar una Foto/Video como evidencia del correcto uso del equipo, brindando un comentario de recomendación.  
 **Para** mejorar la calidad de las visitas y proporcionar valor agregado al cliente
@@ -359,7 +404,7 @@ Feature: Procesamiento de Video y Recomendaciones
 
 ## 2.2 Historias de Usuario - Móvil Clientes Institucionales
 
-### HU-MOV-006: Registro de Cliente (OBLIGATORIA)
+### HU-MOV-007: Registro de Cliente (OBLIGATORIA)
 **Como** Cliente Institucional  
 **Quiero** registrarme en la aplicación móvil  
 **Para** acceder a los servicios de autogestión y realizar pedidos
@@ -414,7 +459,7 @@ Feature: Registro de Cliente Institucional
 
 ---
 
-### HU-MOV-007: Creación de Pedido (OBLIGATORIA)
+### HU-MOV-008: Creación de Pedido (OBLIGATORIA)
 **Como** Cliente Institucional  
 **Quiero** crear un nuevo pedido basado en el inventario disponible actualmente  
 **Para** solicitar productos médicos de manera autónoma y eficiente
@@ -471,7 +516,7 @@ Feature: Creación de Pedido por Cliente
 
 ---
 
-### HU-MOV-008: Consulta de Estados de Pedidos (OBLIGATORIA)
+### HU-MOV-009: Consulta de Estados de Pedidos (OBLIGATORIA)
 **Como** Cliente Institucional  
 **Quiero** consultar el estado de los pedidos que he creado  
 **Para** hacer seguimiento del progreso de mis solicitudes
@@ -527,7 +572,7 @@ Feature: Consulta de Estados de Pedidos
 
 ---
 
-### HU-MOV-009: Consulta de Entregas Programadas (OBLIGATORIA)
+### HU-MOV-010: Consulta de Entregas Programadas (OBLIGATORIA)
 **Como** Cliente Institucional  
 **Quiero** consultar el estado actual y el histórico de las entregas que solicité  
 **Para** planificar la recepción de productos y coordinar con mi equipo
