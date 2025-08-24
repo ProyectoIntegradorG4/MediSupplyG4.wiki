@@ -1337,7 +1337,7 @@ Scenario: Acceso autorizado según rol de usuario
 
 ## 5. Backlog Priorizado - Funcionalidades Mínimas Obligatorias
 
-# 📋 Tabla Final de Historias de Usuario - Proyecto MediSupply
+# Tabla Final de Historias de Usuario - Proyecto MediSupply
 
 | ID           | Nombre                  | Descripción              | PHU | Estimación<br> Horas | Prioridad |Requisito Calidad |
 |--------------|-------------------------|--------------------------|-----|----------------------|-----------|------------------|
