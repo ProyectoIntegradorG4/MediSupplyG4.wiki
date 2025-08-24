@@ -1192,7 +1192,7 @@ Feature: Usuario de la aplicación web
 - [ ] Mensajes de error claros mostrados al usuario
 - [ ] Tiempo de respuesta del login ≤ 2 segundos.
 
-**Estimación**:  Story Points  
+**Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**:  
 **Feature**: 
@@ -1211,78 +1211,78 @@ Feature: Administrador del Sistema
   Quiero un sistema autenticación 
   Para controlar el acceso seguro a las funcionalidades del sistema
 
- Scenario: Inicio de sesión exitoso
+ Scenario: Acceso mediante autenticación segura
   Given que soy un usuario registrado en el sistema
-  And tengo credenciales válidas (usuario y contraseña)
-  When ingreso mis credenciales en el formulario de login
-  And confirmo el inicio de sesión
-  Then el sistema valida mis credenciales
-  And me muestra la pantalla principal con las opciones correspondientes
+  When intento acceder a la aplicación web
+  Then el sistema solicita mis credenciales (usuario y contraseña)
+  And valida los datos contra el sistema de autenticación
+  And si las credenciales son correctas, me permite el acceso según mi rol
+  And si las credenciales son incorrectas, rechaza el acceso y muestra un mensaje de error
 
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Campos de login definidos (usuario, contraseña)
-- [ ] Reglas de validación de credenciales especificadas.
-- [ ] Política de autenticación definida.
-- [ ] lujos de error documentados (credenciales inválidas, usuario bloqueado, error de servidor).
-- [ ] Diseño del formulario de login aprobado.
-- [ ] API de autenticación disponible.
-- [ ] Mensajes de error y confirmación definidos.
+- [ ] Campos de autenticación definidos (usuario, contraseña).
+- [ ] Política de seguridad documentada (mínimo de caracteres, complejidad de contraseña, caducidad).
+- [ ] Reglas de bloqueo por intentos fallidos especificadas.
+- [ ] Esquema de roles y permisos documentado.
+- [ ] Definición de integración con autenticación
+- [ ] Diseño de la interfaz de login aprobado.
+- [ ] API de autenticación disponible y documentada.
 
 **Definition of Done (DoD)**:
-- [ ] Login implementado con validación de credenciales.
-- [ ] Autenticación activa según políticas de seguridad.
-- [ ] Acceso al sistema restringido por rol (solo ve las opciones permitidas).
-- [ ] Mensajes de error claros mostrados al usuario
-- [ ] Tiempo de respuesta del login ≤ 2 segundos.
+- [ ] Sistema de autenticación implementado y funcional.
+- [ ] Validación de credenciales y roles operativa.
+- [ ] Autenticación activa para usuarios configurados.
+- [ ] Bloqueo de cuentas por intentos fallidos funcionando.
+- [ ] Auditoría registrada de todos los intentos de acceso (usuario, fecha, hora, IP, resultado).
+- [ ] Alertas automáticas generadas ante accesos sospechosos.
+- [ ] Tiempo de respuesta de autenticación ≤ 2 segundos.
 
-**Estimación**:  Story Points  
+**Estimación**:  5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**:  
 **Feature**: 
 
 ---
 
-### HU-WEB-013: Login de Usuario a la aplicación WEB (OBLIGATORIA)
-**Como** Usuario de la aplicación web  
-**Quiero** poder loguearme a la aplicación  
-**Para** tener acceso inmediato a información a la que tengo acceso
+### HU-WEB-015: Sistema de Autorización
+**Como** Administrador del sistema 
+**Quiero** un sistema de autorización 
+**Para**  controlar el acceso seguro a las funcionalidades del sistema
 
 **Criterios de Aceptación (Gherkin)**:
 ```gherkin
-Feature: Usuario de la aplicación web
-  Como Supervisor de Logística
-  Quiero poder loguearme a la aplicación 
-  Para tener acceso inmediato a información a la que tengo acceso
+Feature: Sistema de Autorización
+  Como Administrador del sistema 
+  Quiero un sistema de autorización 
+  Para  controlar el acceso seguro a las funcionalidades del sistema
 
- Scenario: Inicio de sesión exitoso
-  Given que soy un usuario registrado en el sistema
-  And tengo credenciales válidas (usuario y contraseña)
-  When ingreso mis credenciales en el formulario de login
-  And confirmo el inicio de sesión
-  Then el sistema valida mis credenciales
-  And me muestra la pantalla principal con las opciones correspondientes
+Scenario: Acceso autorizado según rol de usuario
+  Given que soy un usuario autenticado en el sistema
+  And tengo asignado el rol "Administrador de Compras"
+  When intento acceder al módulo de "Proveedores"
+  Then el sistema valida mis permisos
+  And me permite acceder al módulo
+  And muestra únicamente las funcionalidades habilitadas para mi rol
 
 ```
 
 **Definition of Ready (DoR)**:
-- [ ] Campos de login definidos (usuario, contraseña)
-- [ ] Reglas de validación de credenciales especificadas.
-- [ ] Política de autenticación definida.
-- [ ] lujos de error documentados (credenciales inválidas, usuario bloqueado, error de servidor).
-- [ ] Diseño del formulario de login aprobado.
-- [ ] API de autenticación disponible.
-- [ ] Mensajes de error y confirmación definidos.
+- [ ] Roles y permisos definidos y documentados
+- [ ] Matriz de control de acceso aprobada
+- [ ] API de autorización diseñada y documentada.
+- [ ] Flujos de error especificados (acceso denegado, mensaje de restricción).
+- [ ] Interfaz de administración de roles aprobada (para asignar/quitar permisos).
+- [ ] Políticas de permisos definidas (si aplica).
 
 **Definition of Done (DoD)**:
-- [ ] Login implementado con validación de credenciales.
-- [ ] Autenticación activa según políticas de seguridad.
-- [ ] Acceso al sistema restringido por rol (solo ve las opciones permitidas).
-- [ ] Mensajes de error claros mostrados al usuario
-- [ ] Tiempo de respuesta del login ≤ 2 segundos.
+- [ ] Sistema de autorización implementado con control por roles y permisos.
+- [ ] Acceso a módulos restringido correctamente según la matriz de roles.
+- [ ] Cambios en roles/permisos aplicados en tiempo real o en el siguiente inicio de sesión.
+- [ ] Alertas automáticas activas ante intentos reiterados de acceso no autorizado.
 
-**Estimación**:  Story Points  
+**Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
 **Épica**:  
 **Feature**: 
