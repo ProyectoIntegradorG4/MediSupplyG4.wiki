@@ -1350,7 +1350,7 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-MOV-007   |Registro de Cliente (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** registrarme en la aplicación móvil <br>**Para** acceder a los servicios de autogestión y realizar pedidos| 8 | 24 | Alta |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-008   |Creación de Pedido (OBLIGATORIA)| **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-009   || **Como** Cliente Institucional <br>**Quiero** crear un nuevo pedido basado en el inventario disponible actualmente <br>**Para** solicitar productos médicos de manera autónoma y eficiente| 5 | 15| Media|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-MOV-010   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-010   |Consulta de Estados de Pedidos (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** consultar el estado de los pedidos que he creado<br>**Para** hacer seguimiento del progreso de mis solicitudes|  3| 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-011   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-012   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 ---
