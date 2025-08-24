@@ -1345,8 +1345,8 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-MOV-002   | Consulta de Clientes (OBLIGATORIA)| **Como** Gerente de Cuenta<br> **Quiero** consultar un listado de los clientes asignados a mi territorio <br> **Para** tener acceso inmediato a información de contacto y datos de clientes durante visitas | 5 | 15 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-003   | Consulta de Ruta de Visita (OBLIGATORIA)| **Como** Como Gerente de Cuenta <br> **Quiero** consultar, dada una fecha, la ruta de visitas sugerida que debo hacer <br> **Para** optimizar mi tiempo y cumplir con el plan de visitas establecido | 8 | 24 | Baja |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-004   |Registro de Visita a Cliente (OBLIGATORIA)| **Como** Gerente de Cuenta <br> **Quiero** registrar una visita a un cliente<br> **Para** mantener un historial completo de interacciones y seguimiento comercial | 3 | 9 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-
-
+| HU-MOV-005   |Creación de Pedidos en Línea (OBLIGATORIA)| **Como** Gerente de Cuenta <br>**Quiero** crear un pedido en línea con consulta de inventario en tiempo real<br>**Para** agilizar el proceso de ventas y responder inmediatamente a la demanda del cliente | 5 | 15 | Media |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-MOV-006   |Cargar Evidencia Foto/Video y Redactar Comentario (OBLIGATORIA)| **Como** Gerente de Cuenta <br>**Quiero** cargar una Foto/Video como evidencia del correcto uso del equipo, brindando un comentario de recomendación. <br>**Para** mejorar la calidad de las visitas y proporcionar valor agregado al cliente| 8 | 24 | Baja |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 
 ---
 
