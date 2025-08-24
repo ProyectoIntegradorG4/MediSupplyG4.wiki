@@ -1351,7 +1351,21 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-MOV-008   |Creación de Pedido (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** crear un nuevo pedido basado en el inventario disponible actualmente <br>**Para** solicitar productos médicos de manera autónoma y eficiente| 5 | 15| Media|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-009   |Consulta de Estados de Pedidos (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** consultar el estado de los pedidos que he creado<br>**Para** hacer seguimiento del progreso de mis solicitudes|  3| 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-MOV-010   |Consulta de Entregas Programadas (OBLIGATORIA)| **Como** Cliente Institucional <br>**Quiero** consultar el estado actual y el histórico de las entregas que solicité<br>**Para** planificar la recepción de productos y coordinar con mi equipo|  3| 9| |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-|   || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-001  |Registro de Proveedores (OBLIGATORIA)| **Como** Administrador de Compras <br>**Quiero**  registrar proveedores<br>**Para** garantizar un portafolio actualizado para los procesos de adquisición| 5 | 15| Media|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-002  |Listado de Proveedores| **Como** Administrador de Compras <br>**Quiero**  poder ver el listado de proveedores creados<br>**Para** consultar o buscar los proveedores creados| 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-003  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-004  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-005  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-006  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-007  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-008  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-009  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-010  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-011  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-012  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-013  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-014  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-015  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 ---
 
 # Totales Finales
