@@ -1362,10 +1362,10 @@ Scenario: Acceso autorizado según rol de usuario
 | HU-WEB-009  |Listado de Planes de Venta (OBLIGATORIA)| **Como** Administrador de Ventas <br>**Quiero** un listado de planes de venta<br>**Para** poder consultar o buscar los planes de venta creados| 3 | 9| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-010  |Consulta de Reportes e Informes de Vendedores (OBLIGATORIA)| **Como** Supervisor de Ventas <br>**Quiero** consultar reportes e informes de los vendedores <br>**Para** monitorear el desempeño comercial y tomar decisiones informadas| 5 | 15| Baja|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 | HU-WEB-011  |Consulta y Localización de Productos en Bodegas (OBLIGATORIA)| **Como** Supervisor de Inventario <br>**Quiero** consultar y localizar productos en las diferentes bodegas<br>**Para** optimizar la gestión de inventarios y responder consultas de disponibilidad|  5| 15| Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-012  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-013  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-014  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
-| HU-WEB-015  || **Como**  <br>**Quiero** <br>**Para** |  | | |Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-012  |Generación de Rutas de Entrega (OBLIGATORIA)| **Como** Supervisor de Logística <br>**Quiero** generar rutas óptimas de entrega para los vehículos <br>**Para** optimizar la distribución y reducir costos de transporte| 8 | 24| Media|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-013  |Login de Usuario a la aplicación WEB| **Como** Usuario de la aplicación web <br>**Quiero** poder loguearme a la aplicación <br>**Para** tener acceso inmediato a información a la que tengo acceso| 5 | 15| Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-014  |Sistema de Autenticación| **Como** Administrador del Sistema <br>**Quiero** un sistema autenticación<br>**Para** controlar el acceso seguro a las funcionalidades del sistema| 5 | 15| Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
+| HU-WEB-015  |Sistema de Autorización| **Como** Administrador del Sistema <br>**Quiero** un sistema de autorización<br>**Para** controlar el acceso seguro a las funcionalidades del sistema| 5 | 15| Alta|Requisito 2: Disponibilidad del 99.95% durante horarios comerciales|
 ---
 
 # Totales Finales
