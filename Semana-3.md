@@ -83,7 +83,7 @@
   
 
 ## **3. Documento de estrategia de pruebas (6 puntos) **
-[Estrategia de pruebas S3.pdf](https://github.com/user-attachments/files/21953583/Estrategia.de.pruebas.S3.pdf)
+[Estrategia de pruebas S3.pdf](https://github.com/user-attachments/files/21959864/Estrategia.de.pruebas.S3.pdf)
 
 ## **4. Definición de frameworks y ambientes (4 puntos)**
 
