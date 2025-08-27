@@ -425,13 +425,13 @@ erDiagram
 ### **1.1. Se incluyen los modelos de arquitectura (vista funcional, de despliegue y de información con sus respectivos modelos) (20 puntos)**
 
 #### **Vista Funcional**
-- **Modelo de Casos de Uso**: 
+##### **Modelo de Casos de Uso**: 
 Este modelo representa las interacciones principales entre los actores y el sistema MediSupply, mostrando las funcionalidades clave organizadas en módulos funcionales.
 
 - **Actores internos:** Comprador, Logística, Fuerza de Ventas y Clientes Institucionales, que representan a los usuarios principales del sistema.
 - **Actores externos:** Proveedores, Sistema de Mapas, Entidades Regulatorias y Sensores IoT, que interactúan con MediSupply a través de integraciones.
 - **Casos de uso:** Funciones y procesos del sistema organizados en módulos que reflejan la arquitectura modular y distribuida.
-- **Sistema boundary:** Define el alcance de MediSupply frente a los sistemas externos.
+- **Sistema:** Define el alcance de MediSupply frente a los sistemas externos.
 
 ```mermaid
 graph TB
