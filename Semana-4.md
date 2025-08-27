@@ -425,49 +425,137 @@ erDiagram
 ### **1.1. Se incluyen los modelos de arquitectura (vista funcional, de despliegue y de información con sus respectivos modelos) (20 puntos)**
 
 #### **Vista Funcional**
-- **Modelo de Casos de Uso**: [Descripción del modelo]
+- **Modelo de Casos de Uso**: 
+Este modelo representa las interacciones principales entre los actores y el sistema MediSupply, mostrando las funcionalidades clave organizadas en módulos funcionales.
+
+- **Actores internos:** Comprador, Logística, Fuerza de Ventas y Clientes Institucionales, que representan a los usuarios principales del sistema.
+- **Actores externos:** Proveedores, Sistema de Mapas, Entidades Regulatorias y Sensores IoT, que interactúan con MediSupply a través de integraciones.
+- **Casos de uso:** Funciones y procesos del sistema organizados en módulos que reflejan la arquitectura modular y distribuida.
+- **Sistema boundary:** Define el alcance de MediSupply frente a los sistemas externos.
 
 ```mermaid
-%% Diagrama de Casos de Uso para MediSupply - Modelo Funcional
-%% Actores: Comprador, Logística, Ventas, Clientes Institucionales, Proveedores, Sistema Mapas, Reguladores
+graph TB
+    %% Estilos profesionales basados en UML estándar
+    classDef actor fill:#E8F4FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1,font-weight:bold
+    classDef usecase fill:#E8F5E8,stroke:#2E7D32,stroke-width:2px,color:#1B5E20,font-weight:bold,border-radius:50px
+    classDef system fill:#FFF3E0,stroke:#E65100,stroke-width:3px,color:#BF360C,font-weight:bold
+    classDef external fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#4A148C,font-weight:bold
+    classDef module fill:#FAFAFA,stroke:#616161,stroke-width:1px,color:#424242,font-style:italic
 
-usecaseDiagram
-    actor Comprador as C
-    actor Logistica as L
-    actor Ventas as V
-    actor Clientes as CI
-    actor Proveedores as P
-    actor SistemaMapas as SM
-    actor Reguladores as R
+    %% Sistema boundary
+    subgraph MediSupply["SISTEMA MEDISUPPLY"]
+        direction TB
+        
+        %% Casos de uso principales organizados por módulos
+        subgraph Catalogo["CATÁLOGO"]
+            UC1((Gestionar<br/>Proveedores))
+            UC2((Registrar<br/>Productos))
+            UC3((Mantener<br/>Certificaciones))
+        end
+        
+        subgraph Compras["COMPRAS"]
+            UC4((Crear Orden<br/>de Compra))
+            UC5((Recibir<br/>Mercancía))
+            UC6((Conciliar<br/>Compras))
+        end
+        
+        subgraph Inventario["INVENTARIO"]
+            UC7((Consultar<br/>Stock))
+            UC8((Reservar<br/>Productos))
+            UC9((Gestionar<br/>Vencimientos))
+        end
+        
+        subgraph Ordenes["ÓRDENES"]
+            UC10((Crear<br/>Pedido))
+            UC11((Confirmar<br/>Orden))
+            UC12((Cancelar<br/>Pedido))
+        end
+        
+        subgraph Logistica["LOGÍSTICA"]
+            UC13((Planificar<br/>Rutas))
+            UC14((Asignar<br/>Vehículos))
+            UC15((Rastrear<br/>Entregas))
+        end
+        
+        subgraph CRM["CLIENTES"]
+            UC16((Registrar<br/>Clientes))
+            UC17((Gestionar<br/>Visitas))
+            UC18((Generar<br/>Reportes))
+        end
+        
+        subgraph Analytics["ANALÍTICA"]
+            UC19((Generar<br/>Recomendaciones))
+            UC20((Procesar<br/>Alertas))
+            UC21((Análisis<br/>Predictivo))
+        end
+    end
 
-    C --> (Registrar Proveedor/Producto)
-    P --> (Registrar Proveedor/Producto)
+    %% Actores principales
+    A1[Comprador]
+    A2[Usuario<br/>Logística]
+    A3[Fuerza<br/>de Ventas]
+    A4[Cliente<br/>Institucional]
+    
+    %% Actores externos (sistemas)
+    A5[Proveedores]
+    A6[Sistema<br/>de Mapas]
+    A7[Entidades<br/>Regulatorias]
+    A8[Sensores<br/>IoT]
 
-    L --> (Gestionar Inventario y Reservas)
-    L --> (Registrar Eventos y Tracking)
+    %% Convenciones visuales
+    subgraph Convenciones["CONVENCIONES"]
+        direction LR
+        Conv1[Actor Interno]
+        Conv2((Caso de Uso))
+        Conv3[Actor Externo]
+        Conv4[Sistema Principal]
+        Conv5[Módulo Funcional]
+    end
 
-    C --> (Procesar Orden de Compra)
-    L --> (Gestionar Ordenes)
+    %% Aplicar estilos
+    class A1,A2,A3,A4 actor
+    class A5,A6,A7,A8 external
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18,UC19,UC20,UC21 usecase
+    class MediSupply system
+    class Catalogo,Compras,Inventario,Ordenes,Logistica,CRM,Analytics module
+    class Conv1 actor
+    class Conv2 usecase
+    class Conv3 external
+    class Conv4 system
+    class Conv5 module
 
-    V --> (Crear y Gestionar Pedidos)
-    CI --> (Crear y Gestionar Pedidos)
-
-    L --> (Planificar Rutas)
-    SM --> (Planificar Rutas)
-
-    V --> (Gestionar CRM Ventas)
-
-    (Obtener Recomendaciones) <-- SM
-    (Obtener Recomendaciones) <-- C
-    (Obtener Recomendaciones) <-- V
-
-    (Procesar Alertas y Pronósticos) <-- CI
-    (Procesar Alertas y Pronósticos) <-- L
-
-    (Integrar Sistemas Externos) <-- (Compras)
-    (Integrar Sistemas Externos) <-- L
-    (Integrar Sistemas Externos) <-- SM
-    (Integrar Sistemas Externos) <-- (Proc. Alertas y Pronósticos)
+    %% Relaciones Actor-Caso de Uso
+    A1 --- UC1
+    A1 --- UC2
+    A1 --- UC4
+    A1 --- UC5
+    A1 --- UC6
+    A1 --- UC19
+    
+    A2 --- UC7
+    A2 --- UC8
+    A2 --- UC9
+    A2 --- UC11
+    A2 --- UC13
+    A2 --- UC14
+    A2 --- UC15
+    
+    A3 --- UC10
+    A3 --- UC16
+    A3 --- UC17
+    A3 --- UC18
+    
+    A4 --- UC10
+    A4 --- UC12
+    A4 --- UC15
+    
+    A5 --- UC1
+    A5 --- UC2
+    A5 --- UC5
+    
+    A6 --- UC13
+    A7 --- UC3
+    A8 --- UC15
 ```
 
 - **Modelo de Actividades**: [Descripción del modelo]
