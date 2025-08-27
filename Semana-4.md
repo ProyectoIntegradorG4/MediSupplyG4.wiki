@@ -561,7 +561,7 @@ graph TB
 
 >- **Modelo de Actividades**: 
 >Se representan los flujos de trabajo y procesos internos del sistema MediSupply, mostrando la secuencia de actividades, decisiones, y puntos de sincronización necesarios para completar las funcionalidades principales. se detalla cómo se ejecutan los procesos, incluyendo flujos paralelos, decisiones condicionales y estados de espera.
->    - Flujo Gestión de Pedidos
+>    - **Flujo Gestión de Pedidos**:
 >    Aqui se detalla el proceso para la creación y gestión de pedidos, incluye decisiones sobre validación, disponibilidad de stock y pago, así como actividades que se ejecutan en paralelo para optimizar el proceso, coordinando servicios internos y externos.
 ```mermaid
 flowchart TD
@@ -648,7 +648,7 @@ flowchart TD
     class End1,End2 endstate
 ```
 
->    - Flujo Gestión de Inventarios
+>    - **Flujo Gestión de Inventarios**:
 >    Se representa el proceso de control y actualización del inventario, abarcando desde la solicitud de reabastecimiento hasta la confirmación y actualización de stock. se representa la coordinación entre módulos de catálogo, compras, inventario y alertas para mantener la calidad y disponibilidad del inventario.
 
 ```mermaid
@@ -714,7 +714,7 @@ flowchart TD
     class Catalogo,Compras,Inventario,Alertas swimlane
 ```
 
->    - Diagrama de secuencia de actividades
+>    - **Diagrama de secuencia de actividades:**
 >    Se muestra la coordinación de varios microservicios que manejan transacciones distribuidas y asegurar la consistencia del sistema utilizando el patrón Saga. Cada servicio ejecuta sus tareas localmente y envía eventos para avanzar o compensar acciones en caso de fallo, garantizando la resiliencia y escalabilidad propias de una arquitectura de microservicios distribuida.
 
 ```mermaid
