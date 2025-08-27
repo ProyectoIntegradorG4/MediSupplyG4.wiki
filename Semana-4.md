@@ -426,6 +426,50 @@ erDiagram
 
 #### **Vista Funcional**
 - **Modelo de Casos de Uso**: [Descripción del modelo]
+
+```mermaid
+%% Diagrama de Casos de Uso para MediSupply - Modelo Funcional
+%% Actores: Comprador, Logística, Ventas, Clientes Institucionales, Proveedores, Sistema Mapas, Reguladores
+
+usecaseDiagram
+    actor Comprador as C
+    actor Logistica as L
+    actor Ventas as V
+    actor Clientes as CI
+    actor Proveedores as P
+    actor SistemaMapas as SM
+    actor Reguladores as R
+
+    C --> (Registrar Proveedor/Producto)
+    P --> (Registrar Proveedor/Producto)
+
+    L --> (Gestionar Inventario y Reservas)
+    L --> (Registrar Eventos y Tracking)
+
+    C --> (Procesar Orden de Compra)
+    L --> (Gestionar Ordenes)
+
+    V --> (Crear y Gestionar Pedidos)
+    CI --> (Crear y Gestionar Pedidos)
+
+    L --> (Planificar Rutas)
+    SM --> (Planificar Rutas)
+
+    V --> (Gestionar CRM Ventas)
+
+    (Obtener Recomendaciones) <-- SM
+    (Obtener Recomendaciones) <-- C
+    (Obtener Recomendaciones) <-- V
+
+    (Procesar Alertas y Pronósticos) <-- CI
+    (Procesar Alertas y Pronósticos) <-- L
+
+    (Integrar Sistemas Externos) <-- (Compras)
+    (Integrar Sistemas Externos) <-- L
+    (Integrar Sistemas Externos) <-- SM
+    (Integrar Sistemas Externos) <-- (Proc. Alertas y Pronósticos)
+```
+
 - **Modelo de Actividades**: [Descripción del modelo]
 - **Modelo de Estados**: [Descripción del modelo]
 
