@@ -434,14 +434,14 @@ erDiagram
 
 ```mermaid
 graph TB
-    %% Estilos profesionales basados en UML estándar
+    %% Estilos basados en UML estándar
     classDef actor fill:#E8F4FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1,font-weight:bold
     classDef usecase fill:#E8F5E8,stroke:#2E7D32,stroke-width:2px,color:#1B5E20,font-weight:bold,border-radius:50px
     classDef system fill:#FFF3E0,stroke:#E65100,stroke-width:3px,color:#BF360C,font-weight:bold
     classDef external fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#4A148C,font-weight:bold
     classDef module fill:#FAFAFA,stroke:#616161,stroke-width:1px,color:#424242,font-style:italic
 
-    %% Sistema boundary
+    %% Sistema 
     subgraph MediSupply["SISTEMA MEDISUPPLY"]
         direction TB
         
@@ -501,7 +501,7 @@ graph TB
     A7[Entidades<br/>Regulatorias]
     A8[Sensores<br/>IoT]
 
-    %% Convenciones visuales
+    %% Convenciones
     subgraph Convenciones["CONVENCIONES"]
         direction LR
         Conv1[Actor Interno]
@@ -557,7 +557,235 @@ graph TB
     A8 --- UC15
 ```
 
-- **Modelo de Actividades**: [Descripción del modelo]
+***
+
+>- **Modelo de Actividades**: 
+>Se representan los flujos de trabajo y procesos internos del sistema MediSupply, mostrando la secuencia de actividades, decisiones, y puntos de sincronización necesarios para completar las funcionalidades principales. se detalla cómo se ejecutan los procesos, incluyendo flujos paralelos, decisiones condicionales y estados de espera.
+>    - Flujo Gestión de Pedidos
+>    Aqui se detalla el proceso para la creación y gestión de pedidos, incluye decisiones sobre validación, disponibilidad de stock y pago, así como actividades que se ejecutan en paralelo para optimizar el proceso, coordinando servicios internos y externos.
+```mermaid
+flowchart TD
+    %% Estilos profesionales para actividades
+    classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
+    classDef activity fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A,font-weight:bold
+    classDef decision fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
+    classDef parallel fill:#F3F5FA,stroke:#7A7A9D,stroke-width:2px,color:#4A4A6C,font-weight:bold
+    classDef endstate fill:#FFCDD2,stroke:#C62828,font-weight:bold
+    classDef external fill:#F5F5F5,stroke:#616161,stroke-width:2px,color:#424242,font-style:italic
+
+    %% Estados inicial y final
+    Start([🟢 Inicio: Crear Pedido])
+    End1([🔴 Pedido Completado])
+    End2([🔴 Pedido Cancelado])
+
+    %% Actividades principales
+    A1[Validar Cliente]
+    A2[Verificar Disponibilidad Stock]
+    A3[Calcular Precios y Descuentos]
+    A4[Crear Orden en Sistema]
+    A5[Procesar Pago]
+    A6[Reservar Productos]
+    A7[Generar Factura]
+    A8[Planificar Ruta de Entrega]
+    A9[Asignar Vehículo]
+    A10[Notificar Cliente]
+    A11[Registrar en Auditoría]
+
+    %% Puntos de decisión
+    D1{Cliente Válido?}
+    D2{Stock Disponible?}
+    D3{Pago Exitoso?}
+    D4{¿Entrega Inmediata?}
+
+    %% Procesos paralelos
+    P1[Actualizar Inventario]
+    P2[Generar Documentos]
+    P3[Enviar Notificaciones]
+
+    %% Servicios externos
+    E1[Validar con Sistema Bancario]
+    E2[Consultar Sistema de Rutas]
+
+    %% Flujo principal
+    Start --> A1
+    A1 --> D1
+    D1 -->|Sí| A2
+    D1 -->|No| End2
+    A2 --> D2
+    D2 -->|Sí| A3
+    D2 -->|No| End2
+    A3 --> A4
+    A4 --> A5
+    A5 --> E1
+    E1 --> D3
+    D3 -->|Sí| A6
+    D3 -->|No| End2
+
+    %% Procesos paralelos después de reserva
+    A6 --> P1
+    A6 --> P2
+    A6 --> P3
+    
+    P1 --> A7
+    P2 --> A7
+    P3 --> A7
+
+    A7 --> D4
+    D4 -->|Sí| A8
+    D4 -->|No| A10
+    A8 --> E2
+    E2 --> A9
+    A9 --> A10
+    A10 --> A11
+    A11 --> End1
+
+    %% Aplicar estilos
+    class Start start
+    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11 activity
+    class D1,D2,D3,D4 decision
+    class P1,P2,P3 parallel
+    class E1,E2 external
+    class End1,End2 endstate
+```
+
+>    - Flujo Gestión de Inventarios
+>    Se representa el proceso de control y actualización del inventario, abarcando desde la solicitud de reabastecimiento hasta la confirmación y actualización de stock. se representa la coordinación entre módulos de catálogo, compras, inventario y alertas para mantener la calidad y disponibilidad del inventario.
+
+```mermaid
+flowchart TD
+    %% Estilos reutilizados
+    classDef start fill:#C8E6C9,stroke:#14532d,stroke-width:3px,color:#1b5e20,font-weight:bold
+    classDef activity fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#0d47a,font-weight:bold
+    classDef decision fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#e65100,font-weight:bold
+    classDef swimlane fill:#fafafa,stroke:#9e9e9e,stroke-width:1px,color:#424242
+    classDef endstate fill:#ffcdd2,stroke:#c62828,stroke-width:3px,color:#b71c1c,font-weight:bold
+
+    %% Carriles (Swimlanes) por servicio
+    subgraph Catalogo["SERVICIO CATÁLOGO"]
+        direction TB
+        S1([Solicitud de Reabastecimiento])
+        A1[Consultar Políticas de Inventario]
+        A2[Evaluar Proveedores]
+    end
+
+    subgraph Compras["SERVICIO COMPRAS"]
+        direction TB
+        A3[Crear Orden de Compra]
+        A4[Enviar a Proveedor]
+        A5[Confirmar Recepción]
+    end
+
+    subgraph Inventario["SERVICIO INVENTARIO"]
+        direction TB
+        D1{Stock < Mínimo?}
+        A6[Actualizar Stock]
+        A7[Verificar Vencimientos]
+        A8[Registrar Ubicación]
+        E1([Stock Actualizado])
+    end
+
+    subgraph Alertas["SERVICIO DE ALERTAS"]
+        direction TB
+        A9[Generar Alerta]
+        A10[Notificar Responsables]
+    end
+
+    %% Flujo principal
+    S1 --> A1
+    A1 --> D1
+    D1 -->|Sí| A2
+    D1 -->|No| E1
+    A2 --> A3
+    A3 --> A4
+    A4 --> A5
+    A5 --> A6
+    A6 --> A7
+    A7 --> A8
+    A8 --> E1
+
+    %% Flujo de alertas (paralelo)
+    A1 --> A9
+    A9 --> A10
+
+    %% Aplicar estilos
+    class S1,E1 start
+    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10 activity
+    class D1 decision
+    class Catalogo,Compras,Inventario,Alertas swimlane
+```
+
+>    - Diagrama de secuencia de actividades
+>    Se muestra la coordinación de varios microservicios que manejan transacciones distribuidas y asegurar la consistencia del sistema utilizando el patrón Saga. Cada servicio ejecuta sus tareas localmente y envía eventos para avanzar o compensar acciones en caso de fallo, garantizando la resiliencia y escalabilidad propias de una arquitectura de microservicios distribuida.
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant AG as API Gateway
+    participant OS as Orden Service
+    participant IS as Inventario Service
+    participant PS as Pago Service
+    participant LS as Logística Service
+    participant NS as Notificación Service
+
+    Note over C,NS: Patrón Saga - Transacción Distribuida
+
+    C->>AG: POST /pedidos
+    AG->>OS: Crear Orden
+    OS->>OS: Validar Datos
+    OS-->>AG: Orden Creada (ID: 12345)
+    
+    Note over OS,IS: Paso 1: Reservar Inventario
+    OS->>IS: Reservar Productos
+    alt Stock Disponible
+        IS->>IS: Reservar Items
+        IS-->>OS: Reserva Exitosa
+        
+        Note over OS,PS: Paso 2: Procesar Pago
+        OS->>PS: Procesar Pago
+        alt Pago Exitoso
+            PS-->>OS: Pago Confirmado
+            
+            Note over OS,LS: Paso 3: Crear Envío
+            OS->>LS: Crear Envío
+            LS->>LS: Asignar Ruta
+            LS-->>OS: Envío Programado
+            
+            Note over OS,NS: Paso 4: Notificar Cliente
+            OS->>NS: Enviar Confirmación
+            NS->>C: Pedido Confirmado
+            
+        else Pago Fallido
+            PS-->>OS: Error en Pago
+            Note over OS,IS: Compensación: Liberar Reserva
+            OS->>IS: Cancelar Reserva
+            IS-->>OS: Reserva Liberada
+            OS->>NS: Notificar Error
+            NS->>C: Pedido Rechazado
+        end
+        
+    else Sin Stock
+        IS-->>OS: Stock Insuficiente
+        OS->>NS: Notificar Sin Stock
+        NS->>C: Productos No Disponibles
+    end
+```
+
+## Tabla de Convenciones de Diagramas de Actividades
+
+| Elemento             | Representación                     | Descripción                                                                       |
+|----------------------|----------------------------------|-----------------------------------------------------------------------------------|
+| 🟢 Estado Inicial     | Círculo verde                    | Punto de inicio del flujo de actividades                                          |
+| 🔵 Actividad          | Rectángulo azul                  | Acción o proceso que se ejecuta                                                  |
+| 🟡 Decisión           | Rombo amarillo                  | Punto donde se toma una decisión condicional                                     |
+| 🟣 Paralelismo        | Rectángulo púrpura               | Actividades que se ejecutan concurrentemente                                    |
+| 🔴 Estado Final       | Círculo rojo                    | Punto donde termina el flujo de actividades                                      |
+| ⚪ Servicio Externo    | Rectángulo gris                 | Módulos o servicios externos integrados al flujo                                 |
+| Carriles (Swimlane)  | Área sombreada                  | División lógica del diagrama según responsables o servicios                      |
+***
+
+***
+
+
 - **Modelo de Estados**: [Descripción del modelo]
 
 #### **Vista de Despliegue**
