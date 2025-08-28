@@ -366,9 +366,8 @@ sequenceDiagram
 
 >- **Modelo de Estados**
 >     Se representan los ciclos de vida y transiciones válidas para las entidades principales de MediSupply: Pedido, Inventario y Ruta de Entrega. Cada diagrama establece las reglas de negocio que gobiernan los cambios de estado y asegura la consistencia en el comportamiento del sistema.
-
->   - **Diagrama de Estados - Entidad Pedido**: 
->   Abarca desde la creación hasta la finalización, incluyendo validación, procesamiento, logística y facturación con manejo completo de excepciones.
+>    - **Diagrama de Estados - Entidad Pedido**: 
+>    Abarca desde la creación hasta la finalización, incluyendo validación, procesamiento, logística y facturación con manejo completo de excepciones.
 
 ```mermaid
 stateDiagram-v2
@@ -428,8 +427,8 @@ stateDiagram-v2
     class Cancelado,Rechazado,Devuelto,Perdido,Vencido error
 ```
 
->   -**Diagrama de Estados - Entidad Inventario**
-> Controla el flujo desde solicitud hasta disposición final, incluyendo calidad, vencimientos y alertas para productos médicos críticos.
+>    -**Diagrama de Estados - Entidad Inventario**
+>    Controla el flujo desde solicitud hasta disposición final, incluyendo calidad, vencimientos y alertas para productos médicos críticos.
 
 ```mermaid
 stateDiagram-v2
@@ -490,8 +489,8 @@ stateDiagram-v2
     class Agotado,Vencido,Dañado,Rechazado,Perdido,Cancelado,Descartado critical
 ```
 
->   -**Diagrama de Estados - Entidad Ruta de Entrega** 
-> Gestiona la logística desde planificación hasta cierre, con optimización dinámica y seguimiento detallado de entregas.
+>    -**Diagrama de Estados - Entidad Ruta de Entrega** 
+>    Gestiona la logística desde planificación hasta cierre, con optimización dinámica y seguimiento detallado de entregas.
 
 ```mermaid
 stateDiagram-v2
