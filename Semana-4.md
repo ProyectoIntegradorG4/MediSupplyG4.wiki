@@ -361,12 +361,209 @@ sequenceDiagram
 | 🔴 Estado Final       | Círculo rojo                    | Punto donde termina el flujo de actividades                                      |
 | ⚪ Servicio Externo    | Rectángulo gris                 | Módulos o servicios externos integrados al flujo                                 |
 | Carriles (Swimlane)  | Área sombreada                  | División lógica del diagrama según responsables o servicios                      |
-***
+
+
+
+>- **Modelo de Estados**
+>     Se representan los ciclos de vida y transiciones válidas para las entidades principales de MediSupply: Pedido, Inventario y Ruta de Entrega. Cada diagrama establece las reglas de negocio que gobiernan los cambios de estado y asegura la consistencia en el comportamiento del sistema.
+
+>   - **Diagrama de Estados - Entidad Pedido**: 
+>   Abarca desde la creación hasta la finalización, incluyendo validación, procesamiento, logística y facturación con manejo completo de excepciones.
+
+```mermaid
+stateDiagram-v2
+    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
+    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
+    classDef process fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
+    classDef final fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#B71C1C,font-weight:bold
+    classDef error fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+
+    [*] --> Creado : Cliente crea pedido
+    
+    Creado --> Validado : Validar datos
+    Creado --> Cancelado : Cliente cancela
+    
+    Validado --> Confirmado : Stock disponible
+    Validado --> Rechazado : Sin stock/Error validación
+    
+    Confirmado --> EnProceso : Iniciar preparación
+    Confirmado --> Cancelado : Cliente/Admin cancela
+    
+    EnProceso --> Preparado : Productos alistados
+    EnProceso --> Cancelado : Error en preparación
+    
+    Preparado --> Despachado : Asignar a ruta
+    Preparado --> Cancelado : Cancelación tardía
+    
+    Despachado --> EnTransito : Vehículo en ruta
+    Despachado --> Devuelto : Error en despacho
+    
+    EnTransito --> Entregado : Entrega exitosa
+    EnTransito --> Devuelto : Cliente rechaza
+    EnTransito --> Perdido : Pérdida en tránsito
+    
+    Entregado --> Facturado : Generar factura
+    Entregado --> DevolucionParcial : Devolución parcial
+    
+    Facturado --> Completado : Pago confirmado
+    Facturado --> PendientePago : Pago diferido
+    
+    PendientePago --> Completado : Pago recibido
+    PendientePago --> Vencido : Plazo agotado
+    
+    DevolucionParcial --> Completado : Proceso finalizado
+    
+    Cancelado --> [*]
+    Rechazado --> [*]
+    Completado --> [*]
+    Devuelto --> [*]
+    Perdido --> [*]
+    Vencido --> [*]
+
+    %% Aplicar estilos
+    class Creado initial
+    class Validado,Confirmado,EnProceso,Preparado,Despachado,EnTransito,Entregado,Facturado active
+    class PendientePago,DevolucionParcial process
+    class Completado final
+    class Cancelado,Rechazado,Devuelto,Perdido,Vencido error
+```
+
+>   -**Diagrama de Estados - Entidad Inventario**
+> Controla el flujo desde solicitud hasta disposición final, incluyendo calidad, vencimientos y alertas para productos médicos críticos.
+
+```mermaid
+stateDiagram-v2
+    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
+    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
+    classDef warning fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
+    classDef critical fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+
+    [*] --> Solicitado : Orden de compra creada
+    
+    Solicitado --> EnTransito : Proveedor confirma envío
+    Solicitado --> Cancelado : Cancelar orden
+    
+    EnTransito --> Recibido : Mercancía llega a bodega
+    EnTransito --> Perdido : Pérdida en tránsito
+    
+    Recibido --> Inspeccion : Iniciar control calidad
+    
+    Inspeccion --> Disponible : Aprobado
+    Inspeccion --> Rechazado : No cumple estándares
+    Inspeccion --> Cuarentena : Requiere análisis adicional
+    
+    Cuarentena --> Disponible : Análisis aprobado
+    Cuarentena --> Rechazado : Análisis reprobado
+    
+    Disponible --> Reservado : Asignado a pedido
+    Disponible --> StockBajo : Cantidad < mínimo
+    Disponible --> PorVencer : Próximo vencimiento
+    
+    Reservado --> Despachado : Enviado a cliente
+    Reservado --> Disponible : Reserva cancelada
+    
+    Despachado --> Vendido : Entrega confirmada
+    Despachado --> Devuelto : Cliente devuelve
+    
+    StockBajo --> Disponible : Reabastecido
+    StockBajo --> Agotado : Stock = 0
+    
+    PorVencer --> Disponible : Vendido a tiempo
+    PorVencer --> Vencido : Fecha expirada
+    
+    Devuelto --> Disponible : Producto en buen estado
+    Devuelto --> Dañado : Producto deteriorado
+    
+    Vencido --> Descartado : Eliminado del inventario
+    Dañado --> Descartado : Eliminado del inventario
+    Rechazado --> Descartado : Eliminado del inventario
+    Agotado --> [*] : Producto sin stock
+    Vendido --> [*] : Transacción completada
+    Descartado --> [*] : Proceso finalizado
+    Cancelado --> [*]
+    Perdido --> [*]
+
+    %% Aplicar estilos
+    class Solicitado initial
+    class EnTransito,Recibido,Inspeccion,Disponible,Reservado,Despachado active
+    class Cuarentena,StockBajo,PorVencer,Devuelto warning
+    class Agotado,Vencido,Dañado,Rechazado,Perdido,Cancelado,Descartado critical
+```
+
+>   -**Diagrama de Estados - Entidad Ruta de Entrega** 
+> Gestiona la logística desde planificación hasta cierre, con optimización dinámica y seguimiento detallado de entregas.
+
+```mermaid
+stateDiagram-v2
+    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
+    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
+    classDef process fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
+    classDef final fill:#E8F5E8,stroke:#4CAF50,stroke-width:3px,color:#2E7D32,font-weight:bold
+    classDef error fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+
+    [*] --> Planificada : Sistema crea ruta
+    
+    Planificada --> Optimizada : Calcular mejor ruta
+    Planificada --> Cancelada : Pedidos cancelados
+    
+    Optimizada --> Asignada : Asignar vehículo y conductor
+    Optimizada --> Replanificada : Cambios en pedidos
+    
+    Replanificada --> Optimizada : Nueva optimización
+    
+    Asignada --> Iniciada : Conductor inicia recorrido
+    Asignada --> Cancelada : Problemas operativos
+    
+    Iniciada --> EnCurso : Primera entrega iniciada
+    Iniciada --> Suspendida : Problemas en ruta
+    
+    EnCurso --> Pausada : Descanso/Parada técnica
+    EnCurso --> Completada : Todas las entregas realizadas
+    EnCurso --> Suspendida : Emergencia/Problema
+    
+    Pausada --> EnCurso : Reanudar recorrido
+    Pausada --> Suspendida : Problema durante pausa
+    
+    Suspendida --> EnCurso : Problema resuelto
+    Suspendida --> Abortada : Imposible continuar
+    
+    Completada --> Cerrada : Documentación completa
+    
+    Abortada --> [*] : Ruta terminada anormalmente
+    Cancelada --> [*] : Ruta no ejecutada
+    Cerrada --> [*] : Ruta finalizada exitosamente
+
+    %% Estados compuestos para En Curso
+    state EnCurso {
+        [*] --> PrimerDestino
+        PrimerDestino --> EnRuta : Salir hacia destino
+        EnRuta --> EnEntrega : Llegar a destino
+        EnEntrega --> SiguienteDestino : Entrega completada
+        SiguienteDestino --> EnRuta : Más destinos pendientes
+        SiguienteDestino --> [*] : Último destino completado
+    }
+
+    %% Aplicar estilos
+    class Planificada initial
+    class Optimizada,Asignada,Iniciada,EnCurso,Pausada active
+    class Replanificada,Suspendida process
+    class Completada,Cerrada final
+    class Cancelada,Abortada error
+```
+> ## Tabla de Convenciones de Diagramas de Estado
+
+| Elemento               | Representación               | Descripción                                                 |
+|------------------------|------------------------------|-------------------------------------------------------------|
+| 🟢 Estado Inicial       | Círculo verde                | Estado de partida de la entidad                             |
+| 🔵 Estado Activo        | Rectángulo azul              | Estados normales de operación                               |
+| 🟡 Estado de Proceso    | Rectángulo amarillo          | Estados que requieren atención o procesamiento especial     |
+| 🟢 Estado Final Exitoso | Rectángulo verde             | Finalización exitosa del ciclo de vida                      |
+| 🔴 Estado de Error      | Rectángulo rojo              | Estados de excepción o terminación anómala                  |
+| ➡️ Transición           | Flecha etiquetada            | Cambio de estado con evento disparador                      |
+| ⚫ Estado Compuesto      | Rectángulo con subestados    | Estado que contiene otros estados internos                  |
+
 
 ***
-
-
-- **Modelo de Estados**: [Descripción del modelo]
 
 #### **Vista de Despliegue**
 - **Modelo de Nodos**: [Descripción del modelo]
