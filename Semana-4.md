@@ -654,12 +654,14 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
   * Lenguaje/Runtime: Python 3.12 (FastAPI, Pydantic, SQLAlchemy/psycopg, boto3).
 
   * Local (paridad): Docker Compose, PostgreSQL (Aurora‑like), MinIO (S3), LocalStack (SQS/SNS/Step Functions opcional), Redis (cache  opcional), OpenSearch (opcional).
-
+ 
   * AWS (experimento): S3 (landing raw/processed/errors), API Gateway (HTTP), AWS Lambda (Import API vía Mangum; validator/upserter), Step Functions (Map), Aurora PostgreSQL Serverless v2, SQS DLQ, Cognito (OIDC/PKCE), CloudWatch (Logs/Metrics/Alarms), X‑Ray/OTel, KMS, IAM, WAF (en CloudFront/API GW).
 
   * CI/CD: GitHub Actions con OIDC → ECR; despliegue en ECS Fargate (si se empaqueta API como contenedor) o serverless puro (Lambda).
+ 
+  * Pruebas de performance: Apache JMeter (local y en CI/CD, headless con Docker), opcional Taurus o jmeter‑maven‑plugin.
 
-  * Herramientas: Postman/Insomnia para APIs, k6 para micro‑carga del presign, pytest para unit tests.
+  * Herramientas: Postman para APIs, k6 o JET para micro‑carga del presign, pytest para unit tests.
 
 - **Interpretación**: [Descripción de la interpretación de resultados]
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
