@@ -628,9 +628,20 @@ El objetivo principal es validar, en el contexto de MediSupply, que la arquitect
 Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la capacidad de Aurora y tamaño de lote (5K–50K filas) que impactan throughput y locks, la configuración de memoria y concurrencia de Lambdas (afecta duración y costos), la latencia de eventos S3→Step Functions y cuotas de servicios (API Gateway, Aurora connections), además de factores de seguridad/regulación (KMS, WAF, residencia de datos) y costos operativos. Estos elementos definen la estabilidad, eficiencia y sostenibilidad del diseño, y son los que se medirán y ajustarán en el experimento.
 
 
-
 - **Respuesta Esperada**: [Descripción de la respuesta esperada]
-- **Tecnologías**: [Lista de tecnologías asociadas]
+
+- **Tecnologías**: 
+
+  * Lenguaje/Runtime: Python 3.12 (FastAPI, Pydantic, SQLAlchemy/psycopg, boto3).
+
+  * Local (paridad): Docker Compose, PostgreSQL (Aurora‑like), MinIO (S3), LocalStack (SQS/SNS/Step Functions opcional), Redis (cache  opcional), OpenSearch (opcional).
+
+  * AWS (experimento): S3 (landing raw/processed/errors), API Gateway (HTTP), AWS Lambda (Import API vía Mangum; validator/upserter), Step Functions (Map), Aurora PostgreSQL Serverless v2, SQS DLQ, Cognito (OIDC/PKCE), CloudWatch (Logs/Metrics/Alarms), X‑Ray/OTel, KMS, IAM, WAF (en CloudFront/API GW).
+
+  * CI/CD: GitHub Actions con OIDC → ECR; despliegue en ECS Fargate (si se empaqueta API como contenedor) o serverless puro (Lambda).
+
+  * Herramientas: Postman/Insomnia para APIs, k6 para micro‑carga del presign, pytest para unit tests.
+
 - **Interpretación**: [Descripción de la interpretación de resultados]
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
 
