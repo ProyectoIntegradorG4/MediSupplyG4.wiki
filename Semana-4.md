@@ -621,7 +621,7 @@ stateDiagram-v2
 ### **1.3. Se proponen los experimentos de arquitectura, para validar o refutar las hipótesis de diseño. La propuesta incluye el propósito, respuesta esperada, tecnologías asociadas, interpretación de resultado y esfuerzo asociado (20 puntos)**
 
 #### **Experimento 1: Validación de Diseño para Carga Masiva de Productos Médicos**
-- **Propósito**: Validar, con un prototipo funcional del módulo de carga masiva de productos médicos, las hipótesis de diseño con mayor incertidumbre (procesamiento en paralelo, validaciones de integridad/regulatorias, operación transaccional y resiliencia). El experimento medirá con precisión si estas decisiones son viables para cumplir los requisitos de calidad del sprint de diseño (rendimiento, escalabilidad, trazabilidad, manejo de errores y disponibilidad).
+- **Propósito**: Validar, con un prototipo funcional del módulo de carga masiva de productos médicos, las hipótesis de diseño con mayor incertidumbre (procesamiento en paralelo, validaciones de integridad, operación transaccional y resiliencia). El experimento medirá con precisión si estas decisiones son viables para cumplir los requisitos de calidad del sprint de diseño (rendimiento, escalabilidad, trazabilidad, manejo de errores y disponibilidad).
 - **Respuesta Esperada**: [Descripción de la respuesta esperada]
 - **Tecnologías**: [Lista de tecnologías asociadas]
 - **Interpretación**: [Descripción de la interpretación de resultados]
