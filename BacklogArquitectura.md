@@ -104,7 +104,7 @@ AND: Tiempo de recuperación < 30 segundos
 
 ---
 
-### 2.2 ASR-002: Latencia Ultra-Baja
+### 2.2 ASR-002: Baja Latencia
 **Categoría**: Atributo de Calidad  
 **Prioridad**: CRÍTICA  
 <!-- **Referencia**: Enunciado líneas 355-365, 388-391
@@ -346,7 +346,7 @@ AND: Se mantiene trazabilidad de la decisión
 ## 3. Historias de Arquitectura
 
 ### 3.1 Historia Arch-001: Cache Distribuido para Inventario
-**Referencia**: Semana-1.md Épica 1, Feature F01
+<!-- **Referencia**: Semana-1.md Épica 1, Feature F01 -->
 
 #### Narrativa
 ```
@@ -368,7 +368,7 @@ Para que las consultas de localización de productos respondan en ≤1 segundo
 ---
 
 ### 3.2 Historia Arch-002: Microservicios por Dominio
-**Referencia**: Semana-2.md, modelo de componentes
+<!-- **Referencia**: Semana-2.md, modelo de componentes -->
 
 #### Narrativa
 ```
@@ -391,7 +391,7 @@ Para lograr escalabilidad independiente y tolerancia a fallos
 ---
 
 ### 3.3 Historia Arch-003: Sharding Geográfico de Datos
-**Referencia**: Enunciado líneas 540-542, Acta REST-T008
+<!-- **Referencia**: Enunciado líneas 540-542, Acta REST-T008 -->
 
 #### Narrativa
 ```
@@ -414,7 +414,7 @@ Para cumplir con regulaciones de residencia de datos y optimizar latencia
 ---
 
 ### 3.4 Historia Arch-004: Event Sourcing para Auditoría
-**Referencia**: Enunciado líneas 577-581, Semana-1 Épica 4
+<!-- **Referencia**: Enunciado líneas 577-581, Semana-1 Épica 4 -->
 
 #### Narrativa
 ```
@@ -437,7 +437,7 @@ Para garantizar trazabilidad completa y cumplimiento regulatorio
 ---
 
 ### 3.5 Historia Arch-005: API Gateway con Rate Limiting
-**Referencia**: Semana-2.md modelo de componentes, ASR-003
+<!-- **Referencia**: Semana-2.md modelo de componentes, ASR-003 -->
 
 #### Narrativa
 ```

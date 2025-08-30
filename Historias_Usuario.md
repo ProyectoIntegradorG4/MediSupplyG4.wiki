@@ -126,9 +126,9 @@ Feature: Consulta de Clientes Móvil
 - [ ] Validación de credenciales activa contra el sistema central.
 - [ ] Autenticación habilitada según políticas de seguridad.
 - [ ] Bloqueo de cuenta por intentos fallidos funcionando.
-- [  Mensajes de error claros mostrados en la app móvil.
+- [ ]  Mensajes de error claros mostrados en la app móvil.
 - [ ] Registro de auditoría generado (usuario, fecha, dispositivo, IP, resultado del intento).
-- [ } Tiempo de respuesta del login en móvil ≤ 2 segundos.
+- [ ] Tiempo de respuesta del login en móvil ≤ 2 segundos.
 
 **Estimación**: 5 Story Points  
 **Prioridad**: MUST HAVE (Funcionalidad Mínima Obligatoria)  
