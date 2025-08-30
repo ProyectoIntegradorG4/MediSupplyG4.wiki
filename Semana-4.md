@@ -621,7 +621,9 @@ stateDiagram-v2
 ### **1.3. Se proponen los experimentos de arquitectura, para validar o refutar las hipótesis de diseño. La propuesta incluye el propósito, respuesta esperada, tecnologías asociadas, interpretación de resultado y esfuerzo asociado (20 puntos)**
 
 #### **Experimento 1: Validación de Diseño para Carga Masiva de Productos Médicos**
-- **Propósito**: El experimento busca, antes de desarrollar la solución final, comprobar si el diseño propuesto para la carga masiva de productos es viable y cumple los objetivos de calidad del proyecto (desempeño, integridad y estabilidad). Para ello se construirá un prototipo mínimo del flujo de ingestión y se medirán resultados de forma objetiva; con esa evidencia se decidirá mantener, ajustar o replantear el diseño.
+- **Propósito**: 
+
+El experimento busca, antes de desarrollar la solución final, comprobar si el diseño propuesto para la carga masiva de productos es viable y cumple los objetivos de calidad del proyecto (desempeño, integridad y estabilidad). Para ello se construirá un prototipo mínimo del flujo de ingestión y se medirán resultados de forma objetiva; con esa evidencia se decidirá mantener, ajustar o replantear el diseño.
 
 Los puntos de sensibilidad a experimentar incluyen cómo se particionan y procesan los datos en bloques, el nivel de concurrencia, la estrategia de escritura transaccional, la ubicación y costo de las validaciones, el mecanismo de orquestación/cola, y las características del dataset (duplicados y registros inválidos). Estos factores se variarán de forma controlada para observar su efecto en latencia, throughput, tasas de error e integridad de los datos.
 
