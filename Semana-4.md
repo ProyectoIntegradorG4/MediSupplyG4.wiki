@@ -663,7 +663,21 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
   * Herramientas: Postman para APIs, k6 o JET para micro‑carga del presign, pytest para unit tests.
 
-- **Interpretación**: [Descripción de la interpretación de resultados]
+- **Interpretación**: 
+* **Éxito (pasa criterios)**:
+     * La arquitectura serverless por lotes (S3 + Step Functions + Lambdas + Aurora) es viable para el dominio y escalable: para 1M filas, se puede lograr con mayor maxConcurrency, memoria de Lambda y ACUs de Aurora, o partición por archivos (sharding temporal).
+
+    * Coste controlado y operación simple: no hay servidores a mantener; autoscaling por demanda.
+
+* **Parcial/ajustes (no pasa algún umbral)**:
+
+   * Rendimiento: subir memoria de Lambda (más CPU), ajustar chunk size (5–50K), habilitar COPY a products_stg y UPSERT en páginas, revisar ACU de Aurora y conexiones (max_connections, pool).
+
+   * Errores de datos: reforzar reglas Pydantic, catálogo risk_class y normalización; mejorar mapeo de headers; enriquecer reportes de errores.
+
+   * Estabilidad: revisar Map concurrency en Step Functions, retries con backoff y DLQ; verificar límites de API Gateway y tamaño de payloads (S3 multipart).
+
+Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
 
 #### **Experimento 2: [Nombre del experimento]**
