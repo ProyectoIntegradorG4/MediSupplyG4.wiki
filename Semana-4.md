@@ -679,6 +679,16 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
    * Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
 
+* *Negativa/criterios y plan de acción no viable**:
+
+   * Rendimiento insuficiente: throughput sostenido < 8K filas/min (tiempo total > 30 min para 250K), Aurora CPU > 85% por ≥ 5 min o locks/reintentos que impidan cerrar la corrida; timeouts en Step Functions/Lambda al procesar lotes razonables (5–25K).
+
+   * Calidad de datos: error rate > 1% o duplicados > 0.2% pese a validadores y unique_key; catálogos críticos (GMDN/risk_class) sin converger tras una iteración de mapping, impidiendo UPSERT confiable.
+
+   * Confiabilidad: DLQ > 0 al finalizar o fallas repetidas de idempotencia (sha256_file/hash_key) causando efectos duplicados o inconsistentes.
+
+   *  Costo: costo muy elevados
+
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
 
 #### **Experimento 2: [Nombre del experimento]**
