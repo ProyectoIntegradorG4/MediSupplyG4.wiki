@@ -664,30 +664,30 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
   * Herramientas: Postman para APIs, k6 o JET para micro‑carga del presign, pytest para unit tests.
 
 - **Interpretación**: 
-* **Éxito (pasa criterios)**:
-     * La arquitectura serverless por lotes (S3 + Step Functions + Lambdas + Aurora) es viable para el dominio y escalable: para 1M filas, se puede lograr con mayor maxConcurrency, memoria de Lambda y ACUs de Aurora, o partición por archivos (sharding temporal).
+     * **Éxito (pasa criterios)**:
+         * La arquitectura serverless por lotes (S3 + Step Functions + Lambdas + Aurora) es viable para el dominio y escalable: para 1M filas, se puede lograr con mayor maxConcurrency, memoria de Lambda y ACUs de Aurora, o partición por archivos (sharding temporal).
 
-    * Coste controlado y operación simple: no hay servidores a mantener; autoscaling por demanda.
+         * Coste controlado y operación simple: no hay servidores a mantener; autoscaling por demanda.
 
-* **Parcial/ajustes (no pasa algún umbral)**:
+    * **Parcial/ajustes (no pasa algún umbral)**:
 
-   * Rendimiento: subir memoria de Lambda (más CPU), ajustar chunk size (5–50K), habilitar COPY a products_stg y UPSERT en páginas, revisar ACU de Aurora y conexiones (max_connections, pool).
+         * Rendimiento: subir memoria de Lambda (más CPU), ajustar chunk size (5–50K), habilitar COPY a products_stg y UPSERT en páginas, revisar ACU de Aurora y conexiones (max_connections, pool).
 
-   * Errores de datos: reforzar reglas Pydantic, catálogo risk_class y normalización; mejorar mapeo de headers; enriquecer reportes de errores.
+         * Errores de datos: reforzar reglas Pydantic, catálogo risk_class y normalización; mejorar mapeo de headers; enriquecer reportes de errores.
 
-   * Estabilidad: revisar Map concurrency en Step Functions, retries con backoff y DLQ; verificar límites de API Gateway y tamaño de payloads (S3 multipart).
+         * Estabilidad: revisar Map concurrency en Step Functions, retries con backoff y DLQ; verificar límites de API Gateway y tamaño de payloads (S3 multipart).
 
-   * Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
+         * Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
 
-* **Negativa/criterios y plan de acción no viable:**
+   * **Negativa/criterios y plan de acción no viable:**
 
-   * Rendimiento insuficiente: throughput sostenido < 8K filas/min (tiempo total > 30 min para 250K), Aurora CPU > 85% por ≥ 5 min o locks/reintentos que impidan cerrar la corrida; timeouts en Step Functions/Lambda al procesar lotes razonables (5–25K).
+        * Rendimiento insuficiente: throughput sostenido < 8K filas/min (tiempo total > 30 min para 250K), Aurora CPU > 85% por ≥ 5 min o locks/reintentos que impidan cerrar la corrida; timeouts en Step Functions/Lambda al procesar lotes razonables (5–25K).
 
-   * Calidad de datos: error rate > 1% o duplicados > 0.2% pese a validadores y unique_key; catálogos críticos (GMDN/risk_class) sin converger tras una iteración de mapping, impidiendo UPSERT confiable.
+        * Calidad de datos: error rate > 1% o duplicados > 0.2% pese a validadores y unique_key; catálogos críticos (GMDN/risk_class) sin converger tras una iteración de mapping, impidiendo UPSERT confiable.
 
-   * Confiabilidad: DLQ > 0 al finalizar o fallas repetidas de idempotencia (sha256_file/hash_key) causando efectos duplicados o inconsistentes.
+        * Confiabilidad: DLQ > 0 al finalizar o fallas repetidas de idempotencia (sha256_file/hash_key) causando efectos duplicados o inconsistentes.
 
-   *  Costo muy elevados
+        *  Costo muy elevados
 
 - **Esfuerzo**: 
 
