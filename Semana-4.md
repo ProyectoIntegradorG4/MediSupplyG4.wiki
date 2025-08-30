@@ -677,7 +677,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
    * Estabilidad: revisar Map concurrency en Step Functions, retries con backoff y DLQ; verificar límites de API Gateway y tamaño de payloads (S3 multipart).
 
-Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
+   * Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
 
 #### **Experimento 2: [Nombre del experimento]**
