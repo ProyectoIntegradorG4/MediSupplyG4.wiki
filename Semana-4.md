@@ -623,9 +623,11 @@ stateDiagram-v2
 #### **Experimento 1: Validación de Diseño para Carga Masiva de Productos Médicos**
 - **Propósito**: 
 
-El experimento busca, antes de desarrollar la solución final, comprobar si el diseño propuesto para la carga masiva de productos es viable y cumple los objetivos de calidad del proyecto (desempeño, integridad y estabilidad). Para ello se construirá un prototipo mínimo del flujo de ingestión y se medirán resultados de forma objetiva; con esa evidencia se decidirá mantener, ajustar o replantear el diseño.
+El objetivo principal es validar, en el contexto de MediSupply, que la arquitectura propuesta basada en microservicios Python, orquestación serverless y despliegue en AWS (con paridad local mediante Docker) es capaz de soportar de manera confiable y eficiente la carga masiva de productos médicos. El objetivo es demostrar que el sistema puede manejar volúmenes de datos propios de una cadena de suministro multinacional (más de 5,500 SKUs activos y crecimiento proyectado al doble en 5 años) con los atributos de calidad exigidos: disponibilidad ≥ 99.95%, latencia de consultas ≤ 2 segundos, seguridad regulatoria y trazabilidad end-to-end. Para ello se construirá un prototipo mínimo del flujo de ingestión y se medirán resultados de forma objetiva; con esa evidencia se decidirá mantener, ajustar o replantear el diseño.
 
-Los puntos de sensibilidad a experimentar incluyen cómo se particionan y procesan los datos en bloques, el nivel de concurrencia, la estrategia de escritura transaccional, la ubicación y costo de las validaciones, el mecanismo de orquestación/cola, y las características del dataset (duplicados y registros inválidos). Estos factores se variarán de forma controlada para observar su efecto en latencia, throughput, tasas de error e integridad de los datos.
+Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la capacidad de Aurora y tamaño de lote (5K–50K filas) que impactan throughput y locks, la configuración de memoria y concurrencia de Lambdas (afecta duración y costos), la latencia de eventos S3→Step Functions y cuotas de servicios (API Gateway, Aurora connections), además de factores de seguridad/regulación (KMS, WAF, residencia de datos) y costos operativos. Estos elementos definen la estabilidad, eficiencia y sostenibilidad del diseño, y son los que se medirán y ajustarán en el experimento.
+
+
 
 - **Respuesta Esperada**: [Descripción de la respuesta esperada]
 - **Tecnologías**: [Lista de tecnologías asociadas]
