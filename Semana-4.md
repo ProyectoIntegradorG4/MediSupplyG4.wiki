@@ -687,7 +687,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
    * Confiabilidad: DLQ > 0 al finalizar o fallas repetidas de idempotencia (sha256_file/hash_key) causando efectos duplicados o inconsistentes.
 
-   *  Costo: costo muy elevados
+   *  Costo muy elevados
 
 - **Esfuerzo**: [Descripción del esfuerzo asociado]
 
