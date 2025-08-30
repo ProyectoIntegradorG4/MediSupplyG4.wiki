@@ -709,7 +709,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 Total: 30 horas (dependencias: cuenta AWS/roles listos, VPC por defecto o endpoints administrados; dataset de prueba disponible).
 
-   * Opcional (no suma al calendario si corre en paralelo): paridad local con Docker (opcional, 4–6h en paralelo)
+   * Opcional (no suma al calendario se corre en paralelo): paridad local con Docker (opcional, 4–6h en paralelo)
 docker-compose.yml (PostgreSQL + MinIO + servicios), .env.local, Makefile, smoke test 50K filas y JMeter headless.
 
 #### **Experimento 2: [Nombre del experimento]**
