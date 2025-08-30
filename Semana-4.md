@@ -631,6 +631,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 - **Respuesta Esperada**: 
   * **Procesar 250K filas en ≤ 20 minutos (≥ 12.5K filas/min), error ≤ 0.1%, DLQ=0**
       - MediSupply hoy maneja 5.500+ SKUs y quiere crecer; la carga masiva debe escalar a volúmenes grandes sin re-trabajo manual.
+
       - Caso de estrés realista: fijamos  250K filas (150–300 MB en CSV) es alto, pero alcanzable para un MVP serio. Es varias veces el catálogo actual y simula escenarios de onboarding de nuevos proveedores/países.
 
       - Capacidad técnica: el pipeline S3 → Step Functions (Map) → Lambdas (validator/upserter) → Aurora permite paralelismo controlado. Con lotes de 10K filas y concurrencia 16–32, Aurora con COPY a staging + UPSERT paginado sostiene tasas de 10–30K filas/min en entornos similares, siempre que índices/locks estén bien diseñados. colocamos  ≥12.5K filas/min como meta conservadora para cumplir en ≤20 min.
@@ -638,9 +639,10 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
       - Calidad: el ≤0.1% de error obliga a capturar/aislar filas malas (S3 errors/…csv + products_stg.errors) sin frenar el lote — esto reduce retrabajo y asegura trazabilidad.
 
       - DLQ=0 al cierre: indica que reintentos e idempotencia están correctos; si la DLQ crece, hay cuello de botella en validación o BD que exige tuning.
-* **Idempotencia por sha256_file + hash_key por fila; duplicados controlados con unique_key** en cargas reales hay reenvíos, duplicados o correcciones. Sin idempotencia, repites o pisas datos.
 
-* **Trazabilidad end-to-end con import_id y panel (CloudWatch)**
+  * **Idempotencia por sha256_file + hash_key por fila; duplicados controlados con unique_key** en cargas reales hay reenvíos, duplicados o correcciones. Sin idempotencia, repites o pisas datos.
+
+  * **Trazabilidad end-to-end con import_id y panel (CloudWatch)**
 
       - Motivo: sector salud = auditoría y cumplimiento. Necesitas demostrar qué entró, qué se rechazó y por qué.
 
