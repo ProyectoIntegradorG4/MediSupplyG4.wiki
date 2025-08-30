@@ -638,6 +638,14 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
       - Calidad: el ≤0.1% de error obliga a capturar/aislar filas malas (S3 errors/…csv + products_stg.errors) sin frenar el lote — esto reduce retrabajo y asegura trazabilidad.
 
       - DLQ=0 al cierre: indica que reintentos e idempotencia están correctos; si la DLQ crece, hay cuello de botella en validación o BD que exige tuning.
+* **Idempotencia por sha256_file + hash_key por fila; duplicados controlados con unique_key** en cargas reales hay reenvíos, duplicados o correcciones. Sin idempotencia, repites o pisas datos.
+
+* **Trazabilidad end-to-end con import_id y panel (CloudWatch)**
+
+      - Motivo: sector salud = auditoría y cumplimiento. Necesitas demostrar qué entró, qué se rechazó y por qué.
+
+      -  Métrica mínima útil: rows_processed, rows_error, duration_per_state, aurora_cpu, lambda_throttles, dlq_depth. Con eso sabes si el  límite es datos, compute, DB o cuotas.
+     
 
 - **Tecnologías**: 
 
