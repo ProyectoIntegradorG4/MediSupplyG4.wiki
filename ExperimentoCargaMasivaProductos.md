@@ -86,12 +86,12 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
     * Import API (FastAPI en Lambda/Mangum) – POST /imports (presign), GET /imports/{id} (status), persistencia imports. 5h
 
     * Validator Lambda – Pydantic schemas, mapping dinámico, escritura products_stg/S3 errores. 6h
-
+   
     * Upserter Lambda – COPY a staging + UPSERT paginado a products; idempotencia hash_key. 5h
 
     * Orquestación Step Functions – definición Discover→Split→Validate(Map)→Upsert(Map)→Summarize, retries y DLQ. 3h
 
-    * Observabilidad/Alarmas – métricas custom, dashboard CloudWatch, alarmas clave. 3h
+    * Observabilidad/Alarmas – métricas custom, dashboard CloudWatch, alarmas clave. 3h.
 
     * Pruebas y reporte – datasets 250K/100K, ejecución, consolidado de resultados y recomendaciones. 2h
 
