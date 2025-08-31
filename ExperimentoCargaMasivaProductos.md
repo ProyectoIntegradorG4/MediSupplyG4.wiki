@@ -175,6 +175,8 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 * **Capas**: Separación entre presentación, lógica de negocio y persistencia.
 
+* **Database-per-Service + Staging/UPSERT**: cada servicio con su BD; staging table + COPY para ingestión y UPSERT idempotente a tablas finales.
+
 # Análisis (Atributos de calidad que favorece y desfavorece)
 
 
