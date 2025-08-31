@@ -13,7 +13,8 @@
 >   - **Escenarios críticos:** Incluye métricas de calidad específicas (99.95% disponibilidad, <3s latencia, 100 pedidos/min) como notas arquitectónicas.
 
 
-<img width="1220" height="3181" alt="casosdeuso" src="https://github.com/user-attachments/assets/febb9924-5881-4678-8ed2-ec6a2667a936" />
+<img width="1183" height="2713" alt="casosdeuso" src="https://github.com/user-attachments/assets/b313d509-0ff3-4fb6-bd8d-1e071ee09b34" />
+
 
 ***
 
