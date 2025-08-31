@@ -179,6 +179,17 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 # Análisis (Atributos de calidad que favorece y desfavorece)
 
+### Favorece
+
+* ****Disponibilidad****: porque se tiene servicios administrados multi‑AZ, Sagas con retries/backoff y DLQ, idempotencia (archivo/fila), desacople por eventos.
+
+* **Escalabilidad**: por el autoescalado (Lambda, Step Functions Map), S3 elástico, Aurora Serverless v2 (ACUs).
+
+* **Latencia**: porque COPY→staging + UPSERT paginado reducen I/O y Locks; para lectura se habilita CQRS/índices y opcional OpenSearch.
+
+### Desfavores
+
+* Portabilidad : porque Step Functions/Lambda/Aurora son específicos de AWS.
 
 ---
 
