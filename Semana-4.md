@@ -712,12 +712,9 @@ Total: 30 horas (dependencias: cuenta AWS/roles listos, VPC por defecto o endpoi
    * Opcional (no suma al calendario se corre en paralelo): paridad local con Docker (opcional, 4–6h en paralelo)
 docker-compose.yml (PostgreSQL + MinIO + servicios), .env.local, Makefile, smoke test 50K filas y JMeter headless.
 
-#### **Experimento 2: [Nombre del experimento]**
-- **Propósito**: [Descripción del propósito]
-- **Respuesta Esperada**: [Descripción de la respuesta esperada]
-- **Tecnologías**: [Lista de tecnologías asociadas]
-- **Interpretación**: [Descripción de la interpretación de resultados]
-- **Esfuerzo**: [Descripción del esfuerzo asociado]
+#### **Experimento 2: Experimento de Registro de Clientes Institucionales desde APP Móvil con Validación de Lista Blanca**
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
+- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
 
 #### **Experimento 3: [Nombre del experimento]**
 - **Propósito**: [Descripción del propósito]
