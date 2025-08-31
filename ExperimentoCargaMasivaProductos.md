@@ -52,6 +52,12 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
   * Herramientas: Postman para APIs, k6 o JET para micro‑carga del presign, pytest para unit tests.
 
+  * Framework: React
+
+- **Hardware**: 
+ 
+  * Máquinas de desarrollo con 16GB RAM mínimo
+
 ## Elementos de arquitectura involucrados
 
 Identificador del ASR asociado. Elementos de arquitectura que se verán involucrados en el experimento. En que vista y modelo de arquitectura se encuentran. Puntos de sensibilidad que se desean probar.
