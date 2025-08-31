@@ -189,7 +189,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 ### Desfavores
 
-* Portabilidad : porque Step Functions/Lambda/Aurora son específicos de AWS.
+* **Portabilidad** : porque Step Functions/Lambda/Aurora son específicos de AWS.
 
 ---
 
