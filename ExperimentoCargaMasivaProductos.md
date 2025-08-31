@@ -14,11 +14,42 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 ## Resultados esperados
 
-Explique el tipo de resultados esperados al finalizar el experimento.
+* **Procesar 250K filas en ≤ 20 minutos (≥ 12.5K filas/min), error ≤ 0.1%, DLQ=0**
+      - MediSupply hoy maneja 5.500+ SKUs y quiere crecer; la carga masiva debe escalar a volúmenes grandes sin re-trabajo manual.
+
+      - Caso de estrés realista: fijamos  250K filas (150–300 MB en CSV) es alto, pero alcanzable para un MVP serio. Es varias veces el catálogo actual y simula escenarios de onboarding de nuevos proveedores/países.
+
+      - Capacidad técnica: el pipeline S3 → Step Functions (Map) → Lambdas (validator/upserter) → Aurora permite paralelismo controlado. Con lotes de 10K filas y concurrencia 16–32, Aurora con COPY a staging + UPSERT paginado sostiene tasas de 10–30K filas/min en entornos similares, siempre que índices/locks estén bien diseñados. colocamos  ≥12.5K filas/min como meta conservadora para cumplir en ≤20 min.
+
+      - Calidad: el ≤0.1% de error obliga a capturar/aislar filas malas (S3 errors/…csv + products_stg.errors) sin frenar el lote — esto reduce retrabajo y asegura trazabilidad.
+
+      - DLQ=0 al cierre: indica que reintentos e idempotencia están correctos; si la DLQ crece, hay cuello de botella en validación o BD que exige tuning.
+
+  * **Idempotencia por sha256_file + hash_key por fila; duplicados controlados con unique_key** en cargas reales hay reenvíos, duplicados o correcciones. Sin idempotencia, repites o pisas datos.
+
+  * **Trazabilidad end-to-end con import_id y panel (CloudWatch)**
+
+      - Motivo: sector salud = auditoría y cumplimiento. Necesitas demostrar qué entró, qué se rechazó y por qué.
+
+      -  Métrica mínima útil: rows_processed, rows_error, duration_per_state, aurora_cpu, lambda_throttles, dlq_depth. Con eso sabes si el  límite es datos, compute, DB o cuotas.
+     
+
 
 ## Recursos requeridos
 
-Lista de recursos requeridos para ejecutar el experimento: Software, librerías, hardware, etc.
+- **Tecnologías**: 
+
+  * Lenguaje/Runtime: Python 3.12 (FastAPI, Pydantic, SQLAlchemy/psycopg, boto3).
+
+  * Local (paridad): Docker Compose, PostgreSQL (Aurora‑like), MinIO (S3), LocalStack (SQS/SNS/Step Functions opcional), Redis (cache  opcional), OpenSearch (opcional).
+ 
+  * AWS (experimento): S3 (landing raw/processed/errors), API Gateway (HTTP), AWS Lambda (Import API vía Mangum; validator/upserter), Step Functions (Map), Aurora PostgreSQL Serverless v2, SQS DLQ, Cognito (OIDC/PKCE), CloudWatch (Logs/Metrics/Alarms), X‑Ray/OTel, KMS, IAM, WAF (en CloudFront/API GW).
+
+  * CI/CD: GitHub Actions con OIDC → ECR; despliegue en ECS Fargate (si se empaqueta API como contenedor) o serverless puro (Lambda).
+ 
+  * Pruebas de performance: Apache JMeter (local y en CI/CD, headless con Docker), opcional Taurus o jmeter‑maven‑plugin.
+
+  * Herramientas: Postman para APIs, k6 o JET para micro‑carga del presign, pytest para unit tests.
 
 ## Elementos de arquitectura involucrados
 
