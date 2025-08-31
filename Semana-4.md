@@ -19,22 +19,22 @@
 ***
 
 >- **Modelo de Actividades**: 
-Se representan los flujos de trabajo del sistema MediSupply para la gestión distribuida de pedidos según las historias de usuario del MVP. El diagrama muestra la coordinación entre servicios para completar la creación de pedidos, consultas de inventario en tiempo real, y programación de entregas de manera eficiente y robusta.
+Se representan los flujos de trabajo del sistema MediSupply para la gestión distribuida de pedidos según las historias de usuario del MVP. El diagrama muestra la coordinación entre servicios para completar la creación de pedidos, consultas de inventario en tiempo real, y programación de entregas.
 
 #### **Servicios**
-- **Aplicación Móvil**: Interfaz de usuario para creación y seguimiento de pedidos (HU-MOV-005/008)
+- **Aplicación Móvil**: Interfaz de usuario para creación y seguimiento de pedidos
 - **Gateway de API**: Punto de entrada con validación de seguridad y enrutamiento
-- **Servicio de Pedidos**: Coordinador principal para gestión de estados de pedidos (HU-MOV-009)
-- **Servicio de Inventario**: Consultas de stock en tiempo real (<2s) (HU-MOV-005/008)
-- **Servicio de Logística**: Programación y seguimiento de entregas (HU-MOV-010)
+- **Servicio de Pedidos**: Coordinador principal para gestión de estados de pedidos
+- **Servicio de Inventario**: Consultas de stock en tiempo real (<2s) 
+- **Servicio de Logística**: Programación y seguimiento de entregas 
 
 #### **Flujo Principal de Trabajo**
 
-1. **Creación del Pedido**: El usuario inicia la creación desde la aplicación móvil (HU-MOV-005/008)
+1. **Creación del Pedido**: El usuario inicia la creación desde la aplicación móvil
 2. **Validación de Entrada**: Gateway de API procesa la autenticación del usuario
 3. **Coordinación Central**: Servicio de Pedidos coordina el proceso distribuido
 4. **Consulta de Inventario**: Verificación de disponibilidad en tiempo real (<2s)
-5. **Programación de Entrega**: Servicio de Logística programa la entrega (HU-MOV-010)
+5. **Programación de Entrega**: Servicio de Logística programa la entrega 
 6. **Confirmación Final**: Se actualiza el estado del pedido y se notifica al usuario
 
 #### **Decisiones y Puntos de Control**
