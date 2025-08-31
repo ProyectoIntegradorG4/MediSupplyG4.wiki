@@ -14,7 +14,8 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 ## Resultados esperados
 
-* **Procesar 250K filas en ≤ 20 minutos (≥ 12.5K filas/min), error ≤ 0.1%, DLQ=0**
+  * **Procesar 250K filas en ≤ 20 minutos (≥ 12.5K filas/min), error ≤ 0.1%, DLQ=0**
+
       - MediSupply hoy maneja 5.500+ SKUs y quiere crecer; la carga masiva debe escalar a volúmenes grandes sin re-trabajo manual.
 
       - Caso de estrés realista: fijamos  250K filas (150–300 MB en CSV) es alto, pero alcanzable para un MVP serio. Es varias veces el catálogo actual y simula escenarios de onboarding de nuevos proveedores/países.
