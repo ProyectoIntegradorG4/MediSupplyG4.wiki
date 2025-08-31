@@ -2,7 +2,7 @@
 ## 📌 Integrantes del Grupo 4
 - [Acta de Constitución](ActaConstitutionG4)
 - [Gobernanza de Grupo 4](Gobernanza_Grupo4)
-
+- [Home](Home)
 ---
 
 ## 📚 Documentación del Proyecto
@@ -13,7 +13,7 @@
 - [Documento de Alcance y Arquitectura](Semana-2)
 
 ### Semana 3
-- [Escenarios de Calidad](Escenarios-Calidad)
+- [Escenarios de Calidad](Semana-3)
 - [Historias de Usuario](Historias_Usuario)
 
 ### Semana 4
