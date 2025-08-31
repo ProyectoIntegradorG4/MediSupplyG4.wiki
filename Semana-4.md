@@ -12,7 +12,8 @@
 >   - **Casos de uso organizados:** Funcionalidades agrupadas por dominio (Autenticación, Gestión Comercial, Transacciones, Inventario, Operaciones) reflejando la arquitectura modular orientada a microservicios.
 >   - **Escenarios críticos:** Incluye métricas de calidad específicas (99.95% disponibilidad, <3s latencia, 100 pedidos/min) como notas arquitectónicas.
 
-<img width="1068" height="2373" alt="casosdeuso" src="https://github.com/user-attachments/assets/baf1b887-2f34-4a79-a6e0-55894af02c83" />
+
+<img width="1220" height="3181" alt="casosdeuso" src="https://github.com/user-attachments/assets/febb9924-5881-4678-8ed2-ec6a2667a936" />
 
 ***
 
