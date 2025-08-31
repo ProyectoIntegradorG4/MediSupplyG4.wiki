@@ -228,10 +228,13 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 | Conector | Comportamiento deseado en el experimento | Tecnología Asociada |
 | --- | --- | --- |
-|    |     |    |
-|    |     |    |
-|    |     |    |
-
+| Web App → API de Importación   | Invocar POST /imports para obtener pre-signed URL    | HTTPS API Gateway → Lambda   |
+| Web App → S3 (pre-signed POST/PUT   | Subida directa del CSV a S3 con multipart, reintentos por parte y validación de tipo/tamaño.    | Amazon S3 (pre-signed POST/PUT, Multipart Upload), SDK/browser   |
+| API Gateway → Lambda (Import API)   | Entrega de la petición con mapeo proxy, baja latencia y escalado automático.    | API Gateway (HTTP) ↔ AWS Lambda   |
+|S3 → Step Functions (inicio de pipeline) | Al crear el objeto en raw/…, disparar ejecución del flujo de importación.| S3 Event Notification → EventBridge/Step Functions StartExecution|
+| Step Functions → Lambdas (Map)| Orquestar Validate/Upsert con MaxConcurrency, retries con backoff + jitter y manejo de errores.| AWS Step Functions ↔ AWS Lambda|
+|Validator Lambda → S3 | Leer CSV/partes y escribir errores a errors/*.csv sin frenar el lote.|boto3 S3 GetObject/PutObject |
+|CloudFront/WAF → API Gateway & S3 |Entregar la Web App estática con baja latencia y proteger la API (OWASP). |CloudFront, AWS WAF, S3 Static Hosting |
 
 
 ---
