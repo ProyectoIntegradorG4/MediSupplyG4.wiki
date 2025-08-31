@@ -2,19 +2,19 @@
 
 ---
 
-# Experimento de Registro de Clientes Institucionales Móvil con Validación de Lista Blanca
+# Experimento de Registro de Clientes Institucionales desde APP Móvil con Validación de Lista Blanca
 
 ## Propósito del experimento
 
-Validar la implementación de un sistema de registro de clientes institucionales en React Native que integre validación automática de identificación tributaria contra una lista blanca precargada, con gestión automática de roles y cumplimiento de atributos de calidad críticos: latencia (<1 segundo), seguridad (autenticación y autorización) y usabilidad (interfaz intuitiva). El experimento busca probar la viabilidad técnica de React Native para este dominio crítico de salud, considerando que ningún integrante del equipo tiene experiencia previa en esta tecnología.
+Validar la implementación de un sistema de registro de clientes institucionales desde APP Móvil desarrollada en React Native que integre validación automática de identificación tributaria contra una lista blanca precargada, con gestión automática de roles y cumplimiento de atributos de calidad críticos: latencia (<1 segundo), seguridad (autenticación y autorización) y usabilidad (interfaz intuitiva). El experimento busca probar la viabilidad técnica de React Native para este dominio crítico en la aplicación, considerando que ningún integrante del equipo tiene experiencia previa en esta tecnología.
 
 ## Resultados esperados
 
-- **Técnico**: Demostrar que React Native puede cumplir los requisitos de latencia (<1 segundo) para registro y validación automática de NIT
-- **Funcional**: Implementar un flujo de registro que valide automáticamente contra lista blanca y asigne rol de cliente institucional
-- **Arquitectónico**: Validar que la integración con microservicios backend funciona eficientemente desde React Native
-- **Usabilidad**: Confirmar que la interfaz es intuitiva para usuarios de instituciones de salud sin capacitación técnica
-- **Seguridad**: Implementar autenticación segura y control de acceso basado en roles
+- **Técnico**: Demostrar que React Native puede cumplir los requisitos de latencia (<1 segundo) para registro y validación requeridas.
+- **Funcional**: Implementar un flujo de registro que valide automáticamente contra lista blanca y asigne rol de cliente institucional.
+- **Arquitectónico**: Validar que la integración con microservicios backend funciona eficientemente desde React Native.
+- **Usabilidad**: Confirmar que la interfaz es intuitiva para usuarios de instituciones de salud sin capacitación técnica.
+- **Seguridad**: Implementar autenticación segura y control de acceso basado en roles.
 
 ## Recursos requeridos
 
@@ -33,14 +33,16 @@ Validar la implementación de un sistema de registro de clientes institucionales
 
 **Hardware:**
 - Dispositivos móviles Android/iOS para pruebas reales
-- Máquinas de desarrollo con 8GB RAM mínimo
+- Máquinas de desarrollo con 16GB RAM mínimo
 
+<!--
 **Librerías específicas:**
 - React Navigation para navegación
 - AsyncStorage para persistencia local
 - Axios para comunicación HTTP
 - react-hook-form para manejo de formularios
 - React Native Paper para componentes UI
+-->
 
 ## Elementos de arquitectura involucrados
 
