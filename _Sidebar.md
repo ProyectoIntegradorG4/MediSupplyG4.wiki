@@ -18,6 +18,8 @@
 
 ### Semana 4
 - [Modelos de Arquitectura y Patrones de Diseño](Semana-4)
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucional)
+- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
 
 ### Semana 5
 - [Arquitectura Refinada y Experimentos Finales](Semana-5)
@@ -36,8 +38,10 @@
 ## 🔗 Documentos de Referencia
 - [Backlog de Arquitectura](BacklogArquitectura)
 - [EDT Grupo 4](EDT_G4_V1)
-- [Enunciado del Proyecto Final](Enunciado-del-Proyecto-Final-MISW401-202514)
 - [Escenarios de Calidad (detalle)](Escenarios-Calidad)
-- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucional)
+
+---
+
+- [Enunciado del Proyecto Final](Enunciado-del-Proyecto-Final-MISW401-202514)
 - [Rúbricas Proyecto 1](Rúbricas-Proyecto-1-v5)
-- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
+
