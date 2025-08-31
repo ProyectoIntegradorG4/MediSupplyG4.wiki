@@ -127,7 +127,8 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 - **Coordinación**: Eventos de compensación integrados con el patrón SAGA
 - **Consistencia**: Garantía de estado consistente tras compensaciones
 
-<img width="1868" height="2542" alt="estados-pedido-event-sourcing" src="https://github.com/user-attachments/assets/e5716d02-dd49-4cc4-ac8e-1f5b82c88d0f" />
+<img width="1868" height="2542" alt="estados-pedido-event-sourcing" src="https://github.com/user-attachments/assets/27b9fd04-1430-455d-a85a-92ab961db425" />
+
 
 ***
 
