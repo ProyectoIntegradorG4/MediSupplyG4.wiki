@@ -225,11 +225,11 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 
 ## Métricas de Validación del Experimento
 
-**Latencia objetivo**: <1 segundo para registro completo con validación de NIT
-**Concurrencia objetivo**: 10 registros simultáneos sin degradación de performance
-**Usabilidad objetivo**: Formulario completable en <30 segundos por usuario promedio
-**Seguridad objetivo**: 100% de registros con NIT inválido rechazados
-**Disponibilidad objetivo**: 99% de solicitudes exitosas durante pruebas
+- **Latencia objetivo**: <1 segundo para registro completo con validación de NIT.
+- **Concurrencia objetivo**: 10 registros simultáneos sin degradación de performance.
+- **Usabilidad objetivo**: Formulario completable en <30 segundos por usuario promedio.
+- **Seguridad objetivo**: 100% de registros con NIT inválido rechazados.
+- **Disponibilidad objetivo**: 99% de solicitudes exitosas durante pruebas.
 
 ---
 
