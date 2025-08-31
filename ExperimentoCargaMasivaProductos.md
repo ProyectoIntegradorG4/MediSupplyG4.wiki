@@ -14,6 +14,10 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 ## Resultados esperados
 
+  * **General**
+
+    - Validar que la arquitectura soporta cargas masivas de productos médicos de MediSupply con resiliencia, seguridad y escalabilidad, en línea con los objetivos estratégicos (reducción de pérdidas, disponibilidad en tiempo real y crecimiento proyectado).
+
   * **Procesar 250K filas en ≤ 20 minutos (≥ 12.5K filas/min), error ≤ 0.1%, DLQ=0**
 
       - MediSupply hoy maneja 5.500+ SKUs y quiere crecer; la carga masiva debe escalar a volúmenes grandes sin re-trabajo manual.
