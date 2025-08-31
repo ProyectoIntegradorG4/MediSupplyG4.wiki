@@ -59,7 +59,7 @@ Se implementa compensación automática para mantener la consistencia cuando ocu
 
 ### **Estados de Pedidos**
 
-El sistema maneja los siguientes estados según la historia de usuario HU-MOV-009:
+El sistema maneja los siguientes estados:
 - **Pendiente**: Estado inicial al crear el pedido
 - **Procesando**: Validación y preparación del pedido
 - **Enviado**: Pedido en tránsito hacia el cliente
@@ -67,273 +67,67 @@ El sistema maneja los siguientes estados según la historia de usuario HU-MOV-00
 
 <img width="1257" height="2707" alt="actividad-saga-pedidos" src="https://github.com/user-attachments/assets/1921707a-1e39-4183-9d29-c35d245c9d5e" />
 
->    - **Diagrama de secuencia de actividades:**
->    Se muestra la coordinación de varios microservicios que manejan transacciones distribuidas y asegurar la consistencia del sistema utilizando el patrón Saga. Cada servicio ejecuta sus tareas localmente y envía eventos para avanzar o compensar acciones en caso de fallo, garantizando la resiliencia y escalabilidad propias de una arquitectura de microservicios distribuida.
-
-```mermaid
-sequenceDiagram
-    participant C as Cliente
-    participant AG as API Gateway
-    participant OS as Orden Service
-    participant IS as Inventario Service
-    participant PS as Pago Service
-    participant LS as Logística Service
-    participant NS as Notificación Service
-
-    Note over C,NS: Patrón Saga - Transacción Distribuida
-
-    C->>AG: POST /pedidos
-    AG->>OS: Crear Orden
-    OS->>OS: Validar Datos
-    OS-->>AG: Orden Creada (ID: 12345)
-    
-    Note over OS,IS: Paso 1: Reservar Inventario
-    OS->>IS: Reservar Productos
-    alt Stock Disponible
-        IS->>IS: Reservar Items
-        IS-->>OS: Reserva Exitosa
-        
-        Note over OS,PS: Paso 2: Procesar Pago
-        OS->>PS: Procesar Pago
-        alt Pago Exitoso
-            PS-->>OS: Pago Confirmado
-            
-            Note over OS,LS: Paso 3: Crear Envío
-            OS->>LS: Crear Envío
-            LS->>LS: Asignar Ruta
-            LS-->>OS: Envío Programado
-            
-            Note over OS,NS: Paso 4: Notificar Cliente
-            OS->>NS: Enviar Confirmación
-            NS->>C: Pedido Confirmado
-            
-        else Pago Fallido
-            PS-->>OS: Error en Pago
-            Note over OS,IS: Compensación: Liberar Reserva
-            OS->>IS: Cancelar Reserva
-            IS-->>OS: Reserva Liberada
-            OS->>NS: Notificar Error
-            NS->>C: Pedido Rechazado
-        end
-        
-    else Sin Stock
-        IS-->>OS: Stock Insuficiente
-        OS->>NS: Notificar Sin Stock
-        NS->>C: Productos No Disponibles
-    end
-```
-
-## Tabla de Convenciones de Diagramas de Actividades
-
-| Elemento             | Representación                     | Descripción                                                                       |
-|----------------------|----------------------------------|-----------------------------------------------------------------------------------|
-| 🟢 Estado Inicial     | Círculo verde                    | Punto de inicio del flujo de actividades                                          |
-| 🔵 Actividad          | Rectángulo azul                  | Acción o proceso que se ejecuta                                                  |
-| 🟡 Decisión           | Rombo amarillo                  | Punto donde se toma una decisión condicional                                     |
-| 🟣 Paralelismo        | Rectángulo púrpura               | Actividades que se ejecutan concurrentemente                                    |
-| 🔴 Estado Final       | Círculo rojo                    | Punto donde termina el flujo de actividades                                      |
-| ⚪ Servicio Externo    | Rectángulo gris                 | Módulos o servicios externos integrados al flujo                                 |
-| Carriles (Swimlane)  | Área sombreada                  | División lógica del diagrama según responsables o servicios                      |
-
-
-
 >- **Modelo de Estados**
->     Se representan los ciclos de vida y transiciones válidas para las entidades principales de MediSupply: Pedido, Inventario y Ruta de Entrega. Cada diagrama establece las reglas de negocio que gobiernan los cambios de estado y asegura la consistencia en el comportamiento del sistema.
->    - **Diagrama de Estados - Entidad Pedido**: 
->    Abarca desde la creación hasta la finalización, incluyendo validación, procesamiento, logística y facturación con manejo completo de excepciones.
+>     
+Se representa la máquina de estados del ciclo de vida implementando Event Sourcing para garantizar trazabilidad completa e inmutabilidad de datos. El diagrama muestra las decisiones arquitectónicas que implementan los requisitos de seguridad y confidencialidad del sistema.
 
-```mermaid
-stateDiagram-v2
-    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
-    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
-    classDef process fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
-    classDef final fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#B71C1C,font-weight:bold
-    classDef error fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+### **Arquitectura de Event Sourcing**
 
-    [*] --> Creado : Cliente crea pedido
-    
-    Creado --> Validado : Validar datos
-    Creado --> Cancelado : Cliente cancela
-    
-    Validado --> Confirmado : Stock disponible
-    Validado --> Rechazado : Sin stock/Error validación
-    
-    Confirmado --> EnProceso : Iniciar preparación
-    Confirmado --> Cancelado : Cliente/Admin cancela
-    
-    EnProceso --> Preparado : Productos alistados
-    EnProceso --> Cancelado : Error en preparación
-    
-    Preparado --> Despachado : Asignar a ruta
-    Preparado --> Cancelado : Cancelación tardía
-    
-    Despachado --> EnTransito : Vehículo en ruta
-    Despachado --> Devuelto : Error en despacho
-    
-    EnTransito --> Entregado : Entrega exitosa
-    EnTransito --> Devuelto : Cliente rechaza
-    EnTransito --> Perdido : Pérdida en tránsito
-    
-    Entregado --> Facturado : Generar factura
-    Entregado --> DevolucionParcial : Devolución parcial
-    
-    Facturado --> Completado : Pago confirmado
-    Facturado --> PendientePago : Pago diferido
-    
-    PendientePago --> Completado : Pago recibido
-    PendientePago --> Vencido : Plazo agotado
-    
-    DevolucionParcial --> Completado : Proceso finalizado
-    
-    Cancelado --> [*]
-    Rechazado --> [*]
-    Completado --> [*]
-    Devuelto --> [*]
-    Perdido --> [*]
-    Vencido --> [*]
+El sistema implementa una arquitectura de eventos donde cada transición de estado genera un evento que se almacena permanentemente. Esta implementación garantiza:
 
-    %% Aplicar estilos
-    class Creado initial
-    class Validado,Confirmado,EnProceso,Preparado,Despachado,EnTransito,Entregado,Facturado active
-    class PendientePago,DevolucionParcial process
-    class Completado final
-    class Cancelado,Rechazado,Devuelto,Perdido,Vencido error
-```
+- **Trazabilidad Completa**: Cada cambio de estado queda registrado de forma inmutable
+- **Antirepudio**: Imposibilidad de negar transacciones realizadas
+- **Auditoría Regulatoria**: Cumplimiento con normativas generales
+- **Compensación Automática**: Reversión de operaciones mediante patrones SAGA
 
->    -**Diagrama de Estados - Entidad Inventario**
->    Controla el flujo desde solicitud hasta disposición final, incluyendo calidad, vencimientos y alertas para productos médicos críticos.
+### **Estados Principales**
 
-```mermaid
-stateDiagram-v2
-    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
-    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
-    classDef warning fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
-    classDef critical fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+#### **Estado Inicial**
+- **Validando Sesión**: Autenticación con registro de acceso
+- **Datos Recopilados**: Información del pedido capturada con timestamp y trazabilidad
 
-    [*] --> Solicitado : Orden de compra creada
-    
-    Solicitado --> EnTransito : Proveedor confirma envío
-    Solicitado --> Cancelado : Cancelar orden
-    
-    EnTransito --> Recibido : Mercancía llega a bodega
-    EnTransito --> Perdido : Pérdida en tránsito
-    
-    Recibido --> Inspeccion : Iniciar control calidad
-    
-    Inspeccion --> Disponible : Aprobado
-    Inspeccion --> Rechazado : No cumple estándares
-    Inspeccion --> Cuarentena : Requiere análisis adicional
-    
-    Cuarentena --> Disponible : Análisis aprobado
-    Cuarentena --> Rechazado : Análisis reprobado
-    
-    Disponible --> Reservado : Asignado a pedido
-    Disponible --> StockBajo : Cantidad < mínimo
-    Disponible --> PorVencer : Próximo vencimiento
-    
-    Reservado --> Despachado : Enviado a cliente
-    Reservado --> Disponible : Reserva cancelada
-    
-    Despachado --> Vendido : Entrega confirmada
-    Despachado --> Devuelto : Cliente devuelve
-    
-    StockBajo --> Disponible : Reabastecido
-    StockBajo --> Agotado : Stock = 0
-    
-    PorVencer --> Disponible : Vendido a tiempo
-    PorVencer --> Vencido : Fecha expirada
-    
-    Devuelto --> Disponible : Producto en buen estado
-    Devuelto --> Dañado : Producto deteriorado
-    
-    Vencido --> Descartado : Eliminado del inventario
-    Dañado --> Descartado : Eliminado del inventario
-    Rechazado --> Descartado : Eliminado del inventario
-    Agotado --> [*] : Producto sin stock
-    Vendido --> [*] : Transacción completada
-    Descartado --> [*] : Proceso finalizado
-    Cancelado --> [*]
-    Perdido --> [*]
+#### **Estado Pendiente**
+- **Validando Inventario**: Consulta de disponibilidad en tiempo real con registro de consulta
+- **Reservando Stock**: Bloqueo de inventario con identificador único y expiración
 
-    %% Aplicar estilos
-    class Solicitado initial
-    class EnTransito,Recibido,Inspeccion,Disponible,Reservado,Despachado active
-    class Cuarentena,StockBajo,PorVencer,Devuelto warning
-    class Agotado,Vencido,Dañado,Rechazado,Perdido,Cancelado,Descartado critical
-```
+#### **Estado Procesando**
+- **Preparando Pedido**: Orquestación SAGA con registro de todas las actividades
+- **Asignando Logística**: Registro de decisiones
 
->    -**Diagrama de Estados - Entidad Ruta de Entrega** 
->    Gestiona la logística desde planificación hasta cierre, con optimización dinámica y seguimiento detallado de entregas.
+#### **Estado Enviado**
+- **En Tránsito**: Tracking GPS en tiempo real con coordenadas
+- **En Entrega**: Proceso de entrega con confirmación manual
 
-```mermaid
-stateDiagram-v2
-    classDef initial fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
-    classDef active fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A1,font-weight:bold
-    classDef process fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
-    classDef final fill:#E8F5E8,stroke:#4CAF50,stroke-width:3px,color:#2E7D32,font-weight:bold
-    classDef error fill:#FFEBEE,stroke:#D32F2F,stroke-width:2px,color:#C62828,font-weight:bold
+#### **Estado Entregado**
+- Estado final con confirmación completa y auditoría registrada
 
-    [*] --> Planificada : Sistema crea ruta
-    
-    Planificada --> Optimizada : Calcular mejor ruta
-    Planificada --> Cancelada : Pedidos cancelados
-    
-    Optimizada --> Asignada : Asignar vehículo y conductor
-    Optimizada --> Replanificada : Cambios en pedidos
-    
-    Replanificada --> Optimizada : Nueva optimización
-    
-    Asignada --> Iniciada : Conductor inicia recorrido
-    Asignada --> Cancelada : Problemas operativos
-    
-    Iniciada --> EnCurso : Primera entrega iniciada
-    Iniciada --> Suspendida : Problemas en ruta
-    
-    EnCurso --> Pausada : Descanso/Parada técnica
-    EnCurso --> Completada : Todas las entregas realizadas
-    EnCurso --> Suspendida : Emergencia/Problema
-    
-    Pausada --> EnCurso : Reanudar recorrido
-    Pausada --> Suspendida : Problema durante pausa
-    
-    Suspendida --> EnCurso : Problema resuelto
-    Suspendida --> Abortada : Imposible continuar
-    
-    Completada --> Cerrada : Documentación completa
-    
-    Abortada --> [*] : Ruta terminada anormalmente
-    Cancelada --> [*] : Ruta no ejecutada
-    Cerrada --> [*] : Ruta finalizada exitosamente
+#### **Estado Cancelado**
+- **Compensando**: Reversión automática de operaciones realizadas
+- **Auditando**: Registro completo de motivos y acciones de cancelación
 
-    %% Estados compuestos para En Curso
-    state EnCurso {
-        [*] --> PrimerDestino
-        PrimerDestino --> EnRuta : Salir hacia destino
-        EnRuta --> EnEntrega : Llegar a destino
-        EnEntrega --> SiguienteDestino : Entrega completada
-        SiguienteDestino --> EnRuta : Más destinos pendientes
-        SiguienteDestino --> [*] : Último destino completado
-    }
+### **Decisiones Arquitectónicas**
 
-    %% Aplicar estilos
-    class Planificada initial
-    class Optimizada,Asignada,Iniciada,EnCurso,Pausada active
-    class Replanificada,Suspendida process
-    class Completada,Cerrada final
-    class Cancelada,Abortada error
-```
-> ## Tabla de Convenciones de Diagramas de Estado
+#### **Event Sourcing Pattern**
+- **Implementación**: Eventos append-only en PostgreSQL con partitioning
+- **Trazabilidad**: 100% de las transiciones quedan registradas
+- **Antirepudio**: Registro de usuario, fecha e Ip en eventos criticos
 
-| Elemento               | Representación               | Descripción                                                 |
-|------------------------|------------------------------|-------------------------------------------------------------|
-| 🟢 Estado Inicial       | Círculo verde                | Estado de partida de la entidad                             |
-| 🔵 Estado Activo        | Rectángulo azul              | Estados normales de operación                               |
-| 🟡 Estado de Proceso    | Rectángulo amarillo          | Estados que requieren atención o procesamiento especial     |
-| 🟢 Estado Final Exitoso | Rectángulo verde             | Finalización exitosa del ciclo de vida                      |
-| 🔴 Estado de Error      | Rectángulo rojo              | Estados de excepción o terminación anómala                  |
-| ➡️ Transición           | Flecha etiquetada            | Cambio de estado con evento disparador                      |
-| ⚫ Estado Compuesto      | Rectángulo con subestados    | Estado que contiene otros estados internos                  |
+#### **Seguridad y Confidencialidad**
+- **Autenticación**: Usuario/contraseña con registro de sesiones
+- **Auditoría**: Trail completo con responsables identificados
 
+### **Implementación Técnica**
+
+#### **Almacenamiento de Eventos**
+- **Base de Datos**: PostgreSQL con tablas por fecha
+- **Estructura**: Eventos con timestamp, tipo, datos y hash de integridad
+- **Índices**: Optimizados para consultas de auditoría y reconstrucción de estado
+
+#### **Integración con SAGA**
+- **Coordinación**: Eventos de compensación integrados con el patrón SAGA
+- **Consistencia**: Garantía de estado consistente tras compensaciones
+
+<img width="1868" height="2542" alt="estados-pedido-event-sourcing" src="https://github.com/user-attachments/assets/e5716d02-dd49-4cc4-ac8e-1f5b82c88d0f" />
 
 ***
 
