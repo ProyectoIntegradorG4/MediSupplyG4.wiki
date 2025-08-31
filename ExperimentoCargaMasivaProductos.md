@@ -195,9 +195,14 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 
 # Tácticas de Arquitectura asociadas al experimento
-Descripción
 
+* **Disponibilidad**: reintentos automáticos con esperas crecientes, se envían los fallos definitivos a una cola aparte (DLQ) y usamos circuit breakers (patrón Circuit Breaker) para evitar que errores persistentes en la BD o servicios externos provoquen fallas en cascada.
 
+* **Escalabilidad**: se modificas la concurrencia del flujo (Step Functions) y la memoria de las Lambdas (más CPU). Ajustamos la capacidad de Aurora (ACUs) en caso necesario.
+
+* **Integración**: API Gateway como fachada (auth, rate-limit, WAF ) y los  eventos S3 disparan Step Functions.
+
+* **Mantenibilidad**: dominio aislado.
 
 
 ---
