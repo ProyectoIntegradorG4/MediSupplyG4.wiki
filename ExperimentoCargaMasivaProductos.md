@@ -247,7 +247,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 |  **Plataforma de despliegue** - Docker + Local/AWS  |  Contenedores para microservicios, desarrollo local inicial y despliegue nube AWS   | 
 |  **Bases de datos**  - Aurora PostgreSQL Serverless  y  PostgreSQL | Aurora PostgreSQL Serverless  elásticas y alto rendimiento para COPY→staging + UPSERT; minimiza locks y favorece latencia, escalabilidad y disponibilidad. • PostgreSQL (local) — paridad en Docker para probar sin cambiar código; reduce riesgo y acelera iteración (mantenibilidad)  | 
 | **Herramientas de análisis** - Apache JMeter - CloudWatch Metrics/Logs + Dashboards - AWS X-Ray + OpenTelemetry | • Apache JMeter — gates de performance (p95/p99, throughput) en CI; asegura rendimiento y confiabilidad. • CloudWatch Metrics/Logs + Dashboards — monitoreo nativo y alarmas; eleva observabilidad y tiempos de reacción. • AWS X-Ray + OpenTelemetry — trazas end-to-end (API→StepFn→Lambdas→DB); facilita diagnóstico (observabilidad).    | 
-|  - Librerías  |     | 
+| **Librerías**  - Pydantic - SQLAlchemy - psycopg/asyncpg  - React Hook Form + Zod — formularios/validación en UI - TanStack Query|  • Pydantic v2 — validación clara/rápid: protege calidad de datos. • SQLAlchemy: favorece mantenibilidad. • psycopg/asyncpg_ COPY eficiente y buen manejo de conexiones; reduce latencia de ingesta. • React Hook Form + Zod — formularios/validación en UI: cuida calidad de datos. • TanStack Query: caché y sincronización del server state; mejora latencia percibida y resiliencia en UI.   | 
 | **Frameworks de desarrollo** - React Native + Expo, FastAPI  |     | 
 
 
