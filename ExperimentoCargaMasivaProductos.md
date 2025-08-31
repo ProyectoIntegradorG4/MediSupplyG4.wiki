@@ -149,7 +149,7 @@ Si implementamos la carga masiva de productos médicos sobre una arquitectura se
 
 * **Configuración de Lambdas y concurrencia del Map**: la memoria de Lambda define la CPU disponible y, junto con el MaxConcurrency del estado Map de Step Functions, impacta duración, reintentos y costo.
 
-* **Idempotencia y deduplicación**: los reintentos o reenvíos del mismo archivo pueden duplicar efectos si no hay control.
+* **Idempotencia y duplicación**: los reintentos o reenvíos del mismo archivo pueden duplicar efectos si no hay control.
 
 # Historia de arquitectura asociada
 
