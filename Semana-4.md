@@ -19,159 +19,54 @@
 ***
 
 >- **Modelo de Actividades**: 
->Se representan los flujos de trabajo y procesos internos del sistema MediSupply, mostrando la secuencia de actividades, decisiones, y puntos de sincronización necesarios para completar las funcionalidades principales. se detalla cómo se ejecutan los procesos, incluyendo flujos paralelos, decisiones condicionales y estados de espera.
->    - **Flujo Gestión de Pedidos**:
->    Aqui se detalla el proceso para la creación y gestión de pedidos, incluye decisiones sobre validación, disponibilidad de stock y pago, así como actividades que se ejecutan en paralelo para optimizar el proceso, coordinando servicios internos y externos.
-```mermaid
-flowchart TD
-    %% Estilos profesionales para actividades
-    classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20,font-weight:bold
-    classDef activity fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#0D47A,font-weight:bold
-    classDef decision fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
-    classDef parallel fill:#F3F5FA,stroke:#7A7A9D,stroke-width:2px,color:#4A4A6C,font-weight:bold
-    classDef endstate fill:#FFCDD2,stroke:#C62828,font-weight:bold
-    classDef external fill:#F5F5F5,stroke:#616161,stroke-width:2px,color:#424242,font-style:italic
+>Se representan los flujos de trabajo del sistema MediSupply para la gestión distribuida de pedidos según las historias de usuario del MVP. El >diagrama muestra la coordinación entre servicios para completar la creación de pedidos, consultas de inventario en tiempo real, y programación de >entregas de manera eficiente y robusta.
 
-    %% Estados inicial y final
-    Start([🟢 Inicio: Crear Pedido])
-    End1([🔴 Pedido Completado])
-    End2([🔴 Pedido Cancelado])
+#### **Servicios**
 
-    %% Actividades principales
-    A1[Validar Cliente]
-    A2[Verificar Disponibilidad Stock]
-    A3[Calcular Precios y Descuentos]
-    A4[Crear Orden en Sistema]
-    A5[Procesar Pago]
-    A6[Reservar Productos]
-    A7[Generar Factura]
-    A8[Planificar Ruta de Entrega]
-    A9[Asignar Vehículo]
-    A10[Notificar Cliente]
-    A11[Registrar en Auditoría]
+- **Aplicación Móvil**: Interfaz de usuario para creación y seguimiento de pedidos (HU-MOV-005/008)
+- **Gateway de API**: Punto de entrada con validación de seguridad y enrutamiento
+- **Servicio de Pedidos**: Coordinador principal para gestión de estados de pedidos (HU-MOV-009)
+- **Servicio de Inventario**: Consultas de stock en tiempo real (<2s) (HU-MOV-005/008)
+- **Servicio de Logística**: Programación y seguimiento de entregas (HU-MOV-010)
 
-    %% Puntos de decisión
-    D1{Cliente Válido?}
-    D2{Stock Disponible?}
-    D3{Pago Exitoso?}
-    D4{¿Entrega Inmediata?}
+#### **Flujo Principal de Trabajo**
 
-    %% Procesos paralelos
-    P1[Actualizar Inventario]
-    P2[Generar Documentos]
-    P3[Enviar Notificaciones]
+1. **Creación del Pedido**: El usuario inicia la creación desde la aplicación móvil (HU-MOV-005/008)
+2. **Validación de Entrada**: Gateway de API procesa la autenticación del usuario
+3. **Coordinación Central**: Servicio de Pedidos coordina el proceso distribuido
+4. **Consulta de Inventario**: Verificación de disponibilidad en tiempo real (<2s)
+5. **Programación de Entrega**: Servicio de Logística programa la entrega (HU-MOV-010)
+6. **Confirmación Final**: Se actualiza el estado del pedido y se notifica al usuario
 
-    %% Servicios externos
-    E1[Validar con Sistema Bancario]
-    E2[Consultar Sistema de Rutas]
+#### **Decisiones y Puntos de Control**
 
-    %% Flujo principal
-    Start --> A1
-    A1 --> D1
-    D1 -->|Sí| A2
-    D1 -->|No| End2
-    A2 --> D2
-    D2 -->|Sí| A3
-    D2 -->|No| End2
-    A3 --> A4
-    A4 --> A5
-    A5 --> E1
-    E1 --> D3
-    D3 -->|Sí| A6
-    D3 -->|No| End2
+El proceso incluye puntos de decisión que determinan el flujo del pedido:
+- **Validación de Datos**: Verificación de la información del pedido
+- **Disponibilidad de Stock**: Confirmación de existencias antes de proceder
+- **Programación de Entrega**: Verificación de disponibilidad para entrega
 
-    %% Procesos paralelos después de reserva
-    A6 --> P1
-    A6 --> P2
-    A6 --> P3
-    
-    P1 --> A7
-    P2 --> A7
-    P3 --> A7
+#### **Manejo de Errores**
 
-    A7 --> D4
-    D4 -->|Sí| A8
-    D4 -->|No| A10
-    A8 --> E2
-    E2 --> A9
-    A9 --> A10
-    A10 --> A11
-    A11 --> End1
+Se implementa compensación automática para mantener la consistencia cuando ocurren fallos:
+- **Stock no disponible**: Cancelación del pedido con notificación al usuario
+- **Error en entrega**: Liberación automática del stock reservado y cancelación del pedido
 
-    %% Aplicar estilos
-    class Start start
-    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11 activity
-    class D1,D2,D3,D4 decision
-    class P1,P2,P3 parallel
-    class E1,E2 external
-    class End1,End2 endstate
-```
+#### **Características del Sistema**
 
->    - **Flujo Gestión de Inventarios**:
->    Se representa el proceso de control y actualización del inventario, abarcando desde la solicitud de reabastecimiento hasta la confirmación y actualización de stock. se representa la coordinación entre módulos de catálogo, compras, inventario y alertas para mantener la calidad y disponibilidad del inventario.
+- **Consulta en tiempo real**: Verificación instantánea de inventario disponible
+- **Procesamiento distribuido**: Coordinación entre múltiples servicios del sistema
+- **Control de transacciones**: Manejo consistente de operaciones de pedido
+- **Notificaciones**: Actualización de estados y confirmaciones al usuario
 
-```mermaid
-flowchart TD
-    %% Estilos reutilizados
-    classDef start fill:#C8E6C9,stroke:#14532d,stroke-width:3px,color:#1b5e20,font-weight:bold
-    classDef activity fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#0d47a,font-weight:bold
-    classDef decision fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#e65100,font-weight:bold
-    classDef swimlane fill:#fafafa,stroke:#9e9e9e,stroke-width:1px,color:#424242
-    classDef endstate fill:#ffcdd2,stroke:#c62828,stroke-width:3px,color:#b71c1c,font-weight:bold
+### **Estados de Pedidos**
 
-    %% Carriles (Swimlanes) por servicio
-    subgraph Catalogo["SERVICIO CATÁLOGO"]
-        direction TB
-        S1([Solicitud de Reabastecimiento])
-        A1[Consultar Políticas de Inventario]
-        A2[Evaluar Proveedores]
-    end
+El sistema maneja los siguientes estados según la historia de usuario HU-MOV-009:
+- **Pendiente**: Estado inicial al crear el pedido
+- **Procesando**: Validación y preparación del pedido
+- **Enviado**: Pedido en tránsito hacia el cliente
+- **Entregado**: Pedido completado exitosamente
 
-    subgraph Compras["SERVICIO COMPRAS"]
-        direction TB
-        A3[Crear Orden de Compra]
-        A4[Enviar a Proveedor]
-        A5[Confirmar Recepción]
-    end
-
-    subgraph Inventario["SERVICIO INVENTARIO"]
-        direction TB
-        D1{Stock < Mínimo?}
-        A6[Actualizar Stock]
-        A7[Verificar Vencimientos]
-        A8[Registrar Ubicación]
-        E1([Stock Actualizado])
-    end
-
-    subgraph Alertas["SERVICIO DE ALERTAS"]
-        direction TB
-        A9[Generar Alerta]
-        A10[Notificar Responsables]
-    end
-
-    %% Flujo principal
-    S1 --> A1
-    A1 --> D1
-    D1 -->|Sí| A2
-    D1 -->|No| E1
-    A2 --> A3
-    A3 --> A4
-    A4 --> A5
-    A5 --> A6
-    A6 --> A7
-    A7 --> A8
-    A8 --> E1
-
-    %% Flujo de alertas (paralelo)
-    A1 --> A9
-    A9 --> A10
-
-    %% Aplicar estilos
-    class S1,E1 start
-    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10 activity
-    class D1 decision
-    class Catalogo,Compras,Inventario,Alertas swimlane
-```
+<img width="1257" height="2724" alt="actividad-saga-pedidos" src="https://github.com/user-attachments/assets/75e132c7-2e69-4349-ae13-ab3154280af7" />
 
 >    - **Diagrama de secuencia de actividades:**
 >    Se muestra la coordinación de varios microservicios que manejan transacciones distribuidas y asegurar la consistencia del sistema utilizando el patrón Saga. Cada servicio ejecuta sus tareas localmente y envía eventos para avanzar o compensar acciones en caso de fallo, garantizando la resiliencia y escalabilidad propias de una arquitectura de microservicios distribuida.
