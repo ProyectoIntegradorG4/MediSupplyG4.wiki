@@ -1,0 +1,43 @@
+# MediSupply - Proyecto Final MISO
+## 📌 Integrantes del Grupo 4
+- [Acta de Constitución](ActaConstitutionG4)
+- [Gobernanza de Grupo 4](Gobernanza_Grupo4)
+
+---
+
+## 📚 Documentación del Proyecto
+### Semana 1
+- [Épicas y Features del Proyecto](Semana-1)
+
+### Semana 2
+- [Documento de Alcance y Arquitectura](Semana-2)
+
+### Semana 3
+- [Escenarios de Calidad](Escenarios-Calidad)
+- [Historias de Usuario](Historias_Usuario)
+
+### Semana 4
+- [Modelos de Arquitectura y Patrones de Diseño](Semana-4)
+
+### Semana 5
+- [Arquitectura Refinada y Experimentos Finales](Semana-5)
+
+### Semana 6
+- [Ejecución de Experimentos y Prototipos](Semana-6)
+
+### Semana 7
+- [Prototipo Final y Experimentación](Semana-7)
+
+### Semana 8
+- [Entrega Final y Cierre del Proyecto](Semana-8)
+
+---
+
+## 🔗 Documentos de Referencia
+- [Backlog de Arquitectura](BacklogArquitectura)
+- [EDT Grupo 4](EDT_G4_V1)
+- [Enunciado del Proyecto Final](Enunciado-del-Proyecto-Final-MISW401-202514)
+- [Escenarios de Calidad (detalle)](Escenarios-Calidad)
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucional)
+- [Rúbricas Proyecto 1](Rúbricas-Proyecto-1-v5)
+- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
