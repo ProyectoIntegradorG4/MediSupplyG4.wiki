@@ -240,7 +240,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 | Tecnología asociada con el experimento (Desarrollo, infraestructura, almacenamiento) | Justificación |
 | --- | --- |
-|  - Lenguajes de programación  |     | 
+|  **Lenguajes de programación** - JavaScript/TypeScript, Python  | JavaScript para React (requerido), Python para microservicios (equipo familiarizado)    | 
 |  - Plataforma de despliegue  |     | 
 |  - Bases de datos  |     | 
 |  - Herramientas de análisis  |     | 
