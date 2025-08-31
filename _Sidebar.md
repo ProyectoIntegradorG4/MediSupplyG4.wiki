@@ -18,7 +18,7 @@
 
 ### Semana 4
 - [Modelos de Arquitectura y Patrones de Diseño](Semana-4)
-- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucional)
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
 - [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
 
 ### Semana 5
