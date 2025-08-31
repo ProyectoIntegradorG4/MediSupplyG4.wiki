@@ -158,7 +158,8 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 # Nivel de incertidumbre
 
-Alto — Dado el SLO agresivo (≤20 min para 250K filas), la dependencia crítica del dimensionamiento de Aurora y el tuning de lote/concurrencia (riesgo de locks), más la variabilidad de datos médicos (encodings, UDI-DI/GTIN, GMDN, duplicados) y precondiciones operativas (cuenta AWS/roles, endpoints, dataset representativo), el riesgo de desvío inicial es significativo.
+**Alto**  - Dado el SLO agresivo (≤20 min para 250K filas), la dependencia crítica del dimensionamiento de Aurora y el tuning de lote/concurrencia (riesgo de locks), más la variabilidad de datos médicos (encodings, UDI-DI/GTIN, GMDN, duplicados) y precondiciones operativas (cuenta AWS/roles, endpoints, dataset representativo), el riesgo de desvío inicial es significativo.
+
 ---
 
 
