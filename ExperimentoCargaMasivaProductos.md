@@ -211,8 +211,8 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 # Listado de componentes (Microservicios) involucrados en el experimento
 
 | Microservicio | Propósito y comportamiento esperado | Tecnología Asociada |
-| --- | --- | --- |
-|     |     |     |
+| ------------------------------ | --- | --- |
+| Importación (API de cargas)    | Registrar una importación, generar pre-signed POST/PUT para subir el CSV a S3, devolver import_id, exponer /status y evitar reprocesos del mismo archivo. Debe validar tamaño/tipo, autenticar con Cognito y resistir picos sin bloquear.    | Python + FastAPI, API Gateway, S3. Local opcional: Docker, Postgres.  |
 |     |     |     |
 |     |     |     |
 |     |     |     |
