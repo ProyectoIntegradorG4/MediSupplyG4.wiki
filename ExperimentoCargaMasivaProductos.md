@@ -135,7 +135,7 @@ docker-compose.yml (PostgreSQL + MinIO + servicios), .env.local, Makefile, smoke
 
 # Hipótesis de diseño
 
-Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + Step Functions (Map) + AWS Lambda (validator/upserter) + Aurora PostgreSQL Serverless v2, expuesta vía API Gateway y asegurada con Cognito/KMS/WAF— y mantenemos paridad local opcional con Docker para pruebas rápidas, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs (disponibilidad, latencia, escalabilidad, integración y observabilidad) con costo bajo y operación simple, dentro de un esfuerzo máximo de 30 horas de calendario con 4 ingenieros.
+Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + AWS Lambda + Aurora PostgreSQL, expuesta vía API Gateway  con microservicios desarrollados en Python y Frontend en TypeScript Web con React. Y mantenemos paridad local opcional con Docker para pruebas rápidas, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs (disponibilidad, latencia, escalabilidad, integración y observabilidad) con costo bajo y operación simple, dentro de un esfuerzo máximo de 30 horas de calendario con 4 ingenieros.
 
 # Punto de sensibilidad
 
