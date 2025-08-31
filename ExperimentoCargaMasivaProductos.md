@@ -245,7 +245,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 | --- | --- |
 |  **Lenguajes de programación** - JavaScript/TypeScript, Python  | JavaScript para React (requerido), Python para microservicios (equipo familiarizado)    | 
 |  **Plataforma de despliegue** - Docker + Local/AWS  |  Contenedores para microservicios, desarrollo local inicial y despliegue nube AWS   | 
-|  - Bases de datos  - Aurora PostgreSQL Serverless v2 — ACUs elásticas  - PostgreSQL | Aurora PostgreSQL Serverless v2 — ACUs elásticas y alto rendimiento para COPY→staging + UPSERT; minimiza locks y favorece latencia, escalabilidad y disponibilidad. • PostgreSQL (local) — paridad en Docker para probar sin cambiar código; reduce riesgo y acelera iteración (mantenibilidad). • OpenSearch (opcional) — búsquedas de texto/facetas sin cargar la BD; mejora latencia de consulta. • ElastiCache Redis (opcional) — cache read-heavy para respuestas en ms; mejora latencia y escala.   | 
+|  **Bases de datos**  - Aurora PostgreSQL Serverless  y  PostgreSQL | Aurora PostgreSQL Serverless  elásticas y alto rendimiento para COPY→staging + UPSERT; minimiza locks y favorece latencia, escalabilidad y disponibilidad. • PostgreSQL (local) — paridad en Docker para probar sin cambiar código; reduce riesgo y acelera iteración (mantenibilidad)  | 
 |  - Herramientas de análisis  |     | 
 |  - Librerías  |     | 
 | **Frameworks de desarrollo** - React Native + Expo, FastAPI  |     | 
