@@ -64,12 +64,12 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 ## Interpretación
 
-     * **Éxito (pasa criterios)**:
+### Éxito (pasa criterios):
          * La arquitectura serverless por lotes (S3 + Step Functions + Lambdas + Aurora) es viable para el dominio y escalable: para 1M filas, se puede lograr con mayor maxConcurrency, memoria de Lambda y ACUs de Aurora, o partición por archivos (sharding temporal).
 
          * Coste controlado y operación simple: no hay servidores a mantener; autoscaling por demanda.
 
-    * **Parcial/ajustes (no pasa algún umbral)**:
+### Parcial/ajustes (no pasa algún umbral):
 
          * Rendimiento: subir memoria de Lambda (más CPU), ajustar chunk size (5–50K), habilitar COPY a products_stg y UPSERT en páginas, revisar ACU de Aurora y conexiones (max_connections, pool).
 
@@ -79,7 +79,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
          * Con dos o más iteraciones de tuning, se espera cumplir los umbrales sin cambiar el diseño base.
 
-   * **Negativa/criterios y plan de acción no viable:**
+ ### Negativa/criterios y plan de acción no viable:
 
         * Rendimiento insuficiente: throughput sostenido < 8K filas/min (tiempo total > 30 min para 250K), Aurora CPU > 85% por ≥ 5 min o locks/reintentos que impidan cerrar la corrida; timeouts en Step Functions/Lambda al procesar lotes razonables (5–25K).
 
