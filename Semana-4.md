@@ -19,10 +19,9 @@
 ***
 
 >- **Modelo de Actividades**: 
->Se representan los flujos de trabajo del sistema MediSupply para la gestión distribuida de pedidos según las historias de usuario del MVP. El >diagrama muestra la coordinación entre servicios para completar la creación de pedidos, consultas de inventario en tiempo real, y programación de >entregas de manera eficiente y robusta.
+Se representan los flujos de trabajo del sistema MediSupply para la gestión distribuida de pedidos según las historias de usuario del MVP. El diagrama muestra la coordinación entre servicios para completar la creación de pedidos, consultas de inventario en tiempo real, y programación de entregas de manera eficiente y robusta.
 
 #### **Servicios**
-
 - **Aplicación Móvil**: Interfaz de usuario para creación y seguimiento de pedidos (HU-MOV-005/008)
 - **Gateway de API**: Punto de entrada con validación de seguridad y enrutamiento
 - **Servicio de Pedidos**: Coordinador principal para gestión de estados de pedidos (HU-MOV-009)
@@ -66,7 +65,7 @@ El sistema maneja los siguientes estados según la historia de usuario HU-MOV-00
 - **Enviado**: Pedido en tránsito hacia el cliente
 - **Entregado**: Pedido completado exitosamente
 
-<img width="1257" height="2724" alt="actividad-saga-pedidos" src="https://github.com/user-attachments/assets/75e132c7-2e69-4349-ae13-ab3154280af7" />
+<img width="1257" height="2707" alt="actividad-saga-pedidos" src="https://github.com/user-attachments/assets/1921707a-1e39-4183-9d29-c35d245c9d5e" />
 
 >    - **Diagrama de secuencia de actividades:**
 >    Se muestra la coordinación de varios microservicios que manejan transacciones distribuidas y asegurar la consistencia del sistema utilizando el patrón Saga. Cada servicio ejecuta sus tareas localmente y envía eventos para avanzar o compensar acciones en caso de fallo, garantizando la resiliencia y escalabilidad propias de una arquitectura de microservicios distribuida.
