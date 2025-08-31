@@ -153,6 +153,9 @@ Si implementamos la carga masiva de productos médicos sobre una arquitectura se
 
 # Historia de arquitectura asociada
 
+HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
+**Como** Administrador de Compras **Quiero** cargar productos médicos de manera masiva **Para** mantener un catálogo actualizado de productos disponibles para la venta
+
 # Nivel de incertidumbre
 
 
