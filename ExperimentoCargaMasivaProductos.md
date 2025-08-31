@@ -139,6 +139,18 @@ Si implementamos la carga masiva de productos médicos sobre una arquitectura se
 
 # Punto de sensibilidad
 
+### Principal:
+
+**Capacidad de Aurora + tamaño de lote (5K–50K): ** Este es el factor que más determina el throughput y el riesgo de bloqueos durante COPY→staging y el UPSERT. Lotes demasiado grandes o una concurrencia superior a la capacidad real de Aurora disparan la CPU, aumentan los locks y llevan el tiempo total de importación por encima de los 20 minutos, aunque el resto esté bien.
+
+### Secundarios
+
+* **Variabilidad y calidad de datos**: cambios de formato/encoding, anchura de columnas y catálogos, además de filas sucias o duplicadas, elevan errores y reprocesos, generando colisiones en claves y tiempo extra en validación
+
+* Configuración de Lambdas y concurrencia del Map**: la memoria de Lambda define la CPU disponible y, junto con el MaxConcurrency del estado Map de Step Functions, impacta duración, reintentos y costo.
+
+* **Idempotencia y deduplicación**: los reintentos o reenvíos del mismo archivo pueden duplicar efectos si no hay control.
+
 # Historia de arquitectura asociada
 
 # Nivel de incertidumbre
