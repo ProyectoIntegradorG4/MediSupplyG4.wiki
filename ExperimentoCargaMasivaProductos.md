@@ -258,8 +258,9 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 | Integrante | Tareas a realizar | Esfuerzo Estimado |
 | --- | --- | --- |
-|   |   |   |
-|   |   |   |
-|   |   |   |
-|   |   |   |
+| E1 – Backend/API (Python–FastAPI)  | Diseñar e implementar Import API: POST /imports (pre-signed POST/PUT a S3), GET /imports/{id}/status, persistencia imports, idempotencia por sha256_file, OpenAPI y auth Cognito. Adaptadores S3 (multipart), validación de parámetros, soporte al Validador (DTOs/mapping), tests (pytest) y colección Postman. Integración con Step Functions y smoke en AWS.
+Opcional (Docker): paridad local (MinIO/Postgres), levantar API local y validar presign  |  9 horas |
+| E2 – Backend/DB (SQL/UPSERT & perf)  | Esquema y migraciones: products, products_stg, índices/unique_key. Upserter Lambda: COPY → staging y UPSERT paginado (5K–10K) con hash_key por fila. Ajuste de plan/índices y smoke test con dataset.  | 8 horas  |
+| E3 – DevOps/Cloud (IaC, orquestación, seguridad)  | IaC mínima: S3 (raw/processed/errors), API Gateway + Lambda (Import API), Step Functions (Map) con Validate/Upsert y Retry+DLQ, Aurora Serverless v2 (ACUs base), IAM/KMS, wiring de variables/roles. Conectividad Lambda↔Aurora y prueba de ejecución de punta a punta.  |  8 horas |
+| E4 – QA/Observabilidad/Performance  | Observabilidad: dashboard CloudWatch ( rows_processed, rows_error, duration_per_state, aurora_cpu, throttles, dlq_depth ) y alarmas clave. JMeter: plan (presign → multipart → status), 1 corrida 250K y reporte con p95/p99/throughput + conclusiones. Verificación de DLQ=0 e idempotencia (replay controlado).  | 5 horas  |
 
