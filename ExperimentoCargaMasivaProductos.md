@@ -64,7 +64,18 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
 ## Elementos de arquitectura involucrados
 
-Identificador del ASR asociado. Elementos de arquitectura que se verán involucrados en el experimento. En que vista y modelo de arquitectura se encuentran. Puntos de sensibilidad que se desean probar.
+* **ASRs asociados**
+
+  - Disponibilidad ≥ 99.95%; tolerancia a fallos; despliegues sin downtime.
+
+  - Latencia: consultas críticas ≤ 1–2 s; carga masiva ≤ 20 min (250K filas).
+
+  - Escalabilidad: picos (400 pedidos/min), crecimiento de SKUs/usuarios, autoescalado.
+
+  - Integración: móvil, inventarios, logística, proveedores/reguladores, pagos.
+
+  - Observabilidad: métricas, trazas y logs correlacionados; SLOs/alertas.
+
 
 ## Esfuerzo estimado
 
