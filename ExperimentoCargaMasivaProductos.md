@@ -165,6 +165,11 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 
 # Estilos de Arquitectura asociados al experimento
+* **Microservicios**: genera descomposición por dominios, cada servicio con su propia BD y cliclo de vida. 
+
+* **Serverless** : lógica en AWS Lambda orquestada por Step Functions, datos en S3/Aurora, entrada vía API Gateway.
+
+* **Sagas orquestadas (con Step Functions)**: que permita coordinar pasos del proceso con retries/backoff, DLQ y compensaciones en caso que lo llegue a requerir.
 
 # Análisis (Atributos de calidad que favorece y desfavorece)
 
