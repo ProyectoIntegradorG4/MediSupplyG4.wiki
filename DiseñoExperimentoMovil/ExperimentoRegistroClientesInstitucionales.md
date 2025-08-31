@@ -178,7 +178,7 @@ React Native con Expo puede implementar efectivamente un sistema de registro de 
 
 | Integrante | Tareas a realizar | Esfuerzo Estimado |
 | --- | --- | --- |
-| **Juan Pablo Rodriguez** | Configuración React Native + Expo, desarrollo componentes UI de registro, integración con APIs | 8 horas |
+| **Julio César Forero** | Configuración React Native + Expo, desarrollo componentes UI de registro, integración con APIs | 8 horas |
 | **Luz Stella Ochoa** | Desarrollo User Management Service, implementación validación de roles y lista blanca | 8 horas |
 | **Wilson Aponte** | Desarrollo Tax Validation Service, implementación de caché Redis, estrategia de testing | 8 horas |
-| **Julio César Forero** | Configuración API Gateway, Audit Service, orquestación de microservicios, documentación | 8 horas |
+| **Juan Pablo Rodriguez** | Configuración API Gateway, Audit Service, orquestación de microservicios, documentación | 8 horas |
