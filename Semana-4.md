@@ -505,13 +505,6 @@ stateDiagram-v2
 - [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
 - [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
 
-#### **Experimento 3: [Nombre del experimento]**
-- **Propósito**: [Descripción del propósito]
-- **Respuesta Esperada**: [Descripción de la respuesta esperada]
-- **Tecnologías**: [Lista de tecnologías asociadas]
-- **Interpretación**: [Descripción de la interpretación de resultados]
-- **Esfuerzo**: [Descripción del esfuerzo asociado]
-
 ## **2. Refinamiento estrategia de pruebas (10 puntos)**
 
 ### **2.1. Documento de estrategia de pruebas refinado - si aplica (10 puntos)**
@@ -527,10 +520,4 @@ stateDiagram-v2
 - [ ] [Tarea del plan de trabajo]
 - [ ] [Tarea del plan de trabajo]
 
-## **4. Showcase (10 puntos)**
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
+
