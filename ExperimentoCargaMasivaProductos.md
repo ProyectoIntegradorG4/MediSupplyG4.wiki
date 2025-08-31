@@ -212,6 +212,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 | Microservicio | Propósito y comportamiento esperado | Tecnología Asociada |
 | ------------------------------ | --- | --- |
+| API Gateway | Puerta de entrada a la Import API; autenticación, rate-limit, CORS y mapeo de rutas. | Amazon API Gateway (HTTP)      |
 | Importación (API de cargas)    | Registrar una importación, generar pre-signed POST/PUT para subir el CSV a S3, devolver import_id, exponer /status y evitar reprocesos del mismo archivo. Debe validar tamaño/tipo, autenticar con Cognito y resistir picos sin bloquear.    | Python + FastAPI, API Gateway, S3. Local opcional: Docker, Postgres.  |
 | Validador de Productos  | Leer el CSV por chunks, mapear encabezados, normalizar y validar reglas. Escribir válidas en staging y errores en errors/*.csv sin frenar el lote. Métricas por lote y tolerancia a fallos con reintentos. |  AWS Lambda (Python), Aurora (psycopg/SQLAlchemy), CloudWatch Metrics. Local opcional: Docker, MinIO, Postgres. |
 | Orquestador de Importación    | Coordina Discover → Split → Validate(Map) → Upsert(Map) → Summarize con retries + backoff y DLQ; actualiza estado.    |AWS Step Functions y SQS (DLQ)|
