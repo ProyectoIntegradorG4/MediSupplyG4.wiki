@@ -141,7 +141,7 @@ Si implementamos la carga masiva de productos médicos sobre una arquitectura se
 
 ### Principal:
 
-**Capacidad de Aurora + tamaño de lote (5K–50K): ** Este es el factor que más determina el throughput y el riesgo de bloqueos durante COPY→staging y el UPSERT. Lotes demasiado grandes o una concurrencia superior a la capacidad real de Aurora disparan la CPU, aumentan los locks y llevan el tiempo total de importación por encima de los 20 minutos, aunque el resto esté bien.
+**Capacidad de Aurora + tamaño de lote:**  este es el factor que más determina el throughput y el riesgo de bloqueos durante COPY→staging y el UPSERT. Lotes demasiado grandes o una concurrencia superior a la capacidad real de Aurora disparan la CPU, aumentan los locks y llevan el tiempo total de importación por encima de los 20 minutos, aunque el resto esté bien.
 
 ### Secundarios
 
