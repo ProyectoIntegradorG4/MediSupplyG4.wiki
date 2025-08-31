@@ -81,19 +81,19 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
  La meta es terminar el experimento en ≤ 30 horas de reloj gracias a trabajo en paralelo del equipo de 4 personas:
 
-    * Infra mínima (IaC) – S3, API GW+Lambda, Step Functions, Aurora Serverless v2, IAM/KMS, SG. 6h
+   - Infra mínima (IaC) – S3, API GW+Lambda, Step Functions, Aurora Serverless v2, IAM/KMS, SG. 6h
 
-    * Import API (FastAPI en Lambda/Mangum) – POST /imports (presign), GET /imports/{id} (status), persistencia imports. 5h
+   - Import API (FastAPI en Lambda/Mangum) – POST /imports (presign), GET /imports/{id} (status), persistencia imports. 5h
 
-    * Validator Lambda – Pydantic schemas, mapping dinámico, escritura products_stg/S3 errores. 6h
+   - Validator Lambda – Pydantic schemas, mapping dinámico, escritura products_stg/S3 errores. 6h
    
-    * Upserter Lambda – COPY a staging + UPSERT paginado a products; idempotencia hash_key. 5h
+   - Upserter Lambda – COPY a staging + UPSERT paginado a products; idempotencia hash_key. 5h
 
-    * Orquestación Step Functions – definición Discover→Split→Validate(Map)→Upsert(Map)→Summarize, retries y DLQ. 3h
+   - Orquestación Step Functions – definición Discover→Split→Validate(Map)→Upsert(Map)→Summarize, retries y DLQ. 3h
 
-    * Observabilidad/Alarmas – métricas custom, dashboard CloudWatch, alarmas clave. 3h.
+   - Observabilidad/Alarmas – métricas custom, dashboard CloudWatch, alarmas clave. 3h.
 
-    * Pruebas y reporte – datasets 250K/100K, ejecución, consolidado de resultados y recomendaciones. 2h
+   - Pruebas y reporte – datasets 250K/100K, ejecución, consolidado de resultados y recomendaciones. 2h
 
 Total: 30 horas (dependencias: cuenta AWS/roles listos, VPC por defecto o endpoints administrados; dataset de prueba disponible).
 
