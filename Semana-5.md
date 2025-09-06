@@ -216,11 +216,11 @@ El diagrama muestra únicamente los flujos críticos:
 | `<<circuit-breaker>>` | Rosa | Componentes de tolerancia |
 | `<<external-service>>` | Trigo | APIs externas |
 
-# Convenciones para Diagrama de Componentes 
+## Convenciones y Responsabilidades
 
-## Estereotipos de Componentes
+### Estereotipos
 
-### <<client-app>> - Aplicaciones Cliente
+#### <<client-app>> - Aplicaciones Cliente
 - **Color**: Azul Claro 
 - **Descripción**: Aplicaciones frontend que interactúan directamente con usuarios
 - **Stack Tecnológico**:
@@ -235,7 +235,7 @@ El diagrama muestra únicamente los flujos críticos:
   - 100% funcionalidad offline (móvil)
   - 100% traducciones (4 países)
 
-### <<api-gateway>> - Gateway de API
+#### <<api-gateway>> - Gateway de API
 - **Color**: Naranja 
 - **Descripción**: Punto central de entrada para todas las API
 - **Stack Tecnológico**: AWS API Gateway v2 + Lambda Authorizers
@@ -248,7 +248,7 @@ El diagrama muestra únicamente los flujos críticos:
   - 99.95% disponibilidad
   - 1000 req/sec por endpoint
 
-### <<microservice>> - Microservicios
+#### <<microservice>> - Microservicios
 - **Color**: Verde Claro 
 - **Descripción**: Servicios de lógica de negocio independientes
 - **Stack Tecnológico**: FastAPI + SQLAlchemy + Pydantic
@@ -262,7 +262,7 @@ El diagrama muestra únicamente los flujos críticos:
   - **Operaciones**: <3s (99.95% de las veces)
   - **Validaciones**: 100% validación de reglas de negocio
 
-### <<aws-service>> - Servicios AWS
+#### <<aws-service>> - Servicios AWS
 - **Color**: Amarillo 
 - **Descripción**: Servicios gestionados de AWS
 - **Servicios Incluidos**:
@@ -276,7 +276,7 @@ El diagrama muestra únicamente los flujos críticos:
   - Disponibilidad: Multi-AZ deployment
   - Observabilidad: Distributed tracing + metrics
 
-### <<database>> - Bases de Datos
+#### <<database>> - Bases de Datos
 - **Color**: Azul Claro 
 - **Descripción**: Sistemas de persistencia de datos
 - **Tecnologías**:
@@ -289,7 +289,7 @@ El diagrama muestra únicamente los flujos críticos:
   - **MongoDB**: <100ms percentil 95 consultas
   - **Redis**: <500ms latencia, 99.9% disponibilidad
 
-### <<circuit-breaker>> - Circuit Breakers
+#### <<circuit-breaker>> - Circuit Breakers
 - **Color**: Rosa
 - **Descripción**: Componentes de tolerancia a fallos
 - **Stack Tecnológico**: FastAPI + httpx
@@ -302,7 +302,7 @@ El diagrama muestra únicamente los flujos críticos:
   - Estado half-open cada 30s
   - 99.95% uptime objetivo
 
-### <<external-service>> - Servicios Externos
+#### <<external-service>> - Servicios Externos
 - **Color**: Amarillo
 - **Descripción**: APIs y servicios de terceros
 - **Servicios Incluidos**:
@@ -316,71 +316,71 @@ El diagrama muestra únicamente los flujos críticos:
 >- **Modelo de Nodos:** 
 Este modelo representa la distribución física/virtual de componentes y las estrategias de alta disponibilidad implementadas.
 
-## Decisiones Arquitectónicas
+### Decisiones Arquitectónicas
 
-### 1. **Estrategia Multi-AZ (Active-Standby)**
+#### 1. **Estrategia Multi-AZ (Active-Standby)**
 - **Decisión**: Despliegue en 2 Zonas de Disponibilidad dentro de una región AWS
 - **Patrón**: Active-Standby con failover automático
 - **Justificación**: Balance entre disponibilidad y simplicidad operacional para MVP
 - **ASR Cumplido**: ASR-001 (Disponibilidad ≥99.95%)
 
-### 2. **Contenedores Serverless (AWS ECS Fargate)**
+#### 2. **Contenedores Serverless (AWS ECS Fargate)**
 - **Decisión**: Uso de Fargate en lugar de EC2 tradicional
 - **Patrón**: Serverless Container Orchestration
 - **Justificación**: Auto-scaling automático, pay-per-use, sin gestión de servidores
 - **ASR Cumplido**: ASR-003 (Escalabilidad 100→400 usuarios)
 
-### 3. **Base de Datos Multi-AZ con Replicación Síncrona**
+#### 3. **Base de Datos Multi-AZ con Replicación Síncrona**
 - **Decisión**: AWS RDS PostgreSQL Multi-AZ
 - **Patrón**: Master-Slave con Synchronous Replication
 - **Justificación**: Failover automático <60s, consistencia ACID, backup automatizado
 - **ASR Cumplido**: ASR-001 (Disponibilidad) + ASR-006 (Confidencialidad)
 
-### 4. **Cache Distribuido con Clustering**
+#### 4. **Cache Distribuido con Clustering**
 - **Decisión**: AWS ElastiCache Redis en modo cluster
 - **Patrón**: Cache-Aside + Write-Through
 - **Justificación**: Latencia <1ms, sesiones distribuidas, alta disponibilidad
 - **ASR Cumplido**: ASR-002 (Latencia <1s consultas)
 
-### 5. **Arquitectura Dirigida por Eventos**
+#### 5. **Arquitectura Dirigida por Eventos**
 - **Decisión**: AWS SQS + SNS para mensajería
 - **Patrón**: Event-Driven Architecture + SAGA Pattern
 - **Justificación**: Desacoplamiento, garantía de entrega, compensación automática
 - **ASR Cumplido**: ASR-001 (Disponibilidad) + ASR-002 (Latencia)
 
-### 6. **API Gateway Centralizado**
+#### 6. **API Gateway Centralizado**
 - **Decisión**: AWS API Gateway como punto único de entrada
 - **Patrón**: API Gateway Pattern + Rate Limiting
 - **Justificación**: Autenticación centralizada, rate limiting nativo, caching HTTP
 - **ASR Cumplido**: ASR-002 (Latencia) + ASR-004 (Seguridad)
 
-### 7. **Integración Externa Resiliente**
+#### 7. **Integración Externa Resiliente**
 - **Decisión**: Circuit Breaker para APIs externas (Google Maps, DIAN/SUNAT)
 - **Patrón**: Circuit Breaker + Bulkhead + Retry
 - **Justificación**: Prevención de fallos en cascada, degradación elegante
 - **ASR Cumplido**: ASR-005 (Integración Externa)
 
-## Distribución de Nodos
+### Distribución de Nodos
 
-### **Zona de Disponibilidad A (us-east-1a)**
+#### **Zona de Disponibilidad A (us-east-1a)**
 - **Cluster ECS Fargate A**: Servicios core (API Gateway, Auth, Products, Orders, Inventory, SAGA)
 - **RDS PostgreSQL Primary**: Base de datos principal con escritura
 - **ElastiCache Redis Primary**: Cache principal
 - **SQS/SNS Primary**: Colas de procesamiento principal
 
-### **Zona de Disponibilidad B (us-east-1b)**
+#### **Zona de Disponibilidad B (us-east-1b)**
 - **Cluster ECS Fargate B**: Servicios auxiliares (Logistics, Routing, Tracking, Reporting, CRM)
 - **RDS PostgreSQL Standby**: Réplica de solo lectura con failover automático
 - **ElastiCache Redis Replica**: Réplica de cache con clustering
 - **SQS/SNS Standby**: Colas de compensación y analítica
 
-### **Servicios Regionales**
+#### **Servicios Regionales**
 - **Application Load Balancer**: Distribución de tráfico y SSL termination
 - **API Gateway Regional**: Rate limiting y autenticación
 - **S3 Multi-Region**: Almacenamiento de documentos y activos estáticos
 - **CloudWatch**: Observabilidad y monitoreo distribuido
 
-## Patrones de Conectividad
+### Patrones de Conectividad
 
 | Conector | Patrón Implementado | Protocolo | Justificación |
 |----------|-------------------|-----------|---------------|
@@ -393,14 +393,14 @@ Este modelo representa la distribución física/virtual de componentes y las est
 | RDS Primary → Standby | Multi-AZ Failover | Sync Replication | Alta disponibilidad |
 | ECS → Google Maps | Circuit Breaker | HTTPS REST | Tolerancia a fallos externos |
 
-## Observabilidad Cross-Cutting
+### Observabilidad Cross-Cutting
 
 - **AWS CloudWatch**: Métricas de infraestructura y aplicación
 - **AWS X-Ray**: Trazado distribuido para análisis de latencia
 - **CloudWatch Logs**: Agregación centralizada de logs
 - **Health Checks**: Monitoreo de salud a nivel de ALB y ECS
 
-## Cumplimiento de ASRs
+### Cumplimiento de ASRs
 
 | ASR | Implementación en Despliegue |
 |-----|----------------------------|
@@ -413,9 +413,9 @@ Este modelo representa la distribución física/virtual de componentes y las est
 ***
 [Ver Modelo de Nodos](http://www.plantuml.com/plantuml/svg/dLhTSjl65RxdKvnufcEN4cpBhfD6ute2WOp2bY9fWhRJJ6SuXy0Hk2Dm5zbTqA8xVehSzIuFa2i_WbwitLs00Wc0ekiBZGMS_SxFdd_e1wLHwdoLmfM8AHKZ4GlL-KOlQKM07vKd9FA4Ekg6yGmbhc21qKqYHSxZGAH2WfR8LOQIkAvGhV3sYfJ2X4BsYU3by-ULbt76uEnLzObQOYm-Cfx0DQQAEj_4TCqumRGVpFpHvR1VeKqP9xt928JKIz7fF8P0y6kMv18ZTlU5Gqn0IfCaeLac5Box6e8v2jmePrx7fBAKKP9N5UCYfjUl9ILCy3TluDyT082BFMs7B5dgYpGd-_P7mRLxVf5YTEDE21cJT4zxA6yiyUSQ7rmZIt71KgOttYV1wJ3BIqd4Z-RfgEjC8x7ASasU-QsLtzZT-B6y2l8winWrBb0zmCrg5spmUEKiSODk62qVuFLFIbFnyIX6boADYKiHDt1QMSTcF3dCRSBupN5A4MMMk46fc7iK9-rCFYm9zL5SWgM8H8gwwQgYb17NNanh5XsuAbmJZqaUnMwIoomrl2hCK6fsZP4sZiWrCaxoi5-4cYXjZRRFZT2bsxKY-ocBw2j1VyqfRqUyOaflfaAr8NOUmz_CFnYDU-CGUdq8XeF-QDPtZplc4k1HZwbCAARPMYW8x8tG8wXV3YfmZ-RkaIgaAgM5HtwMigX8XXze0LF2I5keYjbHmKTQp37B3fo-klkoPga3W15gjgO6d9LOi9IsKFO75vf0cai4SRt3gTlTbo-S-DskVUSOdVqLJc2soIYC9CkSUq-aI2GfnTPap_W5slZwsXG4xvf9fI7K4ZKb6_kAU6p5Q1DgJ-nTkGhDhSwu8vqp0pn_-jqBE87-RIRiIrzjU1Hg8J4XE87mxP0Lh2yd8Pn0SFVxoXIX0TUKIDHCy5qfAtuoxLyExduRWVyXXCbqC0e64t-uuopcpPGIAsgkF4AblJDpDTlwXGeooLOeDtFth70J-wDazCjuv1j_x0t2oNWqk1WC1ps_1tx1ozdCyFj5S3ILqpefPwPknHZViqR3kwcceGByD3_3WljMWdjeeqe_2E57b0bgWY3DJVK6ttdQJiL21TUER1uvidaLUS-H9mEuH4qVSMDQ1EUn3UwB6Ki-phSFvzY6b-ibX2HDq1q6pFNo2Bo9574UwQCWCqTx1EhOvE2ZC6ssFW9nmDV4jP2Rer1PINq4SkXV-Z2MqPAK2LnJfGuWAqom4VJp8TUQzaAO2AKJIU7R8KnSJ1Zu_GR5cDaHgdaHEgs-LK4yU_Nq5leyOPogg7k0P0dQVI6v43cFo5g0KsJI0qo4I9jy8LauscDDq4zHQHQO1Wcc53DLjS9EtuGAf25uK7y7yztJsssuclcXhhz3gob_KDpmRVWi78LL8MijbwawvRC7XNKXCP4YCWM49_3Mb7E3MzRrRJJO1qT4mhiiDhcg2UW-00w3ZOHcrooobG1c8cFH7X2l4Cor8MZ5wX76C2HjBg99fZZzjMRzpqUNWuklBWUB1yh1uklBmSLnvM3HwWL3aJ2bMQIEIcDfILt9E8ksO12v9XXdcgtO9pgSnAIXFG9p9Z6wCRvwZB2w83v6Lig4rCS2ovBw2EHWUdKKPYHNZMXVayL3ZJnUF9Z5bICx9eiNY30bsmG-dCaN_s_khN1ephtI4JoGUmiO63sSTnTVbtShnZsSTnyohotlWLXbn9LBSqsvoPPrbohRNCldc6viwFPDRbMDE5WIrS1QyrtOdxuV18DnQ3lkySWVziDQhZEcyJDhRAl3K60C5vYYAS7DIGdJQXgwr-CdmbGl8LXIT0Dz7cU2yQR1R6dfvf6XQu09mo7CIAuOjn8rjKegdUjxYdtzAufLUkIf7HCmRT4fO_Eae6pIRMgIzP2jc4qkz_tGVaOnoJerPCKYeTvZ4zUbhT-ZAInQj7RPwvAWIIBwDIUbmQRdvknc2UOs9yjs8uKluIfFDVESXLgoZdevLyNursIVdeZo5N5j0jUC-MAt2TrYn0MTQhfuZPf5u2j5Ma7G6pKYe7tThawGYZp-W3fQFllPc-Ac-Rx5Gf5S5-MxKQChqjB4P23IbABcIrevcdbKqZHPXYajsIBN58CfUumd3KYt4ZTpK-WQ_MOe4l2JH5BIuYsfIEQu9IYCKncvxrD1_-TPVpeQXplpzgKGIKhET319KLyBkTgVjvCesvsrTyvUOQPilEq6_hxTLvYfEMQiqUIN928HLwftWwP9IJDNwwZJtAqSHf2EekNy94MpTF8dWwRPnBuqyj-Rs5d1iMDk0JyZ6P4KQj-2UibaFCzGRbtE7Pv8iIQAXIG5lO4_UXQ-6_cpPWDgl9qhfvjgDA9BAcxDCxEEXv9XKrk5jsM2kK-Y5Py9ngD-C1jF-tQdr-k7a-6WV_ckRrx0n9zDnwDjFJ6VATnE3xmtq8yJUXRqHfszJPxdlR75unmU_JIRJS9dis48PqzV_ek_VXqn6ULCUmj9U6D4VDGnfFP89JSNHv-zC6TIWR6tiBMAySGSwJpUoVdU6xXYaHHgUpkHuE3dMdWgmfJnf5C5Dypg2vYIPJAT18OhLevRCHz0MDGGhf6bOksKx3pU5z5x0nEIYYbDF69eHJQpil6iG72wPOAJwjG5DSnh8_xvJXyuaKARHRcr-7OKzp8XIctgqk_0batHkIb069Tzci6JX77LBYqIxaxWvsN3joEPRHnHCUFqRIBjTfC7S0eIRSFG6josMLvFiZLny6MqP9eYdKjg4Ra-YvyNfRFt3yE7B9uIkOmEMh7UM-xYc5xHoz3CkQMehZBxlvI6jg5Qk-IsAmetF5fAmKMkgW26rye2uoUlweoxTzDePRi8Ri5qzYvqle_8OYSSMR-5_grH3rqe1YxguS95VPlTog9H9WwOziDPIzPeliATjBc52SV-nBckbfizou_lEmGp_0TIAEK5kJQreuN9RbDn3e_kUn7m4-BQ6bvmqnuTT9GQaEraIZU9xpiAJxkEef2vND0xOLq_ro9hfPypZlAo18_iKLUrzaEdMTWs91iLEQPU97YHpJQ5dAx0-AFnp0y6jepO2XCCGlURFttxRZ3h1xExtqQ3mDzM6Vk5GulCVD_ONVztkjqUHKoPidU-_NPmznzktDPuMXb8tMwdsvsWbdTVUBTx3dvaldTuvO3SeomL6zEXThhTl-VAxQXiDJNK8LiPYrYF41avfyQqOp_0NxsVd0BTPiYj6E12J1QocFZqhjvFEjsk7qujwt3gFNz-1a_szapVV__q-rT_-dDd--sai_jbftQXkyhlhPZs5JQT2icKbBhVOwX6PQjr4XJZaD3_XlsxBxmJ4p1-BT4ijdEJEV4KCjnu6KalLxIluajuqZSuPJ3LL4lfscgsdzZgYfbDITjLNg4nXnUckAQTVDcat8z5sZE3bbZT_QvP9E3rjy_LQSVy3KYUkHUesIUCnIdumQ072Khaxadz6a-A_tqBJ-oVRCIsV3Shl11QYvNzJBTVM-ewXs_D5xPm5Euht5x7cZJkaS98P2ckJ5CcJWjjxlv0Sv_4jPaUJg4tVEl-dYGgLXkkbJJRZdQTNy2J8Rf-fTrlAurINSbAsrOBqKf7Dt4vkb51EwEdvOnkTWDhSTh1NBkHs-aH6KKnDNU8fs0gbiddUugzs2hs5tWIKfBB1svnft0sXEF-ccnVHVlAyqt70oVmGJ9DtcmfHPui6rKjZGslprRANbV7PDayrMPfB2dAJI-kJa6HScMtB1eiHbLNzqa5KBM6Prc7TnNS6m1hgksMU3Y1YpozMHB6pHcsw8CXadT_sA0asp28qqvikeXojA6K4ZJpXabCU4sHHWcHaBNaymgUR1iGSx3eFsfA5cK5qyNU_RKjn_OLhRmq_dS2rNrOSuOjTmDECiOrfSpq2NJQCLkmoexhjDYQmNtxS20QAxhzG3pEL-b_0G00)
 
-## Convenciones del Diagrama
+### Convenciones 
 
-### **Estereotipos de Nodos**
+#### **Estereotipos de Nodos**
 | Estereotipo | Representación | Color | Descripción |
 |-------------|----------------|-------|-------------|
 | `<<region>>` | Región AWS | Azul Claro | Región geográfica completa de AWS |
@@ -427,14 +427,14 @@ Este modelo representa la distribución física/virtual de componentes y las est
 | `<<cdn-edge>>` | Nodo Edge/CDN | Amarillo | CloudFront, servicios edge |
 | `<<client-device>>` | Dispositivo Cliente | Lavanda | Dispositivos móviles y web |
 
-### **Estereotipos de Artefactos**
+#### **Estereotipos de Artefactos**
 | Estereotipo | Representación | Color | Descripción |
 |-------------|----------------|-------|-------------|
 | `<<container>>` | Contenedor Docker | Azul Acero | Servicios en contenedores ECS Fargate |
 | `<<database>>` | Base de Datos | Azul Alice | Engines de BD y almacenamiento |
 | `<<queue>>` | Cola de Mensajes | Rosa Neblina | Colas SQS, tópicos SNS |
 
-### **Patrones de Conectividad**
+#### **Patrones de Conectividad**
 | Patrón | Notación | Protocolo Típico | Propósito |
 |--------|----------|------------------|-----------|
 | `<<circuit-breaker>>` | Línea con patrón CB | HTTPS/REST | Tolerancia a fallos, fail-fast |
@@ -453,19 +453,19 @@ Este modelo representa la distribución física/virtual de componentes y las est
 | `<<cross-region-replication>>` | Línea con patrón CRR | S3 SDK | Replicación entre regiones |
 | `<<eventual-consistency>>` | Línea con patrón EC | S3 SDK | Consistencia eventual |
 
-### **Convenciones de Agrupación**
+#### **Convenciones de Agrupación**
 - **Líneas discontinuas**: Delimitan zonas de disponibilidad
 - **Líneas sólidas**: Delimitan regiones o dominios de responsabilidad
 - **Agrupación `together`**: Elementos que deben mostrarse juntos
 - **Separadores `[hidden]`**: Control de layout sin conectores visibles
 
-### **Anotaciones de Decisiones**
+#### **Anotaciones de Decisiones**
 - **Notas superiores**: Decisiones de región/zona
 - **Notas laterales**: Patrones específicos por nodo
 - **Notas inferiores**: Justificaciones técnicas
 - **Formato**: `**Decisión**: Título` + `**Patrón**: Implementación` + `**Justificación**: Razón` + `**ASR**: Cumplimiento`
 
-### **Nomenclatura**
+#### **Nomenclatura**
 - **Nodos**: Descriptivos en español, sin abreviaciones
 - **Artefactos**: Tecnología específica + versión cuando sea relevante
 - **Conectores**: Protocolo + patrón claramente identificado
@@ -475,6 +475,8 @@ Este modelo representa la distribución física/virtual de componentes y las est
 
 - **Modelo de Conectores**: [Descripción del modelo]
 
+
+***
 ### **1.3. Se incluye la vista de información con los modelos de datos, flujos de control, estructuras de datos y estrategia de replicación (10 puntos)**
 - **Modelo de Datos**: [Descripción del modelo]
 - **Modelo de Flujos de Control**: [Descripción del modelo]
