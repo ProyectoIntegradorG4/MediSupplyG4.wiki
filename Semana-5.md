@@ -223,26 +223,172 @@ Especifica los **protocolos de comunicación** e interfaces de integración.
 
 ### **1.3. Se incluye la vista de información con los modelos de datos, flujos de control, estructuras de datos y estrategia de replicación (10 puntos)**
 
+#### Objetivos de la Vista
+- **Latencia**: Acceso a datos <1s para consultas, <3s para operaciones complejas
+- **Disponibilidad**: 99.95% durante horas comerciales
+- **Escalabilidad**: Soporte para 100 usuarios concurrentes, 100 pedidos/minuto
+- **Trazabilidad**: Auditoría completa de todas las transacciones
+- **Integridad**: Consistencia de datos críticos del negocio
+
+### Modelo de Datos
+
+Diseño del esquema de base de datos PostgreSQL implementando patrones **Domain-Driven Design (DDD)**, **CQRS** y **Event Sourcing** para garantizar la integridad, trazabilidad y performance de los datos críticos del negocio.
+
+### Componentes Principales
+- **Dominio de Usuarios**: Gestión de perfiles, autenticación y sesiones
+- **Dominio de Productos**: Catálogo, categorías y metadatos de productos
+- **Dominio de Pedidos**: Gestión completa del ciclo de vida de pedidos
+- **Dominio de Inventario**: Control de stock y movimientos
+- **Value Objects**: Objetos de valor para Money, ContactInfo, Address
+- **Read Models**: Vistas materializadas optimizadas para consultas
+
+### Patrones Implementados
+- **DDD**: Agregados claramente definidos con consistencia transaccional
+- **CQRS**: Separación de comandos (write) y consultas (read)
+- **Event Sourcing**: Trazabilidad completa mediante eventos inmutables
+- **Repository Pattern**: Acceso a datos desacoplado de la lógica de negocio
+
+### Beneficios ASR
+- **ASR-006 (Trazabilidad)**: Auditoría completa via Event Sourcing
+- **ASR-004 (Seguridad)**: Encriptación de datos sensibles
+- **ASR-002 (Performance)**: Read Models optimizados para consultas frecuentes
+
 - **Modelo de Datos**: [Descripción del modelo]
 [Ver Modelo de Datos](http://www.plantuml.com/plantuml/svg/nJpRSkEuiU_w2iGlaZrsOkzcJgLKNbTeYPveezleuknMAgM2oRQ4DGbe0T0pdj5ymddA5-m7dAUyxQj_x5G390NUvCdCvXm_p8X4ez5ez1q0_wmqbJg98p8I8KIYJxLGhT_f3SH0w3jr9YJbQsYf1yQtLDAOtD7WOIr5miEUY8GaMbAkjbG2rmvKJD-FG2cwXZdx0EJRytEdCTmoSl7QVQCsD1Jl65-JUnefQFqkX7l6WSpyti8Rlndw3cp4EEYdBH0XzKQqMcro8-G7AabWwE6mbe8WAD7mNWiI0g5Qihi4PxP74qHKAK_R5hWHNDlvN4SqU6Y46mI2cncTuy0zmU_PEf4qOC__uZWIA0qIX6PReSXoDBI40DSif24e10bf3I6NbtIzbh2c6iwa4FhgYdni4KB8TOdTGxRUwEie0TDQ9jlq4384QT_sgNp8WMt3OiE21mvAaMzRdwfa8AdwwV3mRoG0_-pnBNJDK8yqIk1CtFq4mGlp_H6YIBpxh14dLbxhPlO8N9yfBIGS7ctA-CFdpGvWQu1hHfD0mxCOTUhmOBqd-lciDC0rWmKqsC0Be_rj0rH_raYzZGX4H3LoiTKct-4VkVM6IvzChh_tUukvaMpplhMbmGDT0pcwfP6GLi8dTp-15kg8K4NC8g_i8gkKD4Cr6GaEJwH13F3l5Q6nIBZkaXdGo7aT95823vww1aT8VPx4UVFPsMGBg962WpexSx65OKVe3KZRx-au_Ty1YPD8istqrBcdWHRIZbm35mZ-258lHAUEbaA7J-PVym_m92Op4I4CGLLBOf1KCy4By_Rwey4uVxhrnts_FvdbBth3WJzU-BN8VQLfA5x2triCRYVvus1SUd4zdBnT-bv_KZl4b3BrmW2zoN0okXvu-OkfFrlc3tvlwRdp6Va_37hrO-rPUd2qgJFGdd7BUNy_nW_ZsW4MR2lw8aXYuFebjlNy_dBepCcRUzF9B5q8_9ijUxM3l04EyYNi8s_UMmu7u_qotFWZV-o-c2nczMow4J9-YKiBxtheB_Razxpft9tEzzxCk_OTeVWHNU_ry92SJQK8aq1_hRpr_NblCbuCniiccHkpHuXc3DJwfR6klUydZcJr1_idRxYO79ZCK6Xu2VdITvPZEflyC1XDLhV-kEVFN7tj3VfxiDxIcw6-ZhrqSCUezYUZmNWm8NsVUCk5FruCUbvlyFpFCVcHBETBRpQOpCjsjYzYnfa9QvOgePAbXZPH85UXY2dZ1JER0f762CCQJIyBaGecCx6T1s6NpBN4-EmZ2pyv011J5kqR4yv-Ji05s5AbtWaP_eMgJGRdD4iHTJEJwA8rIz9rx5a19LFTt0wvLba2rH1wkalwLCE2nU3EPHiUQ7q4gPZWNJ8K3e47d4cYDnWh1LH39vjaDi7ZBhaM8eBKjQVKRJ0ocQQW7GxlfjLkZuA5xYXAiJMVYGWwKaIGiwe6Cj3iaMfOAf2TQdC8ZG2EEbY9cOAyPz5URaeXuI5vsPgkpU9IaIUdZOluJa9D0zr2534KXqgJXWZk1Qzh2ZEpFWZJyBkklsl_krLtuE9Z4eB0Y4W5JS2IUlmXRAdKD4LVxIT2jXPJeJIDQfhl8TZGCGrOp2m2b5kdVMqSIzTnCEvIIBW734qO7OHCnBHs-Z5y4BoEwL-cInLPcWDgrLwMwYBLaa2Hde5nnKg1GZGByG3yIqIBRRqmbA1KJHlQJMyD66R-cqo0zricGJMqIhYNe3O5cekQ4ZCpAoGAzAM5k7908ggqXrhBz5FD41-rZiXtv9i_aer8fFfKNe2CwRlTsTbkLzBgBZcokdfKWHKVIwlM9KVAl01rrE2zfhD9VzbRJER49uFnhJzUeEywuBgoqC7whgrzgdDV6U2N-QyKyG47PbNmcaf9rI4_rcYTGb21PDicoq0rh8L47QnfLSbT3b3J7D4x8QaMajKPZwraF61R9eoCr9iN7W3Nrd_LsHUC6s-eZ6a02RgoxZwKB4ZocYajnPnofcazCPQDdWxgV3pyd32GC9KkgseSfE0XiwxMYv0cJZF3Ly7vo4Awr2mQWGBL9GEkOGsoQFu29fOvnPLCpwGMjHbaEVnmmzp_fsZ3OfjA5e097F37Feij-NeRQCmrrOdgAFDVtLIg7Hzfn72S6QoJo8I_gbCAPIe6lfV9hwEe_qR0KACVPGtzMisRqb12hVfPeUr5LB5x5ZHfIIQ-FHe2fpT6cgh2o_SfIhUShto6q5JuEk1OhaBP_JeBo78ypHokMacdyKw4iAutNm6rWLMVgQtWx0u3rAecPb0pK20VAIfTCz28SHOVXg3l6o0YeQ4fYhh5GAWXZD8GezhfH58lq0c6OgM2qoQ98QHXGsjobmhF3LF6Y5P8W3p3x9QopV-OnP26sp3N8dZe_9nGev8vrseJ50aHK7MWIybSM8BVfe1ebzw-t2dOGF3WO-Ha3CoBzcMl1oOi_E8GqlJwApnzaGveeMbqMCgjcgWzK6DOPprJ9ajbluG5o3YLG_OXjKbDiT-tv-T40VhDQlYNcuqq_giQwYuvoetaKRMF-5XdXBhaQ6zIbErM0vOEMbuzCsImWSOuqkyF-fCv-P6O6F9GyMCA8GlJ-D4KhskZHmFqakN416mjOVvsIFuccGOonqs2KcABY5Oix9BbSj0dbvVJlrwvgsfAHc9buRharflr_kBDEg_FZydbvR886qHeYC35TbE4U0GUGYZa0H1CNVFX_F5or6bp3DwYzcaxaPZGGFkqlPLYBMbCGz4-hWjmJ3zqIg5edxO3tC-IiNtOIX60ejmyGBobWNqF_95blpGorNQbF82eF8vAxepkT4dVxmr6th1pyStfDou4YxS9A2rKCmZw-GGjzm6O5qR9eZqxtzvasZvjJ_rn-xIzdFVRf-tH3-C2tNcolqhds2KB_uT5sQkiGA6sXjG16upy-S8RJHrOSMSydxNI5KnfIB2YkhvtwXSQstFFS3ruCnWl7BakxdqCDCITpCoTvlxqk4jkYoPQGYmUmO0p3V6W1YIWKO0X8YoGxsZ4-n2mkBXBuuQX7DxPNtMuK78w4gWIt6sk-W8DSQxHDK7cAuBq7b3IgXQNb2fZpm6GZ6yh9I8MC6q3cl72V-CKWHsmNATgmQmpM2Lvdf9By7c34gosGc9MHt-2FVJh8l3BQeUnqefYSP6wvkhY_Fou8kIF-zXfPMEilkTiUsJMP8NCprHi2pnagGqgM1N7aDIRZ2PbgKX3cj6O9NqvDfX1oDAuu4lCUpf5cdhj-M8s6Bzn4UIBiWf4l8t0sjVgWbl_dYBA7NojtcTXPVEerloKx5G5rTdPOZ7iaWjJ9qgdxGOALgCobx_NiIuvkkYEZKwbZju1tUrg5i3qk4YPTQ1MTElZZgQFVduuUVFyttFS-3XSBNe4z8TW_RrAjjk8DRZy3FQtyFePhWEI8Ua7mLTA10oNA5EaRrw_FYvaX_g5cC2wysoyJ8sS2b3xj1rY6ORT9ImKidtQPl5MIEIqBFfskoNJGCc-Ofu3d1_NbxdBVYejSZVO2hihamOK8XBn7QCOHO1CKEs3X5ggOtZFWgBA1o1rde5dIl_tVpJ6AsOh0nd2UFvJ9ShOd98r2MZavFQPDVos53mmYBSYKo5SXHX2Lgk-_oVEsYAPKStu6Zsd_LNrd3GCUndhJ3A5ZAnniDLwq44tEqiqzIqlcloiJ3Gze1EOaQ0RbGT3t0qBakYGgxNk9mzXQSNnR8IaAyQnQ6ZPNMwxPpoFqIeGgKt7kUHkAn_BXBUh897A1iQfJQUEtwAba55fYhijA-DwLm_nNjx-L2zlbZ2nYXbFJ7HRbJUdDh72GXH8PlXGx_U_DD2iYC0jKqpJdeX1ebtx3Kpfey5uG6O-8-LvEMyoLjGEjRT5wIJQfsqD0MS1hg62TPB6D6PvxoJb7-Y17Eah9ACgndMMmKAvmbmFSSyQuWMisEeaB8IGVoh6V7nTWhWeGXoMdomuLgjOA2rfY2ABwr0mrJ6cSvAgp9o6kA_o_Nmolgx4MsfbTZ0R46sbm4fVlfnrStx977-MkJL7O8t4To9XBMdLY08FBKZA8rCThpN9SueIaMLQfoIhf5M1LR21C8bW3E_JyT7k5ssp4qFvM1CXyyLavfEfD_Eo5vFbh3SOlod7JpwMNgmccg39d7zScVEFXO39mCsr16hEljISagmekOEwn4d4Sa39SokImzGsul7Una33peCdyHsUv2ijRDPSn52AWIn8I56gof8P6rskQtb9rW8X9TXjaxhP1JHH3OrdPmFS-IfLS5duVkNoQ-LEl0ItdtIfOKzqGrrWYr6JMS-EGLALqZLeqwuwEJMc931aIb-QbgiwQEzUW-niXMAfGfNXgmcT4KHEjseZz05HV4LK2lGVbhGcw-4Gy2MYKbGP-WZPd5q6d-8vSLgx6dNWnrsIlJx0tAaKUCgM2KvgJoXN57q6DApFYr8yXuejUo1EusPjn6CEArjiL12kCecfuRg3iPxlXwFlsXtL3AELVbNBy3rKdsgArQxomBZRue1r6k9hrzIc-NPHwDEKEnElDErkwkOiPzfnAyMJJTzAPpL6axu_dCmn_nxwlSLovf7UsrcblcxMszm4KUJCG1ZNWQAoYkthkiCPFQff9DRYwwGgIB4SbgbYVQwoJxpAG1hbpJbnqG2H5kMoiajZIIxTws6HAVIb5RTg35yunj4mfBENlSeZrae4ncAw1hvAPEHM4mesIzErMjqbwkV45BmhcVHMR9E8Ibl138HiBYA-f4nDFYjTXvpDfMQ7W59BWVI6r1GK7iwxnLAR-ZffanRLmMgnP08pW5BMkPQKPrF8qeEGsQmYffoQ8eTg7nzARifR5okpJ-PkS9HM8wydfw5pVJ4v3z2fGemfPCKzsJnAhQZEOMfA7I9cwFwo89qUs5u1JLT14cyZavrUJoP3tnl_1hAKBi4gur-fsLs95xUF1SUAVKZ3hpLJUqHVQAdiYeVkVd8ryJSmCZqpKLkBUiGRDwlzRcopyAIRqxWNWGb0yD0WFUzPB9HRxwyH7Wu1c5HU0cwxyjzqkJEcxNbJDYwbqQjPqimVUht1PEpFYJzUpFoiz9pvkj9HntsjEzMAep94kHRI9KUPE5PWtT8PeipgO4UjVLaw6zZPKS_hlaUjb9vFeWuVuq6KFC5HgqnJPJ9MPu-GBJE8qepUpTlAbBinHfSScMW8z_UBkmDDK0qd00xqQ9X14tXn7awOqYeVEQZ49FQOW_bTcCvkLt8dNNAKEeN62HMFD3WMnIvszdYq5qTlF5bayjZtZORExPCtUxiSBFpUulcVuq4lF-lGua83qM9Bn7rsBhTrSZAbMZx_Yv-ST8cNXVra9eGchqY_ts-Td7oVgAoAdW8YWKnfSmRStjEb9ZQaKGiu2MXynuIvi9UUdIPFUAt1tcemI5ed9zvyPiQSpyxEp_z8EdDO9yRUaj6DTzm27X8aE2LRufL69BnmWhX8lhiJzuei5iDQskVfYMEot_IWwhJ5k3saQ2_SqaIB-FaNf1Ttu8ZAY2iJ_Wtf36dAYCiBLQ7xJcWjOYIykl0lC7-orIncIhE034NmW0U76jP2In4Xj_5Ohhqro6ZBt0zEpRmYYk4DnETVE52pCCPOLoVpAltrBUduAg0HJMFGohmYk3VBuQXLSJgfHH293F1Gr2iJyzTEm4j2feLy_XzAifhdQKlYuIEbPHAuDw2ne7TgeHXMHCiJ-2_ICJUdGyE2UihtAs9LjaZsdAufcLAjGNBoYk3U1f0H3JQCGotrYxtqbsIg5GXkQ0K4A8jLcVGBqkaNmlvc5IWRek8CJFQrjsEenM3FxvXDOQjyzIgTH6YjX96x3zIeHUG8jxroVlVygmsaLOqku5q078i7S83n9HDTfF_DT4vUbSIdYVCVCldC9QU5b_BDrGPxBJvFUQ12xclICQVjials_djST5gXExMOfHDd9QQRum6UOY6Q7hDLSRROI96iDxMq5vSwtRV1R3XgPSfvYXOCQtyw_UX0u1ZTWsRezVbvNB14cSleJSRc4c7gCuQaF_3UpBnHjaCUmHexfGjbvAsr-uwSdFJmLZ9FPVmi_QA3kQiT0Z5VTZWv8T_jMhkJ4py2Sodfv6HtSjBFaaypxTt9oLZeZ0axYzelVTSWHLJT5zgL36I_tzzTuZSZklcN2wwy3qbq-GTyUMLmP5kCEz_yCFV70-rsCzyGkBe56OBRiNXrV7UBZpMzxUS3hhoOIXP5eZYqSzLpvzidAsZBqV0paRZ9nCxHQTHn5mLUtx_gCShTpeKZAplh5esBJ7kQU_jN2ydMHSBTukYkg8VkcFXzWgkPK7JV6TTpP2-wiy08zdv1BtR-UnhO6sj04YvsA3wWq2U5LEvQk_FV__vYrmCfY6XgFydQuoJO25K1kK2G9Jy0aKepRYGnhbs9msExEtkb3rKL0-hdNpaBnEvZa7VuX83f7PwT-J114v3MqQST7gqbMf0XUuGo15AoA4czFTExinS2KBVCXqRC9EwUVr4uJckN7X7UZPz_nPEX-0qGa6KWF4cUGuJs25q993qTlKFXfo58yOSR6gaoeko4yEu6Dmd9azd-he7PpKKax4vYgTKSH4wPXSSbZGqjgbHhXoUQ5rUxdk0_9LmBt6-beQKb417OA627DiqQgLRhpy3398x-5m00)
 
 ***
 
-- **Modelo de Flujos de Control**: [Descripción del modelo]
+- **Modelo de Flujos de Control**: 
+Se documenta el flujo de información y control de decisiones para el proceso.
+
+- **Patrón SAGA**: Orquestación de transacciones distribuidas
+- **Event Sourcing**: Persistencia de eventos de dominio
+- **CQRS**: Actualización de read models
+- **Compensación**: Manejo automático de fallos
+
+### Características Técnicas
+- **Timeouts**: 30 segundos para transacciones SAGA
+- **Compensación**: <5 segundos para rollback automático
+- **Cache TTL**: 5 minutos para inventario, 1 hora para estados
+- **Performance**: <1s consultas, <3s operaciones complejas
+
 [Ver Modelo de Flujo de Control](http://www.plantuml.com/plantuml/svg/bLVDRXit4BxlKqnpQN88wZJeHGdGoB8I6B1ZGN83z3WcHwkfkEI6FqximW_J1yYf3r2WVh62v6grMgtaz6BOo_cVRxuPltCUhG-LWlSg_64cHdjhrCmQGGuh9krDyODVKKM0NznBOr6NLBWrwnejLd23ObrQ4xIS66KiU8lQrMX9-uvKXLyloJaiQS7t1AzFJZgFicPuzKltYrkXD5zObx14vRhk56loTpM1iNvbYk97c1Yzv39O5FpujmP9868Wv21g00hFjonHakkOoL_z7VnP002SzfAuu7BbJrMW_6gi99jVpj2ksuVtHlly-LIXM1SF0nuMiRoDcws93vP83yfFjToJdfCSb3qZmOwDFf35xwIK-RANmbLkuLC9r6Wz-yFMnue57Q_HGr5uzehWqaXI9lOcWSp5tngaGL4a11R5rk6pYOh0evy-aPOaZNtMn33wpGMqR80r2qOGbhPjhqcoD6-ou88K2S568zJMo22ySN070hNFO6ZafgucmKiM299jL6ciaVQMIcp44iXiXQsJXvru5sHlMN3AS9OaN1lo9rGi4IJwbBVQYJFzu2Ky__UVioHm-_YNYkg_lW2_8WtFjNcHX9AjENbZDG9Pcn0k2MwJ-HJscrRGULEdFqWvWkVkyLl7oCGI0jt6oMw2ZLys4IMH6Ld7piSgm3HAmi8RIns9iUCo1k8yIWEJ-NHyTfMVIKjURfCRpSADYkLjF69Zy3IuVXMlxEUG3LfOZ3-CsnBEIV0D7OvvT9xX49MWeIuxwvTvQUnwcy1Ktpv-Gn2cGYqDpCcHlKLxhgEJYB4thH9WYQmFgkO6smQpRH6olyCusNhgv_bKJ16DBYWV8Ujge_c6OmGoTakWM17CIRBRGzZ26x5kTHGDOwmBZwtdS-t2aaKdnQ7c9lAjQjAkZyXHwetTQQIaIE-g2xm9Qa4ATsRa46Ypw8xKH-FpBAC2eNh17XsAfjPHIAnZ8RbNz8nwuGCgliVzEX-fNMFx-oSiZz1Xw8o39-rPv28VWiyGBhVGgSakMKLh8NFg7bmQnGqbFOsMHk5SDnh_k_iNV4DsqmCxKBL3yFXklcj2pANPM1WgTv-BqhfY7OPBdgsxePx3tR3JJg6lZJGEb76jdLIfmsiWBYsBhVGIbKVjgOD4RJo1ZLTC--cQApB1Z-3r2JWgWvR6jO_ZnVpboSdF8xX0JpfowTlNszV8Pj7YmHBt676pBNSu-2bGDtkpLJwAxK4Femag4HI2DnuLEH160rTrRAJPBFpj23Ux2s5ozV7z-VootM13PDFuQrqTdT-1TRDrEoUK-I2A11ygqfyYPjpXVTDddMaAl9lvaIsb6qhCXqsV5xzZJrsOyl6RYsnpV1_tAzGo3QhIMFPLicPgpnNVTzV3vfP0i27kjBtRgzEDUV2OnINkpT4qgm7hYYIZntPwTj7QN0jrEXHIL5JL-3dG8DEtC9dDhoRJnVXZU-YaGTWPp9arfSKADnd0ClXWiMFtCXwWfAczd7hO6vwICd3-Lop2xPgfgkDrWAhjo8QhnQReZVd-lRdjoju2snwNJSAR2kmmLezOMjvu-ygrpZDnJ9A3w-kB4Ro2bR5Ox539Gr6CPaq7uisWA7cbh-oDmof3j4Z4NhmZBKEb_WC0)
 
 *** 
 
-- **Estructuras de Datos**: [Descripción del modelo]
+- **Estructuras de Datos**: 
+Arquitectura de almacenamiento optimizada para AWS, definiendo estructuras de **Redis Cache**, **PostgreSQL Tables** y **S3 Documents** con estrategias de indexación y organización para garantizar acceso sub-segundo a la información.
+
+### Componentes de Cache (Redis)
+- **SessionCache**: Tokens JWT y metadatos de sesión (TTL: 4h)
+- **ProductCache**: Detalles de productos y stock (TTL: 30min)
+- **OrderStateCache**: Estados actuales de pedidos (TTL: 1h)
+- **InventoryCache**: Stock disponible y reservado (TTL: 5min)
+- **RouteCache**: Rutas optimizadas por zona (TTL: 2h)
+
+### Estructura PostgreSQL
+- **MainTables**: Entidades principales del dominio
+- **AuditTables**: Logs de eventos y movimientos
+- **ReadModels**: Vistas materializadas para reportes
+- **Indexes**: Optimización para consultas frecuentes y búsquedas
+
+### Organización S3
+- **DocumentBuckets**: 4 buckets por ambiente (documents, images, reports, backups)
+- **DocumentStructure**: Jerarquía por fecha y tipo de contenido
+- **FileTypes**: PDF, WebP optimizado, Excel, dumps comprimidos
+
+### Optimizaciones
+- **Indexación**: B-tree para rangos, GIN para texto completo
+- **TTL Diferenciado**: Basado en frecuencia de acceso y criticidad
+- **Organización S3**: Particionamiento por fecha para lifecycle policies
+
 [Ver Modelo de Estructuras de Datos](http://www.plantuml.com/plantuml/svg/bLVRRXit47tVhvZgfJ4YGtRJl2oCeBwbJP7KZkKsA09ZCIB7ArPSSajo5IkAlwgVq1yhIEvArCMRr0-6o9qPdhaT3d-o3erhAWdlD2UfBwqp3NEDGNk1JjliEpUbYW0_sKDjK9MKsPbGDHgiO89iLXhTA7wkfJRW32fReo7b4gaA7zwHjLZIM7mcU75qb7pajO3Zb-cEdIBNduGguHwbfIpx7iwrkXTbOv29V_zHm0cOFuyiU1LWkggr8kN89dPMkx3C003Eji2-5UNKZHsHF9CDHH5jE9du-GBDRFNXjLOkRfz9PBFiCJcdHZR3afuuvLGAHl_dWDLsUeRIZlhS-9Ear9zsZhYA2TllGUQ4azIctSSqIRrVnlHddNk36-B2mZcoAS6ubQH1YseTxC6Oh1LQ1S41d9mm_-FLgrRG_triB9d2Hhby6LQ2Fzx1uU4h-FZhXrkurJDIy1pUaKEE3k_MkhUtRtFu4QRQe8tRZ-7_Denhetd3N1-CEehao_P70gBLXWjoAAI5vp1scissSRmuWagenkbUA5S-8sE7ZlhGXBmLrelboxXOupblZEyg25RWELmRNHgoTXlGSGXC7vWtQaxAQRFemo8weOtOv4kf6JgXLGVhT8v2uaHI30yyXnkoPER4ju6z_9P0tUYcFqR62nIwTg8IdmEIVCdHqME-_AmLTR2keW1n21Pz-YvlJxSX_R1PH8z9hLzhwqf3u_TluTQxP_VK-JiKgljuSkAhT89sfz0RD4BR70GV0bKev12KhYQ6Xk18qhrMUWZ8d9ZhkvtAx1Gx3KwM6L4peTKGQaDCw24mT5Hg8x0GQTHhue9t1beSHK1X7N8z1ASToY4mG-Y85-ZkjlFlLNBei0JbPY8O-lF3olga5rpOMYinaRJfmPo8UvAE49ZcejHhNvXM3fdJVVLmsd3XlXPZ2gLgYms7uoBw6xuNJjHw2DoJMX6tXk14vQDHrNjTBoez5vK8rbkhQIYymKJ49q8vmP7ljsl9intPeit5RcAS9xrYYdOw17geXI5Re7iYG-X3KqXTjj0SJYJwIeh5aTgDFgDoP8JFnmw-9vgHa8VBeIVsXcnJaIf2o6mEzyIckEsLGzaAh6FKPIiDK2Wcb6IS_OQgG-OQNxznLGabghI3mgLI6tqlfA_0554ZdQYmyAuQx02MsBP5RUYU32acC4KNcMSgR635pj7FMk4GJEDmHKhScnHKrRe8bhz2BsyKfuUz_79jH8LciH8uEH7-vtw2AUePBNAOE4FqJF23VLpI9nEpqIEHj4Kgz6IQ3lfAQqnesBJVipLi6wHpA8LwvXlPpeavRPv59e4lNr9UF3YusnETmBmvD4hytL0BFUpj2yAgGQDSMZhhLamLDnbe5Per1QtwhJSgrsJkjQbGCVfAQ5gWaScBK8lTgHsxxqUQP37spGJ_MW7UPlC3-F3BvStb3il32HmVxQMYOkLePtErqJBKmJv6RCbkvSAA-pe4wnru1RzTVNXsiA-hnY_WGZFFHwvtGEs4pXes8nU2R5ySJi9gCz2L7tcRkfQBGzugsKDVc7TxPKI59VK96AgrwJNXNrHDdKhihvNEXyJFu4Ktmc_nz6W5VoJKN0j6ThHS49h7qRBIoaqVHmcUKNHarBQW7ItR6MEnLynJhHtX71qQko7G-ZjQkaLDZtqdjdwFkcjc5CUwKLyCNWj9jukQkWpwYOBKLWhVjExcS7tn6i9j09-4cqAr-xJeXlutmQySFj3a6dGtIoQ2lrioS1eTRiMENnuz7BzCs-8cEXyFHiNXye6HXD3YBhrQpgBlEPpx6uci9Gx93S6Rgaw7rE_XXcIWMR90oXdo8rttSilIvrUOXjTpAkGm-0EbyA6ruDC6xIFC3hBqlHJqDaZQgxvlo0Z_vcx3vACtoBOUDq4rcTkyefyaB8GdJPp6x23RV8O4hLt-yyg_rn5kOA7sp2pnoMkkHnMlyJCfCb6dgVmLscgbg7QrVWbNks0e0HNAXHLsa6LRN17qTdhFgr-P4bLuSdWpMD8WMzNdqrhdiMJ1XJBEifz8yQQI_m40)
-
-
 
 ***
 
-- **Estrategia de Replicación**: [Descripción del modelo]
+- **Estrategia de Replicación**: 
+Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante replicación sincrónica de PostgreSQL, replicación asíncrona de Redis y replicación cross-region de S3, cumpliendo con los objetivos de **RTO: 4 horas** y **RPO: 15 minutos**.
+
+### Distribución Multi-AZ
+- **AZ-1a (Primary)**: RDS Master + Redis Master + ECS Primary
+- **AZ-1b (Standby)**: RDS Standby + Redis Replica + ECS Secondary
+- **Cross-Region**: Backups automatizados y disaster recovery
+
+### Patrones de Replicación
+
+#### Database Replication
+- **Patrón**: Master-Standby
+- **Modo**: Síncrono
+- **Failover**: Automático <60s
+- **Consistencia**: Fuerte
+
+#### Cache Replication
+- **Patrón**: Master-Replica
+- **Modo**: Asíncrono
+- **Failover**: Manual/Automático
+- **Consistencia**: Eventual
+
+#### Storage Replication
+- **Patrón**: Cross-Region
+- **Modo**: Asíncrono
+- **Sincronización**: Tiempo real
+- **Versionado**: Habilitado
+
+### Estrategia de Backup
+- **Automated**: RDS snapshots diarios, S3 versioning
+- **Manual**: Snapshots pre-deployment, configuración
+- **Retention**: 7 días automated, 30 días manual
+- **DR Testing**: Mensual automatizado
 
 [Ver Estrategia de Replicacion](http://www.plantuml.com/plantuml/svg/hLTjRzis4FwkNt4pC6p3e2M1rnKLYgAEasu5aZQmYWreqWzdwI8JeKYDfD9gGtzLVqB_s42zcP8fEoccBvPrFFAvkuVFaI-rGMNAdCEvDWeDPGnNL72MOCAa2Bup6ye9yACEfKAHKQ3lc2XGOGvhJEuo9KkHBYMN2en2eGjK98mpAiTFbwGrPXIpVmZcnyUECIqOd3nnl-WDfl8Z4ndS8jSK13_0KefRbfKA4_RrYu2K8B7haGRh0aAcKZip29aI_1i009oE45wmR6EM5Oh6AbLAgh6SeRexvINLXbTIcERpASVaBlZip9x8l922XDctH6o8U3_TDwsJei4rwhsH_Aw8_A5iBRjh18OPJawzRKQTcaCG59ZSOKOmMzmZuxXcd9aAtaj1i9YrYEeqpnRlmnFiFjcdnprRdSLmfLYEgfh1y-U5r2PJfF_cBruuu-rpVOdQa4NU-7uOMbU4wT5VYXc2jmKfD4mAFHgpA8tCqR2apbHPEFRF_Ll_iYtYR4KfqovEugYDJSM69e4khHNUo7GCzG3ALyYul2S5vo8j91FceIZFbuDStgBAq7ZmjMDWKHJmMcY38g4nY0k9APmYjxPq3E2p9SYUyf_kbdyzNVxOe4ZN1ylV3fkgVro9PAEaaANkU6gJEyc0BikFeq0xyq4AM3PsWtqKMEW7mQsdyH7bC15YIgH83r6X7_L_aM6ffDRXYZAh4Sqk6vAXDPKw9DGcF9dcHUUzdnPNTeU4J8JlM6uLAh55hVnbfnHYWONUI3CEyMcOOWMA38bX7VPdEfwxrRDOzNmNuo0fqzL-zkoNPztpFPoLgjrKes5_aj9C2jlzpWMk-Q6In7E8ZLJsFMxKlEgIxaJIYK8yRw88Y-R389hhtEw2iYXu5QOoANCIHeU5aWw4wzV24ESiizE-OwIOo1ph1Rkbf4eumPNaB64ksQxFHQAgmgO6qC2ATAjzJLXZo0r1jeZNzVz9m8rvZBQJazsMSBqe-ah1XSnSKt_Qg8sl6E_2y2CzMsrHfcewfMe77TDDCzabzf1LLlxSHEQaCX99LITHAlhW8OR3HBX2OqW9xM56bw4HqOl6OnXCEqq4JGyCMz5sa5tAb29mrDgnTPeSmLQdd_zsF4gyPjhOq29BPzcHov_ukWT_2_3MPmUuAznUv9SeIkH7VG1JsC_lIPWI-JxqxRPz57wN5Gz5RwiHmHj2opFaeM6vqx0SmOc6YkD7xMoRHo5V98RTKzZyk8hXT1zBZOjJn_W78JSRM6uekTCH76tg_-ucBes4E47kW-_kXavDfYMoxoAjLDYGV9gpEeiZE4F6Ay2-yUZTndDTdoaYU2D1e0qQcjdWHstG42UjVtAhD8_0qVwVePVImPHj1ulWAQHOxPMbXgiFYQOPkGq2rdGh5K5A1PTLtGRymXd1K2gR5KPHDPnLZP8fNtzquveV7moiayrEDITZU_SsWbzX8qirgClLsmXEda3EH6a63Mg0LE-8s_QSOKWRMwLS2hFXbKEu-gfAdvWKfEsbIdMNggzVH32y3uNXYz4HEOAP8vqtWmqMZAyfZVlmt1h1p1M1dHcyotSdiQWxtpK9k16j8HYS7cgtyS5entMmRZ2yk_GBzr-Y_e1o8vPI24fQmAEZxYCzVQboFUlsSIFg2zkHFOnFhRYJvDQpES0BNjaOlOtKY_XrNd2gTzKiyFIm2RG3Br_lgFtSKesTfgIxTXmaREGPUCJH6raZY_qfV1QCHSY7iLKVo_nPuDdSFg9sLgWl2BCWU4aYBNF-7m00)
+
+---
+
+## Decisiones Arquitectónicas
+
+### 1. Stack Tecnológico Simplificado
+**Decisión**: Adoptar arquitectura AWS básica sin servicios complejos
+- **PostgreSQL RDS Multi-AZ**: Base de datos relacional principal
+- **Redis ElastiCache**: Caching layer con replica de lectura
+- **S3**: Almacenamiento de documentos con cross-region replication
+- **ECS Fargate**: Contenedores serverless con load balancing
+
+**Justificación**: Reducir complejidad operacional y costos, mantener expertise interno
+
+### 2. Patrones de Datos
+**Decisión**: Implementar CQRS simplificado sin Event Store dedicado
+- **Write Models**: Entidades DDD en PostgreSQL
+- **Read Models**: Vistas materializadas para reporting
+- **Event Logging**: Tablas de auditoría en lugar de Event Store
+
+**Justificación**: Balance entre trazabilidad y simplicidad de implementación
+
+### 3. Estrategia de Cache
+**Decisión**: Cache-Aside pattern con TTL diferenciado
+- **Cache crítico**: 5 minutos (inventario)
+- **Cache frecuente**: 30 minutos (productos)
+- **Cache sesión**: 4 horas (autenticación)
+
+**Justificación**: Optimizar performance sin comprometer consistencia
+
+### 4. Backup y DR
+**Decisión**: Multi-nivel con automatización
+- **RTO**: 4 horas (acceptable para negocio)
+- **RPO**: 15 minutos (pérdida mínima de datos)
+- **Testing**: Automatizado mensual
+
+**Justificación**: Balance costo-beneficio para disponibilidad requerida
+
+## Cumplimiento de ASRs
+
+| ASR | Requisito | Implementación | 
+|-----|-----------|---------------|
+| **ASR-001** | Disponibilidad 99.95% | Multi-AZ + Automated Failover + Health Checks | 
+| **ASR-002** | Latencia <1s/<3s | Redis Cache + Read Models + Indexes Optimizados |
+| **ASR-003** | Escalabilidad 100 users | ECS Auto Scaling + Redis Sharding + Read Replicas |
+| **ASR-004** | Seguridad MFA | Encrypted Storage + JWT Sessions + Audit Logs | 
+| **ASR-005** | Integración Externa | Circuit Breaker + API Gateway + Error Handling | 
+| **ASR-006** | Trazabilidad | Event Logging + Audit Tables + Immutable Records |
 
 ***
 
