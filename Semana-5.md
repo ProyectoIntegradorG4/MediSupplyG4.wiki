@@ -129,14 +129,12 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 
 <img width="1868" height="2542" alt="estados-pedido-event-sourcing" src="https://github.com/user-attachments/assets/27b9fd04-1430-455d-a85a-92ab961db425" />
 
-
 ***
 
 ### **1.2. Se incluye la vista de despliegue con los modelos de componentes y asignación de componentes y conectores a nodos de ejecución (10 puntos)**
 
->- **Modelo de Componentes**: 
-># Modelo de Componentes
-Este diagrama de componentes representa la organización estructural, sus responsabilidades principales y las decisiones arquitectónicas aplicadas para cumplir con los atributos de calidad del sistema (ASRs).
+>- **# Modelo de Componentes**: 
+>Este diagrama de componentes representa la organización estructural, sus responsabilidades principales y las decisiones arquitectónicas aplicadas para cumplir con los atributos de calidad del sistema (ASRs).
 
 ## Decisiones de Arquitectura Representadas
 
