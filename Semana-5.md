@@ -130,353 +130,125 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 ***
 
 ### **1.2. Se incluye la vista de despliegue con los modelos de componentes y asignación de componentes y conectores a nodos de ejecución (10 puntos)**
+# Vista de Despliegue
 
->- **Modelo de Componentes:** 
-Este diagrama de componentes representa la organización estructural, sus responsabilidades principales y las decisiones arquitectónicas aplicadas para cumplir con los atributos de calidad del sistema (ASRs).
+## Modelos de la Vista
 
-## Decisiones de Arquitectura Representadas
+### **Modelo de Componentes**
+Representa la **organización estructural** y responsabilidades principales de los componentes, enfocándose en las decisiones arquitectónicas aplicadas para cumplir con los ASRs.
 
-### **Arquitectura por Capas**
-**Decisión**: Separación clara de responsabilidades en 4 capas arquitectónicas
-- **Presentación**: Aplicaciones cliente (Web/Móvil)
-- **API Gateway**: Punto de entrada único y control de acceso
-- **Lógica de Negocio**: Microservicios organizados por dominios DDD
-- **Infraestructura**: Servicios AWS y persistencia de datos
-
-**Justificación**: Facilita mantenimiento, escalabilidad independiente y separación de concerns.
-
-### **Microservicios por Dominio**
-**Decisión**: Organización en 5 dominios de negocio independientes
-- **Inventario**: Productos y proveedores
-- **Ventas**: CRM y gestión de visitas  
-- **Pedidos**: Procesamiento y orquestación SAGA
-- **Logística**: Optimización de rutas y seguimiento
-- **Analítica**: Business Intelligence y reportes
-
-**Justificación**: Permite desarrollo independiente, escalabilidad granular y ownership por equipos.
-
-### **SAGA Pattern para Transacciones Distribuidas**
-**Decisión**: Orquestador centralizado para manejar transacciones entre microservicios
-- **Componente**: Orquestador SAGA
-- **Función**: Coordina órdenes, inventario y logística
-- **Recuperación**: Compensación automática en caso de fallos
-
-**Justificación**: Garantiza consistencia eventual sin bloqueos distribuidos.
-
-### **Arquitectura Dirigida por Eventos**
-**Decisión**: Comunicación asíncrona entre servicios
-- **Event Bus**: AWS SQS para desacoplamiento temporal
-- **Fanout**: AWS SNS para notificaciones múltiples
-- **Recuperación**: Dead Letter Queue (DLQ) para manejo de errores
-
-**Justificación**: Mejora disponibilidad, escalabilidad y tolerancia a fallos.
-
-### **Cache Distribuido**
-**Decisión**: Redis para datos de acceso frecuente
-- **Inventario**: Consultas tiempo real sub-segundo
-- **Sesiones**: Autenticación y autorización
-- **Rate Limiting**: Control de tasas por usuario
-
-**Justificación**: Cumple ASR-002 de latencia <1s para consultas críticas.
-
-### **Circuit Breaker para Integraciones**
-**Decisión**: Tolerancia a fallos en servicios externos
-- **Implementación**: FastAPI + httpx
-- **Aplicación**: Google Maps API para optimización de rutas (Mock)
-- **Comportamiento**: Fail-fast y degradación elegante
-
-**Justificación**: Previene fallos en cascada y cumple ASR-005 de integración confiable.
-
-### **Multi-AZ para Alta Disponibilidad**
-**Decisión**: Despliegue distribuido para alta disponibilidad
-- **PostgreSQL**: AWS RDS Multi-AZ con auto-failover
-- **Redis**: ElastiCache Cluster Multi-AZ
-
-**Justificación**: Cumple disponibilidad ≥99.95%.
-
-[Ver Diagrama de Componentes](http://www.plantuml.com/plantuml/svg/dLhDRkGs4hxhAPYvP5T69pCJB3POP8t8whRJWFjdMZtZpMQ21biggncpIGr9sUC9SjXdo1FiSGyvpIFunHOa9OfIIsqxFXWMVufV5JyMguh-NYeiLBcdQCOpe3pc-u8pO0fay8NQmHuGlfCZBZ3B8P0tX1LOu3tQulGc5xnaMSmf5qW9p6I11J3bZThZZpEG4kUGa4-0lddvqklC2e9U_SrlaJkSyJl2SdIDgOJWYmok2GEqciJhQ7vnEV76fZNGHDrJG09IXLbEVOoKC53t1I0kr8u7VPE_-owb19WQuQ8uFKM_1WWXTDRHxPBaEtL6Ip2zvvmfstv6SNeJ_DOl5nTab6C5T_X-KF32MlKPKlSa5Lo2k2Kf7CTx8G3Oim3VoT5Zady4IldTSwHcME4jbe-0ZU_nix2cHAGbKQEj07m3Ob3uah2RvyY5Zme4m_HHGrpj0Ai1oS6Nw9_w1yNHCaBZ2Lgk9ibalexYwSFlSziNA9w3se50lmO5Jczm3kX5Z0kCCa1B0HAOmYbv-CnU82nHKRKemjc6udipJw_kiAEVeeAI5AU4CtG5MpI3Z2HbKT3xdr67vLYYEzZYeZWYOiPl2Nr4o9vl2OLQZlb5c09nZLD0BwPHgO2fIc1iveBHXbX16rogtS4iROIKP3XRN5_h0sndSFlHB6GLGAECtx7HeKG7pOquaC2u0YGq-n2_zWqIXhKT7ZvRMrRWmz3qhm2d2htw5fsWzNq1IIf8eT098g--PV3Hik8gZYxGwwzUeIX29sWHbMg7Nd_rqlG1oypYGr3QPcsZcJryrllI1sYE5Ra5zFAhlxz69sZoiU2cipBZw9e8gL56yfwbYU82Lvx7mVcjZxlHSeekelNaAlhn2SpLewEhnEmPBiWWLQyIAzZwHysjjlUnq_ExxiJ4Z23ShENJIule-4OjerIxZRnD-zQVK2mLYN6wWzxr1LQmeMHF58X-Vb-0rESnMaujHxN2-tolZX-4QcmVzI_DQciiiRIZ6WmD0cCNn-hMchMwJQ-cdPtcg-Fw--GRBcwvKdoloTXiGnXMsrLlT0nC2Kp99vpnYecTZKMthsrpgNPVwr-Vq0bQOGN8g4fO_WG6pgRnQf5CLk-cyNIHF864bm-VSvAQF-UGyvHmOyrjAGa3ALkaDB-SX37V4sRPDMMtsk6AQZ8ndrpSRpA-nuHLqu_GSobuLgQAotvg5hRRiVEuf5k0Z0iOa2MrXoOWMiBS7psKTTYiRZKMHwJkj7UOaiomryDYvxgrRp4zNDlJqf6kTpLV1JVokEosq-orGHZMoBNlR9koOgp-6O_7cfTGS4dq7cltgRSR9RmKQSrI_UEB6q-Z-TV9stcqTjqjp_xRSOAzq_IoHfIOWdmoiUp40IOOIOznAbxD-gUdOlyKGhuZaWn2kDMTJsQYPmLYmG-IS0NKK11aTVjLqrAnxnsVG5wIlHx9Ay1sl0MeX0xM3Y0w0pOaF4HLcQa9FZm4JdtNUtIzDeaFRHU6nb0LVIizFEh6RrR9C5qlbhfpKIYo9v-QKx0g5PP_YhHBo4XMkGqkCX1FTuTsPZzdhAWdCA_nols26ZSz86mXFfGW5SwuG4bq4GqTennlk4Xtnpcy53m5oNsZ4AjA8NZw62cxDqo3lSsLLd3CkSW8C-T0mwyFJeutgUuwnEjCsmJ2VGWzixc1Gu2STRmpCWoWpV3-3Gh3nXXeJM1VS1tKKjz74wa4sPOACcI2DdHYoEy631o1vx3xakT4wZZDc9LMNq_tp6v-FwiQWKFah0wg9cTzJFj52LugsF12FGR9urk_9BErXELFzjXj8v56gK77tVWVpenELN1xeCF0GPam9I2lfsL0oIqSaDBzqRAoO-W0J8UX2OaFKFaMSiCUGz5c_Q7GCEptoXxZBpZFAQ35QhJcd4fqWcQNhZEYEHT4xRb4Fq0f7lxGol4_vzGZXYbnEuePflVFehqEd8GQ2aw5wNqImwPC0IKvi9HWFt8dMt8uiINNxKlVoCvUzE89mxCgFK06XOK1tdQSOwbqQdE2PfpbV7o65fVHqdKdIW3Uwz9bL1jmQ3Dwivpf_7mLJPBrwcsyVhkAJ2RrUAepPTS2WrIYJ5KfiCkzYMwlc-58nXE93oLHO6UFYI0voJ0gkB3-jBhLzgQ6gsrMtEJzXD1uapT9RoeDMjHcMyeZ4z7uyatlv8n-69msxr-FSKMkIMghPO-oxgoKlgxa46tx1gRu75ET1jGEoGFeZvnNABJREyUCbwhQ6js-kJOjXyZSwexIXtWo-g5nHDxgNRtTe8Cb-po2gpw2a4GgSmhrznZNfj6rt0u3wl8kUg4tP3LEthCbboeNaBovVC_-CYkf8gFett-rPKpR9JVP5lcbuHvnzI6B5CNoFLk1AO99SyrQkZhfAyW9PtQ5lPxs1F6T2j1x5jDIwjB82Z8Y3u0BtRf9JTpn1Cd9D-zPHFSu1ORj7OOMsrz0STa2_V2vGYs_sKXRaUkNxl5-cP_nagKWjA4vrVQ8EOEF9Z7gFGr5lhKpZX-32kzQl-FWL9CMKqjOPPlKiMbZdfPxxn1brNV_6T9sh0CwabLEtbZts1gLAIjBLk7szXSOGARDqvYcMeCpLd3ULwdmg5aVcmF57RlSwUkgwHF5fOSjnRozTX5vMmctOOq47tRVsTLtLYwgz1XDx2k6rRb-qXXstR5zJ45dzZ75LFeFtbTqTS0sRgh6Ng-iQtysRfdXml2nvqb5drDSo0qko75ELiWgODKMshQ1eD569HV0AKzDQR8fkUR03rVhwDHOlBDAZTSDgANrxSPYgtN5Mw9lYGpTezYKZJARDZUTwlxuVHeLnkbfTuukESxG6QPO4wFtdEy0KxNRf3j8RmPlsd-DLWFrzgn9i4nGwoTH7I4nvMLsXLMwwvMq1oNyy6TmjawO-dqMvNdk0-ZTxHbdkbm7FC6qjCObrWYzmzS2wzJgmEzePM7ehWVZ2MT6e_h2x-hNSbMvJbLIcoT9boBrAzFQCSUiZWez--8xA0zwXSlrTd5MEFoSoE7gHAN9P1cjel5YXTvDaxVHPHMAzZn3ZdxQaIm3zhCLwXvzWkRvfpEaKuT7GQUXCxmlbDL0uyLy4gyNgqc2zEjgF8qk9udkEAVbBnmLWh2K59Z-etuiGwFJrjl4w1JDcco5S1dKRugZq-hPmtj5T6tL-ul-hb-NcYQ_gj-qDkMjfgrT20c-jF7sA1Fa5XZ28jrLOJa4NWbdTEe5qvsgJQlF2oD7fruzowlTj82rszkLYk3BTapeJDj1vbsXFTYycp7ev6wZKtUpwiNQbrag7lxGoQaCl6HTpwXl44VQQBxGR-oB-IH1qUhDs-bw4gyVVfzFuoX1oyKAhH_-4w_DbwLpO393nGkT5pQs2yD7iw8m3EgyvKId8O4kng4bLlgkGoSwcGcYKl6HrBSGov6-cK1Ga39msM3GUMfhTYaCktNAC0oQ1BHQEj3_gmCwGZ4b1BtU_k6_sbP1DuQV657TfLrExEzS69gQyWXDP2g8ja2bx6gSe2QsHtM077WH8qWKnTEnLVqQ4yflGGokwlRSBLb5zc4OjC9_vCVvGSoPBAd2qYRWguV_7QG6mpRsMHY6jf3etGYLgbvcO1E2HbklK7c24f16woSgt0sWmd29bT1xrmd1MhkzKwhu69nZGaVNs3xXwzK4f6K1mcv-CDOdfdwPcb38CLFW0VaUM5RkwVy1)
-
-## Conexiones 
-
-El diagrama muestra únicamente los flujos críticos:
-1. **Cliente → API Gateway → Microservicios**: Flujo principal de requests
-2. **Microservicios → Event Bus → SAGA**: Coordinación distribuida  
-3. **Servicios → Bases de Datos**: Persistencia específica por patrón
-4. **Optimizador → Maps API (mock) **: Integración externa crítica
-
-## Estereotipos Utilizados
-
-| Estereotipo | Color | Propósito |
-|-------------|-------|-----------|
-| `<<client-app>>` | Azul claro | Aplicaciones frontend |
-| `<<api-gateway>>` | Naranja | Punto de entrada API |
-| `<<microservice>>` | Verde claro | Servicios de dominio |
-| `<<aws-service>>` | Amarillo | Servicios cloud gestionados |
-| `<<database>>` | Cian claro | Sistemas de persistencia |
-| `<<circuit-breaker>>` | Rosa | Componentes de tolerancia |
-| `<<external-service>>` | Trigo | APIs externas |
-
-## Convenciones y Responsabilidades
-
-### Estereotipos
-
-#### <<client-app>> - Aplicaciones Cliente
-- **Color**: Azul Claro 
-- **Descripción**: Aplicaciones frontend que interactúan directamente con usuarios
-- **Stack Tecnológico**:
-  - **Web**: React 18 + TypeScript + i18next
-  - **Móvil**: React Native 0.72 + Expo
-- **Tácticas Aplicadas**:
-  - Usabilidad: WCAG 2.1 AA compliance
-  - Seguridad: OAuth 2.0 + SSO corporativo
-  - Disponibilidad: Offline-first con AsyncStorage (móvil)
-- **SLAs**:
-  - 100% accesibilidad WCAG 2.1 AA
-  - 100% funcionalidad offline (móvil)
-  - 100% traducciones (4 países)
-
-#### <<api-gateway>> - Gateway de API
-- **Color**: Naranja 
-- **Descripción**: Punto central de entrada para todas las API
-- **Stack Tecnológico**: AWS API Gateway v2 + Lambda Authorizers
-- **Tácticas Aplicadas**:
-  - Seguridad: Autenticación/Autorización centralizada
-  - Performance: Request/Response transformation
-  - Usabilidad: API Versioning + CORS
-- **SLAs**:
-  - <100ms autenticación
-  - 99.95% disponibilidad
-  - 1000 req/sec por endpoint
-
-#### <<microservice>> - Microservicios
-- **Color**: Verde Claro 
-- **Descripción**: Servicios de lógica de negocio independientes
-- **Stack Tecnológico**: FastAPI + SQLAlchemy + Pydantic
-- **Patrones Aplicados**:
-  - DDD (Domain-Driven Design)
-  - Repository Pattern
-  - Event Sourcing
-  - CQRS (Command Query Responsibility Segregation)
-- **SLAs por Servicio**:
-  - **Consultas**: <1s (99.95% de las veces)
-  - **Operaciones**: <3s (99.95% de las veces)
-  - **Validaciones**: 100% validación de reglas de negocio
-
-#### <<aws-service>> - Servicios AWS
-- **Color**: Amarillo 
-- **Descripción**: Servicios gestionados de AWS
-- **Servicios Incluidos**:
-  - AWS API Gateway
-  - AWS ElastiCache
-  - AWS SQS/SNS
-  - AWS Application Load Balancer
-  - AWS CloudWatch
-- **Tácticas Aplicadas**:
-  - Escalabilidad: Auto-scaling serverless
-  - Disponibilidad: Multi-AZ deployment
-  - Observabilidad: Distributed tracing + metrics
-
-#### <<database>> - Bases de Datos
-- **Color**: Azul Claro 
-- **Descripción**: Sistemas de persistencia de datos
-- **Tecnologías**:
-  - **PostgreSQL**: AWS RDS Multi-AZ (Escritura ACID)
-  - **MongoDB**: Atlas Multi-Region (Lectura OLAP)
-  - **Redis**: ElastiCache Cluster (Cache distribuido)
-  - **S3**: Almacenamiento de objetos (Media)
-- **SLAs**:
-  - **PostgreSQL**: RTO <5min, RPO <1min
-  - **MongoDB**: <100ms percentil 95 consultas
-  - **Redis**: <500ms latencia, 99.9% disponibilidad
-
-#### <<circuit-breaker>> - Circuit Breakers
-- **Color**: Rosa
-- **Descripción**: Componentes de tolerancia a fallos
-- **Stack Tecnológico**: FastAPI + httpx
-- **Tácticas Aplicadas**:
-  - Disponibilidad: Fail-fast pattern
-  - Tolerancia a Fallos: Auto-recuperación
-  - Degradación Elegante: Cache + respuestas fallback
-- **SLAs**:
-  - <3s timeout para fallos
-  - Estado half-open cada 30s
-  - 99.95% uptime objetivo
-
-#### <<external-service>> - Servicios Externos
-- **Color**: Amarillo
-- **Descripción**: APIs y servicios de terceros
-- **Servicios Incluidos**:
-  - Google Maps API
-  - APIs de verificación tributaria (DIAN/SUNAT)
-- **Tácticas Aplicadas**:
-  - Integración: Circuit breaker para tolerancia a fallos
-  - Performance: Cache de resultados frecuentes
-
----
->- **Modelo de Nodos:** 
-Este modelo representa la distribución física/virtual de componentes y las estrategias de alta disponibilidad implementadas.
-
-### Decisiones Arquitectónicas
-
-#### 1. **Estrategia Multi-AZ (Active-Standby)**
-- **Decisión**: Despliegue en 2 Zonas de Disponibilidad dentro de una región AWS
-- **Patrón**: Active-Standby con failover automático
-- **Justificación**: Balance entre disponibilidad y simplicidad operacional para MVP
-- **ASR Cumplido**: ASR-001 (Disponibilidad ≥99.95%)
-
-#### 2. **Contenedores Serverless (AWS ECS Fargate)**
-- **Decisión**: Uso de Fargate en lugar de EC2 tradicional
-- **Patrón**: Serverless Container Orchestration
-- **Justificación**: Auto-scaling automático, pay-per-use, sin gestión de servidores
-- **ASR Cumplido**: ASR-003 (Escalabilidad 100→400 usuarios)
-
-#### 3. **Base de Datos Multi-AZ con Replicación Síncrona**
-- **Decisión**: AWS RDS PostgreSQL Multi-AZ
-- **Patrón**: Master-Slave con Synchronous Replication
-- **Justificación**: Failover automático <60s, consistencia ACID, backup automatizado
-- **ASR Cumplido**: ASR-001 (Disponibilidad) + ASR-006 (Confidencialidad)
-
-#### 4. **Cache Distribuido con Clustering**
-- **Decisión**: AWS ElastiCache Redis en modo cluster
-- **Patrón**: Cache-Aside + Write-Through
-- **Justificación**: Latencia <1ms, sesiones distribuidas, alta disponibilidad
-- **ASR Cumplido**: ASR-002 (Latencia <1s consultas)
-
-#### 5. **Arquitectura Dirigida por Eventos**
-- **Decisión**: AWS SQS + SNS para mensajería
-- **Patrón**: Event-Driven Architecture + SAGA Pattern
-- **Justificación**: Desacoplamiento, garantía de entrega, compensación automática
-- **ASR Cumplido**: ASR-001 (Disponibilidad) + ASR-002 (Latencia)
-
-#### 6. **API Gateway Centralizado**
-- **Decisión**: AWS API Gateway como punto único de entrada
-- **Patrón**: API Gateway Pattern + Rate Limiting
-- **Justificación**: Autenticación centralizada, rate limiting nativo, caching HTTP
-- **ASR Cumplido**: ASR-002 (Latencia) + ASR-004 (Seguridad)
-
-#### 7. **Integración Externa Resiliente**
-- **Decisión**: Circuit Breaker para APIs externas (Google Maps, DIAN/SUNAT)
-- **Patrón**: Circuit Breaker + Bulkhead + Retry
-- **Justificación**: Prevención de fallos en cascada, degradación elegante
-- **ASR Cumplido**: ASR-005 (Integración Externa)
-
-### Distribución de Nodos
-
-#### **Zona de Disponibilidad A (us-east-1a)**
-- **Cluster ECS Fargate A**: Servicios core (API Gateway, Auth, Products, Orders, Inventory, SAGA)
-- **RDS PostgreSQL Primary**: Base de datos principal con escritura
-- **ElastiCache Redis Primary**: Cache principal
-- **SQS/SNS Primary**: Colas de procesamiento principal
-
-#### **Zona de Disponibilidad B (us-east-1b)**
-- **Cluster ECS Fargate B**: Servicios auxiliares (Logistics, Routing, Tracking, Reporting, CRM)
-- **RDS PostgreSQL Standby**: Réplica de solo lectura con failover automático
-- **ElastiCache Redis Replica**: Réplica de cache con clustering
-- **SQS/SNS Standby**: Colas de compensación y analítica
-
-#### **Servicios Regionales**
-- **Application Load Balancer**: Distribución de tráfico y SSL termination
-- **API Gateway Regional**: Rate limiting y autenticación
-- **S3 Multi-Region**: Almacenamiento de documentos y activos estáticos
-- **CloudWatch**: Observabilidad y monitoreo distribuido
-
-### Patrones de Conectividad
-
-| Conector | Patrón Implementado | Protocolo | Justificación |
-|----------|-------------------|-----------|---------------|
-| Cliente → ALB | Circuit Breaker | HTTPS/TLS 1.3 | Seguridad y resiliencia |
-| ALB → API Gateway | Load Balancing | HTTP/2 | Performance y distribución |
-| API Gateway → ECS | Auto-scaling | HTTP/gRPC | Escalabilidad dinámica |
-| ECS → RDS | Connection Pooling | PostgreSQL | Optimización de conexiones |
-| ECS → Redis | Cache-Aside | Redis Protocol | Latencia mínima |
-| ECS → SQS/SNS | Event Sourcing | AWS SDK | Arquitectura de eventos |
-| RDS Primary → Standby | Multi-AZ Failover | Sync Replication | Alta disponibilidad |
-| ECS → Google Maps | Circuit Breaker | HTTPS REST | Tolerancia a fallos externos |
-
-### Observabilidad Cross-Cutting
-
-- **AWS CloudWatch**: Métricas de infraestructura y aplicación
-- **AWS X-Ray**: Trazado distribuido para análisis de latencia
-- **CloudWatch Logs**: Agregación centralizada de logs
-- **Health Checks**: Monitoreo de salud a nivel de ALB y ECS
-
-### Cumplimiento de ASRs
-
-| ASR | Implementación en Despliegue |
-|-----|----------------------------|
-| ASR-001 (Disponibilidad ≥99.95%) | Multi-AZ + Auto-failover + Health Checks |
-| ASR-002 (Latencia <1s/<3s) | Cache Redis + API Gateway + CDN |
-| ASR-003 (Escalabilidad 100→400) | ECS Fargate Auto-scaling + ALB |
-| ASR-004 (Seguridad MFA) | API Gateway + WAF + TLS 1.3 |
-| ASR-005 (Integración Externa) | Circuit Breaker + Retry + Bulkhead |
-| ASR-006 (Confidencialidad) | RDS Encryption + VPC + Security Groups |
-***
-[Ver Modelo de Nodos](http://www.plantuml.com/plantuml/svg/dLhTSjl65RxdKvnufcEN4cpBhfD6ute2WOp2bY9fWhRJJ6SuXy0Hk2Dm5zbTqA8xVehSzIuFa2i_WbwitLs00Wc0ekiBZGMS_SxFdd_e1wLHwdoLmfM8AHKZ4GlL-KOlQKM07vKd9FA4Ekg6yGmbhc21qKqYHSxZGAH2WfR8LOQIkAvGhV3sYfJ2X4BsYU3by-ULbt76uEnLzObQOYm-Cfx0DQQAEj_4TCqumRGVpFpHvR1VeKqP9xt928JKIz7fF8P0y6kMv18ZTlU5Gqn0IfCaeLac5Box6e8v2jmePrx7fBAKKP9N5UCYfjUl9ILCy3TluDyT082BFMs7B5dgYpGd-_P7mRLxVf5YTEDE21cJT4zxA6yiyUSQ7rmZIt71KgOttYV1wJ3BIqd4Z-RfgEjC8x7ASasU-QsLtzZT-B6y2l8winWrBb0zmCrg5spmUEKiSODk62qVuFLFIbFnyIX6boADYKiHDt1QMSTcF3dCRSBupN5A4MMMk46fc7iK9-rCFYm9zL5SWgM8H8gwwQgYb17NNanh5XsuAbmJZqaUnMwIoomrl2hCK6fsZP4sZiWrCaxoi5-4cYXjZRRFZT2bsxKY-ocBw2j1VyqfRqUyOaflfaAr8NOUmz_CFnYDU-CGUdq8XeF-QDPtZplc4k1HZwbCAARPMYW8x8tG8wXV3YfmZ-RkaIgaAgM5HtwMigX8XXze0LF2I5keYjbHmKTQp37B3fo-klkoPga3W15gjgO6d9LOi9IsKFO75vf0cai4SRt3gTlTbo-S-DskVUSOdVqLJc2soIYC9CkSUq-aI2GfnTPap_W5slZwsXG4xvf9fI7K4ZKb6_kAU6p5Q1DgJ-nTkGhDhSwu8vqp0pn_-jqBE87-RIRiIrzjU1Hg8J4XE87mxP0Lh2yd8Pn0SFVxoXIX0TUKIDHCy5qfAtuoxLyExduRWVyXXCbqC0e64t-uuopcpPGIAsgkF4AblJDpDTlwXGeooLOeDtFth70J-wDazCjuv1j_x0t2oNWqk1WC1ps_1tx1ozdCyFj5S3ILqpefPwPknHZViqR3kwcceGByD3_3WljMWdjeeqe_2E57b0bgWY3DJVK6ttdQJiL21TUER1uvidaLUS-H9mEuH4qVSMDQ1EUn3UwB6Ki-phSFvzY6b-ibX2HDq1q6pFNo2Bo9574UwQCWCqTx1EhOvE2ZC6ssFW9nmDV4jP2Rer1PINq4SkXV-Z2MqPAK2LnJfGuWAqom4VJp8TUQzaAO2AKJIU7R8KnSJ1Zu_GR5cDaHgdaHEgs-LK4yU_Nq5leyOPogg7k0P0dQVI6v43cFo5g0KsJI0qo4I9jy8LauscDDq4zHQHQO1Wcc53DLjS9EtuGAf25uK7y7yztJsssuclcXhhz3gob_KDpmRVWi78LL8MijbwawvRC7XNKXCP4YCWM49_3Mb7E3MzRrRJJO1qT4mhiiDhcg2UW-00w3ZOHcrooobG1c8cFH7X2l4Cor8MZ5wX76C2HjBg99fZZzjMRzpqUNWuklBWUB1yh1uklBmSLnvM3HwWL3aJ2bMQIEIcDfILt9E8ksO12v9XXdcgtO9pgSnAIXFG9p9Z6wCRvwZB2w83v6Lig4rCS2ovBw2EHWUdKKPYHNZMXVayL3ZJnUF9Z5bICx9eiNY30bsmG-dCaN_s_khN1ephtI4JoGUmiO63sSTnTVbtShnZsSTnyohotlWLXbn9LBSqsvoPPrbohRNCldc6viwFPDRbMDE5WIrS1QyrtOdxuV18DnQ3lkySWVziDQhZEcyJDhRAl3K60C5vYYAS7DIGdJQXgwr-CdmbGl8LXIT0Dz7cU2yQR1R6dfvf6XQu09mo7CIAuOjn8rjKegdUjxYdtzAufLUkIf7HCmRT4fO_Eae6pIRMgIzP2jc4qkz_tGVaOnoJerPCKYeTvZ4zUbhT-ZAInQj7RPwvAWIIBwDIUbmQRdvknc2UOs9yjs8uKluIfFDVESXLgoZdevLyNursIVdeZo5N5j0jUC-MAt2TrYn0MTQhfuZPf5u2j5Ma7G6pKYe7tThawGYZp-W3fQFllPc-Ac-Rx5Gf5S5-MxKQChqjB4P23IbABcIrevcdbKqZHPXYajsIBN58CfUumd3KYt4ZTpK-WQ_MOe4l2JH5BIuYsfIEQu9IYCKncvxrD1_-TPVpeQXplpzgKGIKhET319KLyBkTgVjvCesvsrTyvUOQPilEq6_hxTLvYfEMQiqUIN928HLwftWwP9IJDNwwZJtAqSHf2EekNy94MpTF8dWwRPnBuqyj-Rs5d1iMDk0JyZ6P4KQj-2UibaFCzGRbtE7Pv8iIQAXIG5lO4_UXQ-6_cpPWDgl9qhfvjgDA9BAcxDCxEEXv9XKrk5jsM2kK-Y5Py9ngD-C1jF-tQdr-k7a-6WV_ckRrx0n9zDnwDjFJ6VATnE3xmtq8yJUXRqHfszJPxdlR75unmU_JIRJS9dis48PqzV_ek_VXqn6ULCUmj9U6D4VDGnfFP89JSNHv-zC6TIWR6tiBMAySGSwJpUoVdU6xXYaHHgUpkHuE3dMdWgmfJnf5C5Dypg2vYIPJAT18OhLevRCHz0MDGGhf6bOksKx3pU5z5x0nEIYYbDF69eHJQpil6iG72wPOAJwjG5DSnh8_xvJXyuaKARHRcr-7OKzp8XIctgqk_0batHkIb069Tzci6JX77LBYqIxaxWvsN3joEPRHnHCUFqRIBjTfC7S0eIRSFG6josMLvFiZLny6MqP9eYdKjg4Ra-YvyNfRFt3yE7B9uIkOmEMh7UM-xYc5xHoz3CkQMehZBxlvI6jg5Qk-IsAmetF5fAmKMkgW26rye2uoUlweoxTzDePRi8Ri5qzYvqle_8OYSSMR-5_grH3rqe1YxguS95VPlTog9H9WwOziDPIzPeliATjBc52SV-nBckbfizou_lEmGp_0TIAEK5kJQreuN9RbDn3e_kUn7m4-BQ6bvmqnuTT9GQaEraIZU9xpiAJxkEef2vND0xOLq_ro9hfPypZlAo18_iKLUrzaEdMTWs91iLEQPU97YHpJQ5dAx0-AFnp0y6jepO2XCCGlURFttxRZ3h1xExtqQ3mDzM6Vk5GulCVD_ONVztkjqUHKoPidU-_NPmznzktDPuMXb8tMwdsvsWbdTVUBTx3dvaldTuvO3SeomL6zEXThhTl-VAxQXiDJNK8LiPYrYF41avfyQqOp_0NxsVd0BTPiYj6E12J1QocFZqhjvFEjsk7qujwt3gFNz-1a_szapVV__q-rT_-dDd--sai_jbftQXkyhlhPZs5JQT2icKbBhVOwX6PQjr4XJZaD3_XlsxBxmJ4p1-BT4ijdEJEV4KCjnu6KalLxIluajuqZSuPJ3LL4lfscgsdzZgYfbDITjLNg4nXnUckAQTVDcat8z5sZE3bbZT_QvP9E3rjy_LQSVy3KYUkHUesIUCnIdumQ072Khaxadz6a-A_tqBJ-oVRCIsV3Shl11QYvNzJBTVM-ewXs_D5xPm5Euht5x7cZJkaS98P2ckJ5CcJWjjxlv0Sv_4jPaUJg4tVEl-dYGgLXkkbJJRZdQTNy2J8Rf-fTrlAurINSbAsrOBqKf7Dt4vkb51EwEdvOnkTWDhSTh1NBkHs-aH6KKnDNU8fs0gbiddUugzs2hs5tWIKfBB1svnft0sXEF-ccnVHVlAyqt70oVmGJ9DtcmfHPui6rKjZGslprRANbV7PDayrMPfB2dAJI-kJa6HScMtB1eiHbLNzqa5KBM6Prc7TnNS6m1hgksMU3Y1YpozMHB6pHcsw8CXadT_sA0asp28qqvikeXojA6K4ZJpXabCU4sHHWcHaBNaymgUR1iGSx3eFsfA5cK5qyNU_RKjn_OLhRmq_dS2rNrOSuOjTmDECiOrfSpq2NJQCLkmoexhjDYQmNtxS20QAxhzG3pEL-b_0G00)
-
-### Convenciones 
-
-#### **Estereotipos de Nodos**
-| Estereotipo | Representación | Color | Descripción |
-|-------------|----------------|-------|-------------|
-| `<<region>>` | Región AWS | Azul Claro | Región geográfica completa de AWS |
-| `<<availability-zone>>` | Zona de Disponibilidad | Verde Claro | AZ individual dentro de una región |
-| `<<compute-node>>` | Nodo de Cómputo | Naranja | Clusters ECS, ALB, API Gateway |
-| `<<database-node>>` | Nodo de Base de Datos | Cian Claro | RDS, S3, almacenamiento persistente |
-| `<<cache-node>>` | Nodo de Cache | Amarillo | ElastiCache Redis, cache distribuido |
-| `<<messaging-node>>` | Nodo de Mensajería | Rosa | SQS, SNS, sistemas de colas |
-| `<<cdn-edge>>` | Nodo Edge/CDN | Amarillo | CloudFront, servicios edge |
-| `<<client-device>>` | Dispositivo Cliente | Lavanda | Dispositivos móviles y web |
-
-#### **Estereotipos de Artefactos**
-| Estereotipo | Representación | Color | Descripción |
-|-------------|----------------|-------|-------------|
-| `<<container>>` | Contenedor Docker | Azul Acero | Servicios en contenedores ECS Fargate |
-| `<<database>>` | Base de Datos | Azul Alice | Engines de BD y almacenamiento |
-| `<<queue>>` | Cola de Mensajes | Rosa Neblina | Colas SQS, tópicos SNS |
-
-#### **Patrones de Conectividad**
-| Patrón | Notación | Protocolo Típico | Propósito |
-|--------|----------|------------------|-----------|
-| `<<circuit-breaker>>` | Línea con patrón CB | HTTPS/REST | Tolerancia a fallos, fail-fast |
-| `<<load-balancing>>` | Línea con patrón LB | HTTP/2 | Distribución de carga |
-| `<<auto-scaling>>` | Línea con patrón AS | HTTP/gRPC | Escalabilidad automática |
-| `<<failover>>` | Línea con patrón FO | Múltiple | Conmutación por error |
-| `<<connection-pooling>>` | Línea con patrón CP | PostgreSQL | Pool de conexiones BD |
-| `<<cache-aside>>` | Línea con patrón CA | Redis | Patrón cache lateral |
-| `<<cache-replication>>` | Línea con patrón CR | Redis | Replicación de cache |
-| `<<event-sourcing>>` | Línea con patrón ES | AWS SDK | Eventos persistentes |
-| `<<saga-pattern>>` | Línea con patrón SAGA | AWS SDK | Transacciones distribuidas |
-| `<<multi-az-failover>>` | Línea con patrón MAZ | Sync Repl. | Failover entre AZ |
-| `<<retry-pattern>>` | Línea con patrón RT | HTTPS/SOAP | Reintentos automáticos |
-| `<<monitoring>>` | Línea con patrón MON | CloudWatch | Observabilidad |
-| `<<distributed-tracing>>` | Línea con patrón DT | X-Ray SDK | Trazado distribuido |
-| `<<cross-region-replication>>` | Línea con patrón CRR | S3 SDK | Replicación entre regiones |
-| `<<eventual-consistency>>` | Línea con patrón EC | S3 SDK | Consistencia eventual |
-
-#### **Convenciones de Agrupación**
-- **Líneas discontinuas**: Delimitan zonas de disponibilidad
-- **Líneas sólidas**: Delimitan regiones o dominios de responsabilidad
-- **Agrupación `together`**: Elementos que deben mostrarse juntos
-- **Separadores `[hidden]`**: Control de layout sin conectores visibles
-
-#### **Anotaciones de Decisiones**
-- **Notas superiores**: Decisiones de región/zona
-- **Notas laterales**: Patrones específicos por nodo
-- **Notas inferiores**: Justificaciones técnicas
-- **Formato**: `**Decisión**: Título` + `**Patrón**: Implementación` + `**Justificación**: Razón` + `**ASR**: Cumplimiento`
-
-#### **Nomenclatura**
-- **Nodos**: Descriptivos en español, sin abreviaciones
-- **Artefactos**: Tecnología específica + versión cuando sea relevante
-- **Conectores**: Protocolo + patrón claramente identificado
-- **ASRs**: Referencia directa (ASR-001, ASR-002, etc.)
-
----
-
-- **Modelo de Conectores**: [Descripción del modelo]
-
+[Ver Diagrama de Componentes](http://www.plantuml.com/plantuml/svg/dLhDajis4hxpAH1Viiif9RPJMvjAEQfmA7bMLJEIBChZpSOf5KJsKB0XW0R06O-Z7FQI1qYUOAlsieUSNFi4yoRx95i0I12aACquFanP-6bytVZGw6xmEwcmKEMMeWkU0UKntnQS0LCWWy_K1hQ0y8qSS85P3e5yIrY11TwYDKxVveANB8ivvG8fWPaii02cl55R_Fu2fCGv9EG3eAyUF_OwiuAW9t_nM-G6P_o6i1nTOIeX-2o3Ay80BSRnCfgUdO-ziMaDD56t5920L66MKnyZ9GpKRG682xNXGT_aPyzIIe2f0IwAuH3z5224q6b7jtEIRzGfBS7qFkTCsVPJYjEtmS_zSd511ZbMS8Dl3mgUMQj-WjGjIGMN8Av92iVndWa0zac0R-JWFidV0wNyvbEaPbZXDPRtW8rlyITXJOb8Iw86Qm7uBOY3mkU4lVqKkV1UWM2Otck8Lnl0we3au7FqhVw7ucWUeT4OpHVZP3nTHl7axhUfxGiKpq5jGA2VWWAdRt4Ew56C2umoG7C14fZ2ARdxo1uXB55HjIZ2sOhYMpDFh-wmen-YWf8KfuGpz0hMw08oafH5GMz_H1sMOubkO8sBueY82tvDw3r2jdnDADHop1_258Whd09wD8bA1KnL0cCp5umsn0fQuL9jzcPf8wGamzdiwaeVO3k3sn_DGbO1DCZu3HliItJGt8Wz2OmhG4Ap3_4hto1XMDlXxgErPGK-34t_0d2gq9ElqGbQtXQGf88K2fqWykHh1kyjArx5qHbw-iKJ54Ne1CsYKctGqoyUcpvWcLdy49IsMTjeBku-wdtf0pJ5Ybm3Ulp5Nv-Y4pH-Nt3JMPbnS4M4r2WZUSlIH761Ay_ZuFpSnzreFa5dqNByAlh-0SpLewDNYTapN923L7sLMC7MFsfkjRsFdPxVT2ScPWJXPYsVNbf4npTg6QNQhEHrshV-c6AfI8pJ3VIkBx225ILRea3qy_iCf3wFqNnYEQeLtkPRTVmWL6Fxg7zkLbjYYQKTrM1e41YxE5QtrgpLRNerxUmqNntNtoVVS77DbU9RJSPc6yAmsgvwesDWIc1AFk2CLqpiR2owVcgRIxNvKl_vW4xG0Yj0HbN2yWSmy68IBsR9U74vYIUpv04aFB_xc9FK_7SAEKy9DzPSbv8maB95IlF7IHZnBM6MNHDshHskg2OJyvEBsrN6jvYmQleHUiu5pyfKSTbFpS9sEtOUbtGDa7411sH9xQ49Y9OmzvyUoZfiLhSQYoDITzebfYGpxFMmsBbkxMjCzzVsj7IawrtDLy6DF2wxxJHxRH26DNBjEzkch1Yh_ur68yrBABWaUe-r-zJRZH9UYhHcgVxdYnjDekcNoSjfj7JTBS_-yt62NMfwMIDAJ44-c5XsuW4c64dtSIfUNFHFJyNs8OIy998SX72jEn_CHCyAn88_IC85K4D1aDNjLqrBnRPtV09vIRPw9Ay0s_4Me18wMDk3w0pOa70VLMMc9lZm43ZrNU_HzTeathTT61f3LVIjzF2e6xzO98VfUZRNdRD2aItvq9o2HQcm_4EadKD6iifjS961UBWxj3FxEMD5FO1vZLVk5zIuwGF2Pk9T2LBXZ0kKH6VHeMEKunKNwUOuX-U2fo2vRnHYLIa4J-yZPVU6QR2tkT8AZZaN6M7c76ZuzS79yIhLNVjudMcRGBWFeMSsD_0G86STxumS1j1cUFy6XM5Z3BGai2su3cgfxwE9L8AiImKPCa4REZ7aTmCE785FOVSvpudKSPenAwr-FTmpk_dzh6e47Y9dTL0rEUjZsYzAy5B1YXVgFaWUt_ebcQqbB7-mnsuRYJHA7NJSZV_XpEXK1RTxEXmuA6Ec1EJrj0mekOOzKhh_jApi67e0fiFGXCHxg7mBkM7teMYpVbze6FPxPO_nPvpd5D1iCLXoJYKwGHVdhZEYEHT4RRb4VuDItFskbUD_pAb735FYTXGpJ6y_YVOwS1BgK70gJE-363PX2YZ9WQK4-v4xMPFzYIsvRb_wHdRseXTF69vMwG4oA2mCyBRZEPPAfpOdw8Apd8zEqUmychlkH0d0MrswZ6e37jgCtYndCds-YCR9Sl4oNhvSH2QJkZ_LcR0hWK4gKQQg5DZbtaItryrm9EE9nBkIAB2pHqIGd6GO5LnOVrhTQbjJmzKsAzxc_OJGU9CNIMyg3LhKQbtA8nFHwFn5x-IClZiuRTg_7kEAN97KLilkPTrfANrToJxQzWrCyNDCTHfGEoGFe3zoMg7GRkyvPhnKrTRezjMLQTb7vbPtbDx7az5tZIFoLk_gxGRjBTdd4Lpr4OGaKfbJg7-FS6qQNSljCA0kxw97UaCMe-GrctEfSW79Y_FNx4yN9LLa4FtZpxQCQRlaAbiZlpJS8wu-P96YMBvc2p15C6ckMKjN9tq1EU7Chh3LqnuWlbC1UirYMafT6bb0HkGUSA5RLwc9EnuWEVdgDOle5gV0iBt3q6pz1XINBT1t7olKygkLj1MvVkaUx-VvAIzP2a8RcbDjZvWpU6yIezxJKEHhE-FuCQZmBlKx3aurQJ6rX5MsIHsRDk9fkVKEKLRzxZz3sevrG4UooiaRwnvRep9bPSagt5w_WGF8j7aQqrHhSCOAplig5HurwsEpfxXZbpjzNJLzehZqiAMOjzSk8cyhuJQiaU33xZkx-ixAHPKUex5znR0wrqyQXrrtR1zJqAbzJ36L_htt5LqTi8shgh7NA-lQdurRBd1X-DZpfABFAIxa2XVaE2ShP1MmQWjjsu6WqKObPy0fJqrfiYcvvi3tL-ler5YyiqgDrmsefVNjncojTSLhec-93DsYs9IDCfisDvtgzlXz6XN6wMbtZiuvpj0ffbWJe_USRm1JjLcb6qZV7hnf_pvO7AYtPqs2PO9QFudg28afBxDNMAMRNabRKC8FVmxErWbJly-YFCzz0BsxVS6PBjS1Jp0jhN69DKBlyAN0EhNQypjQMJXqruFnX1T6e_h2x-hNSbMvJbLIcoT9boBrAzFQCSUiZWez--8xA0zwXSlrTd5MEFoSoE7gHAN9U1ujej5iWIudoSlel0f5UvuX1pziI9O1-z4ATOy-GVFyqndIgSEZeDFG6TuNocgWyMmwZfUpnJX1-dKrdaJduqHtFAVb6uuAGLXA2ao_gH_Bq63OUfiO3D55awqGBeFwJN4mh9uzl5T4rrQzl-ZVzUjIq-HNzPlMfhpLjBKB8S7dDjuUP89S0qDOf9igB8V0A-4CXbumtQdQjFgyC78mzEfPNksc1QpTtgvK19-tOq9dsWuoxmhjmURTZ44dTniCtSsg5sjVPgcu-rqdfpBmadKzexv176cZwKo_iS-cumH5YnSl9yjnlBpxRJg9emJDPmkqlFjdl3I_B9q3anagNkYyiB5T6DwR5OLXKESj9peD2NGn3isnqdSTEj79J12LYW-aleLOZlJD18A2b87B1eFEKrkpIs7OhLE6OT0aeDNIWVvM1tI4Oae8UhtjtR-qhO9k33ysehfBkvpOtxamD3Nb0HhBL11jWKhPnIX1JMoFwW0vy296a2YA9oEh-XKcb5-3EBYgstEtP1NPXs7G2l-H7-S7CMUof0fBcu0lxlwpbneSjh7FmZ2qXKJlHgXKzJ83cn0qsdg5oXEKW3HQFr3XRW0LXdEiXDwxJWZMsksDKiNxu3acT725xHE-Nar0MXOWxEO78trYwfUfCOKSCmKU45Tkc4qljRCqXsGqFjUlM6UBw2AgZWI5N4-g36QG1xjlKHZ6N2jURVAW-bZCPX_kWx4mHD_kWbqOZYcOP20CTs4u0asama0p3UPhcJ3SMS5ZdNO1LwJWibzU-yEJNVEH2iZQj--UwU_Hld4VQWsZ3oLzzgLk71e9hQ-nTjurKCsqNs8DfrXWzWRxCziLhLtxol3NDHzS3Iz1PD1QsOzjTdM4AlKXhcRRZwg6qHOBGYdt9pUvuEuKIv0k7_SNrXzF3ME2cJzpBuBVTJXMYz2VI0qNNBQKtW_QFUGslN0OpATGmwKWkGTTx-oosT8w2wjsz7-__8gIkuywADxPwtfUtobe0SRpxQQG2wx7_lk_pWNlx2KvifUa-PAb6VVBR-WIX7P_TDVoV_7YvSWRzckT7-tSHQCFpH942eBBUYImp1w68FWEM5PkwVy)
 
 ***
+
+### **Modelo de Nodos**
+Documenta la **distribución física/virtual** de componentes y las estrategias de alta disponibilidad Multi-AZ implementadas en AWS.
+
+[Ver Modelo de Nodos](ttp://www.plantuml.com/plantuml/svg/dLhDajiuahxhAJ2Es6YFNFHFUtjckyAj61Qbhj6kIf95sPxjs0X5YioYC4K1R02KIzxgfvZRtkO1-kH7g1VRJO2KI8bKoUj3XKKclln1_Y69lsW3okJhbDt865Cvbh7KdJ-O5QwHmMVjIGKYmOw-uo831MksXEWkKJ8NSI1JgPXH87G62eMfKAtX_WQrXWH3_WNPszUlAo_ZZBCtFrIVw1N4yZCN2Rk5L6Fd3p7USe5iDWZc_lXwDAZGfboWsMR8f38hsUbynm8fRdcIAuZuurV1OcIe3IgKXcTIimyt8qPBcI3bw7MCEaiv9dbLCI5ZVFTEOSAbwFNOVtSOO-pgGDiHJrRcAitHllrP2kEUNwKGtRaLKiMetDC-g3jB_DiH7zW0Js79KswstXSfy3JBQuKepkRfg8-PHdATvGOz-jNAR-9s_5nU1VaninWCB44_mSrg5spXVEKiSODk4AsUuFMVcARoyrcChcKQer0oRk2qjexDHNAQsvIBk_EKGimiSODIiV0mJjgPV5eXcBEu12iPoHHCqrP5AKTXl1WtF3gnLR114QCwYzqqLrbAl2hCG1b-2v4XHnG6k41rsYz2WvYsHjjlZT2bsxKY-ocFy1j1VyqnRqUyuTfiPrAt8NQ-Op_HFpQUz2SXwmzOC1eEnlE1UzoXJM3F-bndKdF3DrApmEu8FcF7cmEQkKSBzqWNKfNIicT-blAeI8QVSCbc296nK1MpWsQVSRc0B3kn-kRnwuQd3e2DmV0DDk2ivPAdk8EoVuGqo1Hj8fEtDKxTxg5yuTJlTkqxn-ZDlx4NRBxDC8mKpvnxJvLC56hDDsZN-0NQvFQM2e9tovKsB3GA32PR-mf5RCLe4-f0xBfSXUPMPwX9vyp0Nh_yy_Vi1HlSPzA-zFLMHA6H2X9aBrZuViGBrjVJaBrWmUC_rrI4Xi9Wei1mAUfILlnaDhWUFlvZpFnF8PlEXkDWEFL7DMUXDpDChAYvzX2qyTxGrkpg5sYMARu6jLsuPuMRs3yberycOv_yiJyCfvFny6eu6lRzFlCBNivcnEyNAO0gftLImQbknH3lMGFnRgffe1byMRo1WljEWZqqgJ88GlOpg0GCiY3DgNepttbQhMA1PhUER14viaKL-S2HfqDs3GO_mvPQ1EUn3UuB6Ky-BtOF5z26bviL2r5Hq9q6pCtg3Bofad4UcRCWCqTx1kg4Sl1Pc3PRdu4u51iKHghjMQYyf3u3EVIlVJPHqGer1IvLgHF86X9e1Ftjb6lD-Y6RIcqIXU7x4Pkwc23ummQ5pEm8zQ88dLRVgY2--U7bFHk8X0kieXu0eYLezuNaIkOYGci1WH6b1pQLCctoXMJfQCyrmI05RNX03HAROSnrrGgrlWaqKqJmfFuEviylxtVXIkU7O_qTsf7o9yKDtuUlmd5O5VAevQAgKpvxKbWN4bCb8oeW8c7lgPmJRbdNTz5W7vmH2H-oc79L4z0-04w3ZQNXjpoobO3DPSQZ0o1H8LWO8cZ5wYF4R8I6Dg99fZZzzSZwlvrT3gw-kHmidoW7osyl1rVdbODbgnUCPCAruP4-Ausb9NKbuopRWa7c1jaaCtpDl-3f9AQ8zWpCkOBeZdpr765DGNoEh9X9PSu5LYNr6SZ1xEOip4Yj6z6-9Ok71aIyV3ABQqTsJXOl4DaCRHFuT2PV_dzpRuL3S-vLZk29t5l0iF7JUNVvRNctOjpJUVSfyzho7iXrXaAxDDUKcsnPTwcopRLy0UdMXkw0Sgjkn86Iw0YiDT-5Wzd7OJ2SXBRZdepzqI0yodLa6Z-pnhOwZ2J4x0fIe1BSd9GWhQQXlHv_HKZDYWKhZExOGCIPvABfOBQoT8k8w1fWmd34vgZMN5Y9cbebdIxCdk9G_ufYbHvvPey9aBRebF55Kb0swJQZP3tYQswJoxuVEimebAnJ8Yi62SSzDWfJsleZK64nihNBtfG4JHBXhpbgmsnwRivkbc1XSx9gDrBubjtagU6Uir1Brj5l5xeu_ZNPfo-ZV8t2KE3ICL_Mcz0THbpGwQQDDs1un7ojqMWMzCUD261VjwiJf3AFFu69Lg_-virWsxpVSgbHROhotQZH3Hf5CHd8DCMeUPFMZcOHbJHDbk7QABxC3SQCoXuNIGFIlOBjWWfTez-CPCBy956Oj7XBAfC5x0WAurIEtFjKCFZRV30RJyBQUVjQoYH5PpesJS7SIhK-F6ydKLO_QzVMta2cRRpL0__Gxcl8z08otcZoQvIHZ2lLkq7JfAHPw4tKQUvMJYCeHz6oVfe23PtywR3fR69Valnx4pihE7RS3U3dg29KKXzQqAouYXSPg9tBkSLJ9JU8iLIeMN_eZr-57yR-lDc01kuNskcc6uteaeeRyyojuu7YqDHMmNsPOFP9jE8pmMGy2EQJsS3EzFg3S3eQ3gu_3EW5c_hpsMIygoVqcSBDz9ZNOuCumLT1VzmvcEHvNiyMZqlsxA_p-JHyDH-5xCtBj_ybthsBk8foRhobGhWZ4PzrYDGkgUJcOkchxsbDAY7sbhPMSP7GaivtjPplzTWDZvJKkzs9f61-RgId8qYvI3fLS69sF80fMIQpQK1SeRBSYla4ml88uHPuAZTEoSvtXo9wFJP5fRasA28ELcGwAvDd1LBWFPS2TUTOK69-TCI_hFM1KoKD3SgjnNT7SI-JijJcMFeQRDaKNL81WhZiqmXF8SHLkxH8M3-1NvODNqqospY2vkJqRIBLkyaJE0M9iM5e3MxRBA-l-0O5yrMquWOZaoji4VduB7vPbCx-Vn0Vj7XQvYewQSNZthAEGxsYbm6TSqjHNMNsVoaDRKFrQ9FRjYZSYcYbf92vhW8GhxK5XYzUrHdhUzDePJi8Ri5qzYvqtaTaCHEEhD-omJsf1ouK0nVrxCf5VPlTog9H9Wus6uJpbgpHl8MrjBc32IV-rBckKTi3oq_s7G8T_WCbjVQ2t53jQ65IRoeksRDzByBy18MnXfU2sgEJZd84P3kPqatYVKVX6TTH53AN0tedhEldMcIjz7FaA6zByCWkTLNhC7IQXMr3ib6HG-f5KXJPR5l8wGgCFvxC_M1eouYjCC4mTB_ysViFm_aWc3_-OpmC_5sLiLyuZCpe-qPz_D_fTliOSKrbxtBtxU3nVmIvBNbQ6KZTRgVRdO9HZrz5jtl9_8Y-TtZb0RcFMIgtrA5skjr_pxMRKTbgIjGXNvD5h4V839rJGzgn7-1lFaul6Dvd8AmOp8MOAcIX-FHkFauxtQuVpYphSEQzVls6FJ-OC_tuuyiVV_YNFtPstquwzIyxHnjQL_vWn7IeC7Kgg5BKUZ_7q8tALkiaqrom1F_liF_uLNHYP5pSAg31TawP4ovO1bilG-Nb6WzLVCkU3mYd3AOZrLAyjPeT9hPZnMXIqhQLDq3cyC8KDbZBbqtA_LoaFJfeoVNZFmsF97ltfzVweaDtGFBClG33lq0iBvWV3Fii0GN2FJdUnXV5__x4djih6x4jtyqABwKnScq_qntMbcETm_VqXIqSXuSAjzUn9etxg26IMGfhQihaHQ7Du-z0-ud2qEdXWlL7xzrzagWORRXMagOTxJf_pvwFmFKhxNvRQPIEbQoqRKSXMkdefYv7Dofep-XfUKQdsS16NdGWD-x8xVI8I558QG_XWb75edn-eDZtEyN-bJqFCSdL4xjOAvmDuNWu9ZjKqRxoVEfus0lsIN63tdobP9wi6bKjZStUlLbhkrqToh9vQcXeh33AgHVN5qoZTcMtB1ey1dsixlCAe6uDpx8ErnKyE00UgLOlyUm5kyhJknL2t9nXYpwOHUhnTnkKQ1i6UT69gOieZpQOOW9qtg341BSO6L0iakee-Vp0dkyQ45fOz1z7IXPb1TBbmVwr3SSE5Qsy9FzxmQhpiEOCMyu6d6HS64mvzGbuqQ4fM6N6TL5CpTY-VJWHZHNTAgUvZuFnhjgEwA1vFVDloe_XAIQqYAnW0xRpy1FhTWD9dtkApiqhRj7HGSJUfEjssKyFdOTkTv0YbKpPxJwGxJHTR2YKV22GLAfkzy513ggNrmwGziVbXxA4-v_2XtUKaIztbzDw_fSyVVUA7lRieePFCG_s6qwzi5Pnx1sotaTKCLQHwkVj1vAD1OzVwQ4ibhiRORqn9S-_GtNnmTJChRu2ZQmFHkegUxhbrGiuY1hpohoyO4rFYdNkUbVFNuFYQIgh2m_ds6xn3INllwDw_1qA2Bg6rPj9NPDwVmdBBIiFxyKQUmMhDrSygR4ykBRpKBdUKqu2IdsBUrMz4Mn0n1NUJTxWAuCqnwYuH6LiyK0T2meQbR2-ZEvGLOswkqzb7OJvD8DfsfzUxy4DS8ytPtTxge2WdrM8OY3_4CWKIWENQtVtfAo9sHYNAHTxTL74BiOwdR-WYFDr-hy0)
+
+***
+### **Modelo de Conectores**
+Especifica los **protocolos de comunicación** e interfaces de integración usando notación UML estándar, mostrando únicamente las conexiones esenciales.
+
+[Ver Modelo de Conectores](http://www.plantuml.com/plantuml/svg/bLZDRkCs4BxhAQQz131WR8kYbo8rLb5KrstyivPtjqLH66Df8hEHIIr99Pkj-mXzb3tj8-J52bAo_kMakSGSpimt70s77_bQQPGwEoGm5n4bmXESGYqaAUShlQS30JweiP38OtBK7UCfIZp03iExM8gCHvv8X0GjaQiK9N5TqphWnpafXJ45x1F1TzzyKvkCKWRVVb-Ng3r6ue7n66unKUHy5T4jumHhtzkuY-cDNzDD62Vzc188gVV2SIx04_oMnPd4a3rzuH0HaD8aIMYM2WLlvpTWJ26iLbYvOroJlCMGBY_tMgTRIKfF9l2t0m1mrLhi3Olt-Yh9oCx-9BZEvLS9XdUvXP0HoLnwZVBEAl_JZnVBDDmgBGaFZCVdGQUIYByODTSUW3ta7sRx8QEC1b6N-OT_AMAXFW0PeSOTAjgcGYJd5-ezuilNQPK7C4CCzxHDfT0YF0FwEoM9U7WHubGa4N4feY58kYUkYoyw2BXY_Evb2oHAhV8GsaTDacEonPGDehtV4-eNmNbxaoVKWn_nWNPAX7TqPdlWFV68v8lmLfbC4mDMGml58HMSkBwyL2JlMJXSdsx2GXhSYl_qEurHqmC-dg_0G1Cb_zVpJeexaeEEvqpfnxLGGpwT2_ZH_86tdA-M2t-nyGDOhMSBRxPoR_mWdtLAGFZ3InXnJV2UTdz2FLseu85ssz3EzrdCdxxSiwHZT10xbb2FdRkQmJHFd36gSeWAC6NRGb0t2QnZ9amlTZDDNBCmxyuTMCpqVbj8XboiA6AHK1rRMqtF6S-usPKecUZOCpibv6EVZwNya97I60a9WJjrEzOAOzmA6Uv9QObQoA48RaJyz5cP57Hy929cPaOzjuerfK9gwkP0sWd6upuFnHaCLxOwZMrPf-QB5mT1BglRNQ4YWtgDMYXO2QLZIS6Rcmvwca-fRRHhb9hflR2cYFK5736rjTsvKsL2n0d17DEkMMpdjWTCLL-E55pFtCMhuEt2tNHiDNuyPKVLjzh2zpRBjH_0pvlDwjNQ3pR5FYkx7dmzE_4Ye_CrD5a2Ah33KF1SoMcOkglPcfI-pP8UG_FBjEwcYSTac35z9GdlIFQOXRd2TfThz2udNg-yCokPhbUUyTpX7oRDHZQmdE2akYeErI4dvR0yVdl3lFPXxYy2znT__VIlUoRWEN65Vv5aQ13R_ALMoKE1krDtMMvK9lY06xkZQpxwOxvo0z_yltOto-1Cr6OJsGraqDeC21L4kw5ulJVhu1erkc58QiWy_23Lyy5whlUpVoP8krCDGeSk6GWh6qegASK4doF7EA_KFXSgrte-KF-TlpYVJzysQvkE5j521Rba85Hh6OXCXep7v-nLeTCRfF_RnbylpeTeAPcm44rsPY1Eae4efoGI4MB2Fc5Or6ZNIKpYcLo-zw-2fVUhVwwNRHWTKh4cj5kuJknozf0FXu1-coqNlVJ4tCKAaZ6UG8qtE1KZWN4a7lXuqcwS3VenfDGSbbfr5k9Sr85D7EKHuTJqIjko3Pz-m5WQ5cZSrgb9DLqODib7PxhBBUnDzP3n4nNAstH4W8aM88b7x60MBvo6wogULczk3YkrBd97KaRPqwcx8XWdT6iyTncFSm6dvlpq6G7LqsSUIi6nlOO2hzkeEvAERa5FciDgkQsctHp2E4jx0-z8AeTTJkPSm8gaOaeJ3nd28vWEFR34HbiVpdn3hJueDLeDlZaijUeCp5IOPLuHKrgoNSOYuTIhk5fakxNt15eckDF2MyQrlLHHkuvLhvPp0ROvmwaxztsOelhQBRwL_ePMsSXRHaF5rRGgdRMIMv7Dl34BPTwKeE1iK90sfrD0HHMsgLjhN6Zr71DTKQqfD0w4ngXmM6VEJkUwyFzGhMwRJkUd2KZ2fA-Eh4tVeT8ZgxHF5z5XfUQ5jNv2lVCNNdv6NVitvc8mNRlp4y5CA2OUWHOfcA_i77-4qSWJ9cvpx9A2SV4YQdfpzIew6i7HEOv6VlMsE1eTHwCDInkQLcXlzwFHqJas2FonkcYugvawNfhNr1_ALyM9-obBBbyPuSIQjidrqHuP9G-lszidlyaxaX7LFRHOxl5q8tnZngS0yiUxoG8byh-mRjxYdSVhOWmh8P8wl7c9ctWCUTswJGYFUNSwNHyA-_m5Rk8UKB8a4NK7JPvsB5g57HR6ve5iiXQg4NMJDXtzObZFkNqNcsmaYnk0DIfqV4-xmFu6GvJ6cXtejEBYdMjoW_V8emgRU9INb-Ey9XvbX-G_)
+
+***
+## Decisiones Arquitectónicas
+
+### **1. Arquitectura por Capas**
+- **Presentación**: Aplicaciones cliente (Web React 18 + Móvil React Native 0.72)
+- **API Gateway**: AWS API Gateway como punto de entrada único
+- **Lógica de Negocio**: 5 microservicios organizados por dominios DDD
+- **Infraestructura**: Servicios AWS Multi-AZ con persistencia PostgreSQL
+
+### **2. Estrategia Multi-AZ Serverless**
+- **Despliegue**: AWS ECS Fargate en 2 Zonas de Disponibilidad (us-east-1a/1b)
+- **Base de Datos**: AWS RDS PostgreSQL Multi-AZ con failover automático
+- **Cache**: ElastiCache Redis Cluster Multi-AZ
+- **Mensajería**: AWS SQS/SNS distribuido entre AZs
+
+### **3. Patrones de Comunicación**
+- **HTTP/REST**: Protocolo principal cliente-servidor con JSON
+- **gRPC**: Comunicación interna de alto rendimiento con Protocol Buffers
+- **Event-Driven**: SQS/SNS para arquitectura dirigida por eventos
+- **WebSockets**: Comunicación tiempo real para actualizaciones de inventario
+
+### **4. Estrategias de Resiliencia**
+- **SAGA Pattern**: Transacciones distribuidas con compensación automática
+- **Circuit Breaker**: Tolerancia a fallos en APIs externas (Google Maps, DIAN/SUNAT)
+- **Connection Pooling**: PgBouncer para optimización de recursos de BD
+- **Cache Distribuido**: Redis Cache-Aside + Write-Through para latencia <1s
+
+### **5. Observabilidad Cross-Cutting**
+- **Monitoreo**: AWS CloudWatch para métricas de infraestructura
+- **Trazado**: AWS X-Ray para análisis distribuido de latencia
+- **Logs**: CloudWatch Logs para agregación centralizada
+- **Health Checks**: ALB + ECS para monitoreo de salud
+
+## Cumplimiento de ASRs por Vista
+
+| ASR | Componentes | Nodos | Conectores | Implementación |
+|-----|-------------|-------|------------|----------------|
+| **ASR-001** (Disponibilidad ≥99.95%) | SAGA + Event Bus | Multi-AZ + Auto-failover | Message Queues + Circuit Breaker | Redundancia + Compensación |
+| **ASR-002** (Latencia <1s/<3s) | Cache Redis + API Gateway | ElastiCache Cluster | gRPC + HTTP/2 + Cache | Protocolos optimizados |
+| **ASR-003** (Escalabilidad 100→400) | Microservicios DDD | ECS Fargate Auto-scaling | Connection Pool + Load Balance | Escalabilidad horizontal |
+| **ASR-004** (Seguridad MFA) | OAuth 2.0 + JWT | TLS 1.3 + VPC + WAF | HTTPS + Token validation | Seguridad end-to-end |
+| **ASR-005** (Integración Externa) | Circuit Breaker | External API nodes | Circuit Breaker + Retry | Tolerancia a fallos |
+| **ASR-006** (Confidencialidad) | Event Sourcing | RDS Encryption + Security Groups | TLS + Audit logs | Encriptación + Auditabilidad |
+
+## Stack Tecnológico 
+
+### **Frontend**
+- **Web**: React 18 + TypeScript + i18next (4 países)
+- **Móvil**: React Native 0.72 + Expo + AsyncStorage offline-first
+
+### **Backend**
+- **API**: FastAPI + SQLAlchemy + Pydantic + Uvicorn
+- **Base de Datos**: PostgreSQL 15 + PgBouncer connection pool
+- **Cache**: Redis 7.x en modo cluster
+- **Mensajería**: AWS SQS + SNS para eventos
+
+### **Cloud Infrastructure**
+- **Compute**: AWS ECS Fargate serverless containers
+- **Database**: AWS RDS PostgreSQL Multi-AZ
+- **Cache**: AWS ElastiCache Redis Multi-AZ
+- **API Gateway**: AWS API Gateway v2 con rate limiting
+- **Load Balancer**: AWS Application Load Balancer
+- **Storage**: AWS S3 para documentos y assets
+
+### **Observabilidad**
+- **Métricas**: AWS CloudWatch + custom metrics
+- **Logs**: CloudWatch Logs centralizados
+- **Testing**: pytest + httpx + Jest + Cypress + OWASP ZAP
+
+## Convenciones Visuales de los diagramas
+
+### **Códigos de Color por Responsabilidad**
+| Color | Responsabilidad | Ejemplos |
+|-------|-----------------|----------|
+| **Azul Claro** | Cliente/Interfaces | Aplicaciones, HTTP/REST, Regiones |
+| **Verde Claro** | Lógica de Negocio | Microservicios, gRPC, Zonas AZ |
+| **Naranja** | Gateway/Routing | API Gateway, Message Queues, Compute |
+| **Amarillo** | Servicios AWS | Servicios gestionados, Cache |
+| **Cian Claro** | Persistencia | Bases de datos, Database pools |
+| **Rosa** | Mensajería/Eventos | Event streams, Messaging nodes |
+| **Trigo** | Servicios Externos | APIs externas, External connectors |
+| **Lavanda** | Tiempo Real | WebSockets, Client devices |
+
+### **Estereotipos UML Estándar**
+- **Componentes**: `<<client-app>>`, `<<microservice>>`, `<<api-gateway>>`, `<<aws-service>>`
+- **Nodos**: `<<region>>`, `<<availability-zone>>`, `<<compute-node>>`, `<<database-node>>`
+- **Conectores**: `<<http_rest>>`, `<<grpc_streaming>>`, `<<message_queue>>`, `<<websocket>>`
+- **Artefactos**: `<<container>>`, `<<database>>`, `<<queue>>`
+
+### **Patrones de Conexión**
+- **Líneas sólidas**: Comunicación síncrona principal
+- **Líneas con estereotipos**: Patrones específicos (circuit-breaker, saga-pattern, etc.)
+- **Agrupación together**: Elementos relacionados lógicamente
+- **Separadores hidden**: Control de layout sin conectores visibles
+
+***
+
 ### **1.3. Se incluye la vista de información con los modelos de datos, flujos de control, estructuras de datos y estrategia de replicación (10 puntos)**
 - **Modelo de Datos**: [Descripción del modelo]
 - **Modelo de Flujos de Control**: [Descripción del modelo]
