@@ -1,10 +1,8 @@
 # Semana 5 - Arquitectura Refinada y Experimentos Finales
 
-## **1. Documento de arquitectura refinado y detallado (40 puntos)**
+## **1. Documento de arquitectura refinado y detallado **
 
-## **1. Hoja de trabajo con avance de los modelos de arquitectura, patrones detallados y experimento (70 puntos)**
-
-### **1.1. Se incluyen los modelos de arquitectura (vista funcional, de despliegue y de información con sus respectivos modelos) (20 puntos)**
+### **1.1. Se incluye la vista funcional con los modelos de componentes, flujo de control y conectores con responsabilidades definidas (10 puntos)**
 
 #### **Vista Funcional**
 >- **Modelo de Casos de Uso**: 
@@ -134,7 +132,7 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 
 ***
 
-#### **Vista de Despliegue**
+### **1.2. Se incluye la vista de despliegue con los modelos de componentes y asignación de componentes y conectores a nodos de ejecución (10 puntos)**
 - **Modelo de Nodos**: [Descripción del modelo]
 
 ***
@@ -230,7 +228,7 @@ El diagrama muestra únicamente los flujos críticos:
 
 - **Modelo de Conectores**: [Descripción del modelo]
 
-#### **Vista de Información**
+### **1.3. Se incluye la vista de información con los modelos de datos, flujos de control, estructuras de datos y estrategia de replicación (10 puntos)**
 - **Modelo de Datos**: [Descripción del modelo]
 - **Modelo de Flujos de Control**: [Descripción del modelo]
 - **Estructuras de Datos**: [Descripción del modelo]
