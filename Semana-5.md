@@ -1,6 +1,6 @@
 # Semana 5 - Arquitectura Refinada y Experimentos Finales
 
-## **1. Documento de arquitectura refinado y detallado **
+## 1. Documento de arquitectura refinado y detallado 
 
 ### **1.1. Se incluye la vista funcional con los modelos de componentes, flujo de control y conectores con responsabilidades definidas (10 puntos)**
 
