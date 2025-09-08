@@ -12,7 +12,7 @@
 
 ```mermaid
 graph TD
-    A[<<mobile app>><br/>React Native<br/>Cliente Institucional] --> B[<<gateway>><br/>API Gateway<br/>Kong/Nginx]
+    A[<<mobile app>><br/>React Native<br/>Cliente Institucional] --> B[<<gateway>><br/>API Gateway<br/>Nginx]
     
     B --> C[<<service>><br/>User Management<br/>Service]
     B --> D[<<service>><br/>Tax Validation<br/>Service]
@@ -26,6 +26,7 @@ graph TD
     C -->|validate role| D
     D -->|audit events| E
     A -->|local storage| J[<<storage>><br/>AsyncStorage<br/>Session & Cache]
+    A -->|mostrar confirmación| L[<<ui>><br/>Confirmación en pantalla]
     
     K[<<external>><br/>Lista Blanca<br/>NIT Precargada] --> D
 ```
@@ -109,6 +110,8 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Despliegue"
 
 **Persistencia distribuida**: Separación física de bases de datos permite optimización específica por tipo de datos (usuarios, validaciones tributarias, auditoría) y escalamiento independiente.
 
+**Confirmación en-app**: La notificación de registro exitoso se muestra como mensaje en la UI móvil, eliminando dependencia de servicios de email externos y reduciendo la latencia de notificación.
+
 ---
 
 # Vista de Información
@@ -136,6 +139,7 @@ graph TD
     C -->|success + user_id + token| B
     B -->|registration response| A
     A -->|store token + user| J[AsyncStorage]
+    A -->|mostrar confirmación| L[<<ui>><br/>Confirmación en pantalla]
     
     K[Lista Blanca<br/>NIT Precargada] -->|batch load| E
     
@@ -166,6 +170,8 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Información"
 **Auditoría de eventos críticos**: Registro de intentos de registro (exitosos y fallidos) en Audit Service proporciona trazabilidad requerida para cumplimiento de seguridad.
 
 **Lista blanca precargada**: Datos de NIT válidos se cargan en startup del Tax Validation Service, eliminando dependencias externas durante validación en tiempo real.
+
+**Confirmación en la app**: Tras recibir la respuesta de registro, la app muestra un mensaje de confirmación en pantalla para notificar al usuario de forma inmediata.
 
 ---
 
@@ -242,3 +248,23 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 4. **Seguridad**: Validación de lista blanca funciona 100% efectivamente
 5. **Aprendizaje**: Equipo puede desarrollar funcionalidad adicional en React Native post-experimento
 6. **Confirmación**: Usuario recibe confirmación desde la app inmediatamente después del registro exitoso
+
+---
+
+## Tabla de Códigos de Respuesta API REST (Registro de Clientes)
+
+| Servicio | Endpoint | Método | Código | Significado | Manejo en App |
+| --- | --- | --- | --- | --- | --- |
+| User Management | POST /auth/register | POST | 200 OK | Registro exitoso | Mostrar confirmación en pantalla y navegar a inicio |
+| User Management | POST /auth/register | POST | 400 Bad Request | Datos inválidos/incompletos | Resaltar campos con error y pedir corrección |
+| User Management | POST /auth/register | POST | 401 Unauthorized | Credenciales/token inválido | Solicitar autenticación o reintentar inicio de sesión |
+| User Management | POST /auth/register | POST | 409 Conflict | Institución ya registrada | Mostrar mensaje y ofrecer recuperación de credenciales |
+| User Management | POST /auth/register | POST | 422 Unprocessable Entity | Validaciones de negocio fallidas | Mostrar mensajes específicos por campo |
+| API Gateway | N/A (cualquier) | N/A | 429 Too Many Requests | Límite de peticiones excedido | Informar al usuario y reintentar con backoff |
+| API Gateway | N/A (proxy) | N/A | 502/503/504 | Error/Timeout de servicio | Mostrar error temporal y reintentar |
+| Tax Validation | GET /validate/nit?value= | GET | 200 OK | Validación exitosa (true/false) | Continuar si válido; si false, mostrar error NIT |
+| Tax Validation | GET /validate/nit?value= | GET | 404 Not Found | NIT no está en lista blanca | Mostrar mensaje “NIT no autorizado” |
+| Audit | POST /audit/register | POST | 200 OK | Evento auditado | Sin acción para el usuario |
+| Audit | POST /audit/register | POST | 5xx | Error al auditar | No bloquear UI; log interno y reintento asíncrono |
+
+Nota: La app debe mapear los códigos a mensajes de usuario consistentes y registrar métricas (p50/p95/p99) de latencia por endpoint para monitoreo.
