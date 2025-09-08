@@ -178,7 +178,7 @@ Validar la implementación de un sistema de registro de clientes institucionales
 ### Audit Service
 - **Logging**: Registro de eventos <100ms
 - **Trazabilidad**: Correlación de eventos por session_id
-- **Retención**: Datos auditables por 7 años
+- **Retención**: Datos auditables.
 - **Reportes**: Generación de reportes de seguridad
 
 <!-- ## Estrategia de rollback
