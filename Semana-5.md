@@ -392,20 +392,51 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ### **1.4. Se incluyen los patrones de diseño detallado refinado de la semana anterior el razonamiento para la selección de dichos patrones y su relación con los ASRs del proyecto (10 puntos)**
 
-#### **Patrón [Nombre del Patrón]**
-- **Razonamiento Refinado**: [Explicación del razonamiento refinado]
-- **Relación con ASRs**: [Relación con los ASRs del proyecto]
-- **Implementación Refinada**: [Descripción de la implementación refinada]
+### Patrón: Microservicios con API Gateway
+- **Razonamiento:** Permite independencia de cada módulo (Inventario, Órdenes, Ruteo, etc.), escalabilidad y resiliencia. El API Gateway centraliza seguridad y enrutamiento.  
+- **Relación con ASRs:**
+  - Escalabilidad → despliegue independiente de cada servicio.  
+  - Seguridad → autenticación/autorización centralizadas.  
+  - Disponibilidad → resiliencia por aislamiento de fallas.  
+- **Implementación:** API Gateway que expone endpoints hacia servicios en EKS, con balanceo de carga y políticas de seguridad perimetral. 
 
-#### **Patrón [Nombre del Patrón]**
-- **Razonamiento Refinado**: [Explicación del razonamiento refinado]
-- **Relación con ASRs**: [Relación con los ASRs del proyecto]
-- **Implementación Refinada**: [Descripción de la implementación refinada]
+### Patrón: Backend for Frontend
+- **Razonamiento:** Debido a que tenemos múltiples clientes diferentes tanto mobile como web, se usa el Gateway como transformador para cada uno de los clientes.  
+- **Relación con ASRs:**
+  - Disponibilidad → permite que un servicio aparte se encarge de orquestar y disponibilizar la data para los servicios cliente.  
+- **Implementación:** Usando el mismo API Gateway se implementa la lógica para organizar la data para los clientes agnóstico a cada servicio.  
 
-#### **Patrón [Nombre del Patrón]**
-- **Razonamiento Refinado**: [Explicación del razonamiento refinado]
-- **Relación con ASRs**: [Relación con los ASRs del proyecto]
-- **Implementación Refinada**: [Descripción de la implementación refinada]
+### Patrón: Event-Driven Architecture (EDA) / Event Bus
+- **Razonamiento:** Los servicios publican y consumen eventos (p. ej. `OrdenConfirmada`, `InventarioReservado`), lo que reduce acoplamiento y facilita consistencia eventual.  
+- **Relación con ASRs:**
+  - Consistencia eventual en operaciones distribuidas.  
+  - Escalabilidad en escenarios de alto volumen de órdenes.  
+- **Implementación:** Kafka / SNS-SQS como bus de eventos, con patrón Outbox para confiabilidad en la publicación.  
+
+
+### Patrón: CQS (Command Query Separation)
+- **Razonamiento:** Separar comandos.  
+- **Relación con ASRs:**
+  - Seguridad → separación de operaciones a nivel más atómica para garantizar la integridad y el determinismo de las operaciones.  
+- **Implementación:** Separación a nivel de 
+
+
+### Patrón: Saga Pattern (Orquestación de transacciones distribuidas)
+- **Razonamiento:** Los procesos como *crear pedido → reservar inventario → planificar ruta → notificar cliente* involucran múltiples servicios; las sagas aseguran compensación en caso de fallos.  
+- **Relación con ASRs:**
+  - Resiliencia ante fallas parciales.  
+  - Consistencia distribuida.  
+- **Implementación:** Orquestación con un coordinador de saga (p. ej. Temporal.io o implementación custom en el bus de eventos).  
+
+
+### Patrón: Circuit Breaker
+- **Razonamiento:** Protege al sistema cuando fallan servicios externos (ej. pasarelas de pago o servicios de mapas).  
+- **Relación con ASRs:**
+  - Disponibilidad y tolerancia a fallos.  
+  - Evita cascadas de errores.  
+- **Implementación:** Configuración en los microservicios vía librerías de resiliencia (p. ej. Resilience4j en Node/Java, AWS SDK retries).  
+
+---
 
 ## **2. Diseño final de los experimentos que permitan validar o refutar las hipótesis de diseño (30 puntos)**
 
