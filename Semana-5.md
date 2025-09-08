@@ -410,7 +410,7 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ## **2. Diseño final de los experimentos que permitan validar o refutar las hipótesis de diseño (30 puntos)**
 
 ### **2.1. Experimento 1: Validación de Diseño para Carga Masiva de Productos Médicos (Refinado)**
-(https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/ExperimentoCargaMasivaProductos)[Experimento Carga masiva]
+- [Experimento Carga Masiva de Productos Médicos](ExperimentoCargaMasivaProductos)
 
 ### **2.2. Experimento 2: [Nombre del experimento] (Refinado)**
 - **Propósito**: [Descripción del propósito]
