@@ -228,6 +228,7 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 - **Latencia objetivo**: <1 segundo para registro completo con validación de NIT.
 - **Concurrencia objetivo**: 10 registros simultáneos sin degradación de performance.
 - **Usabilidad objetivo**: Formulario completable en <30 segundos por usuario promedio.
+- **Confirmación objetivo**: Pantalla de confirmación mostrada <1 segundo después de registro exitoso.
 - **Seguridad objetivo**: 100% de registros con NIT inválido rechazados.
 - **Disponibilidad objetivo**: 99% de solicitudes exitosas durante pruebas.
 
@@ -240,3 +241,4 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 3. **Usabilidad**: Interfaz intuitiva validada por usuarios no técnicos
 4. **Seguridad**: Validación de lista blanca funciona 100% efectivamente
 5. **Aprendizaje**: Equipo puede desarrollar funcionalidad adicional en React Native post-experimento
+6. **Confirmación**: Usuario recibe confirmación desde la app inmediatamente después del registro exitoso
