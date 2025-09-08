@@ -183,7 +183,7 @@ HU-WEB-004: Carga de Productos Masiva (OBLIGATORIA)
 
 * ****Disponibilidad****: porque se tiene servicios administrados multi‑AZ, Sagas con retries/backoff y DLQ, idempotencia (archivo/fila), desacople por eventos.
 
-* **Escalabilidad**: por el autoescalado (Lambda, Step Functions Map), S3 elástico, Aurora Serverless v2 (ACUs).
+* **Escalabilidad**: la aplicación garantiza que la carga masiva de catálogos no se detenga ni se degrade aunque aumente el volumen de productos o usuarios concurrentes. Esto se logra gracias al autoescalado en el procesamiento de archivos, la elasticidad en el almacenamiento y la capacidad de la base de datos para ajustarse a la demanda, manteniendo siempre tiempos de respuesta estables para el usuario..
 
 * **Latencia**: porque COPY→staging + UPSERT paginado reducen I/O y Locks; para lectura se habilita CQRS/índices y opcional OpenSearch.
 
