@@ -454,10 +454,8 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ## **3. Refinamiento estrategia de pruebas (10 puntos)**
 
 ### **3.1. Documento de estrategia de pruebas refinado**
-- **Pruebas de Carga con [Patrón]**: [Descripción de las pruebas]
-- **Pruebas de Consistencia**: [Descripción de las pruebas]
-- **Pruebas de Trazabilidad**: [Descripción de las pruebas]
-- **Pruebas de Recuperación**: [Descripción de las pruebas]
+
+[Estrategia de pruebas S5.pdf](https://github.com/user-attachments/files/22199940/Estrategia.de.pruebas.S5.pdf)
 
 ## **4. Plan de trabajo y tablero (10 puntos)**
 [Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)<br>
