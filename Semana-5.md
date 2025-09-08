@@ -429,16 +429,7 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 - **Pruebas de Recuperación**: [Descripción de las pruebas]
 
 ## **4. Plan de trabajo y tablero (10 puntos)**
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
+[Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)<br>
+[Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
-## **5. Showcase (10 puntos)**
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
-- [ ] [Evidencia del showcase]
+
