@@ -443,12 +443,9 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ### **2.1. Experimento 1: Validación de Diseño para Carga Masiva de Productos Médicos (Refinado)**
 - [Experimento Carga Masiva de Productos Médicos](ExperimentoCargaMasivaProductos)
 
-### **2.2. Experimento 2: [Nombre del experimento] (Refinado)**
-- **Propósito**: [Descripción del propósito]
-- **Respuesta Esperada**: [Descripción de la respuesta esperada]
-- **Interpretación de Resultados**: [Descripción de la interpretación]
-- **Tecnologías**: [Lista de tecnologías]
-- **Esfuerzo Asociado**: [Descripción del esfuerzo]
+#### **2.2. Experimento 2: Experimento de Registro de Clientes Institucionales desde APP Móvil con Validación de Lista Blanca**
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
+- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
 
 
 ## **3. Refinamiento estrategia de pruebas (10 puntos)**
