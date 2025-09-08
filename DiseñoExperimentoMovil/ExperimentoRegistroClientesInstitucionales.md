@@ -10,11 +10,21 @@ Validar la implementación de un sistema de registro de clientes institucionales
 
 ## Resultados esperados
 
-- **Técnico**: Demostrar que React Native puede cumplir los requisitos de latencia (<1 segundo) para registro y validación requeridas.
-- **Funcional**: Implementar un flujo de registro que valide automáticamente contra lista blanca y asigne rol de cliente institucional.
-- **Arquitectónico**: Validar que la integración con microservicios backend funciona eficientemente desde React Native.
+### Resultados Técnicos
+- **Latencia**: Demostrar que React Native puede cumplir los requisitos de latencia (<1 segundo) para registro y validación requeridas.
+- **Funcionalidad**: Implementar un flujo de registro que valide automáticamente contra lista blanca y asigne rol de cliente institucional.
+- **Arquitectura**: Validar que la integración con microservicios backend funciona eficientemente desde React Native.
+
+### Resultados de Negocio (basados en HU-MOV-007)
+- **Registro exitoso**: 100% de representantes de instituciones médicas pueden completar el formulario de registro y recibir confirmación desde la app.
+- **Validación de datos**: 100% de NIT/RUC inválidos son rechazados con mensajes de error específicos.
+- **Prevención de duplicados**: 100% de clientes instituciones ya registradas son detectadas y se ofrece recuperación de credenciales.
+- **Acceso a servicios**: 100% de usuarios registrados exitosamente pueden acceder a servicios de autogestión.
+
+### Resultados de Calidad
 - **Usabilidad**: Confirmar que la interfaz es intuitiva para usuarios de instituciones de salud sin capacitación técnica.
 - **Seguridad**: Implementar autenticación segura y control de acceso basado en roles.
+- **Disponibilidad**: 99% de disponibilidad durante pruebas de registro.
 
 ## Recursos requeridos
 
@@ -23,6 +33,7 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - Visual Studio Code con extensiones React Native
 - Node.js 18+, npm/yarn
 - Android Studio (emuladores Android)
+- Uso de Expo Go (App para probar las aplicaciones en React Native)
 - Xcode (simuladores iOS - opcional)
 
 **Backend y Servicios:**
@@ -63,6 +74,177 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - Seguridad en transmisión y almacenamiento de datos tributarios
 - Usabilidad del formulario de registro para usuarios no técnicos
 
+## Interpretación de resultados
+
+### Criterios de Éxito (Experimento Exitoso)
+- **Latencia**: Registro completo en <1 segundo en 95% de casos
+- **Funcionalidad**: 100% de criterios de aceptación de HU-MOV-007 cumplidos
+- **Usabilidad**: Formulario completable en <30 segundos por usuario promedio
+- **Seguridad**: 100% de validaciones de NIT correctas, 0% falsos positivos
+- **Disponibilidad**: 99% de solicitudes exitosas durante pruebas
+- **Aprendizaje**: Equipo puede desarrollar funcionalidad adicional en React Native
+
+### Criterios de Ajuste Parcial (Requiere Optimización)
+- **Latencia**: Registro en 1-2 segundos → optimizar caché Redis, reducir payloads
+- **Funcionalidad**: 80-95% criterios cumplidos → ajustar validaciones, mejorar UX
+- **Usabilidad**: Formulario en 30-60 segundos → simplificar campos, mejorar feedback
+- **Seguridad**: 95-99% validaciones correctas → refinar lista blanca, mejorar algoritmos
+- **Disponibilidad**: 95-99% solicitudes exitosas → ajustar timeouts, mejorar error handling
+
+### Criterios de Fallo (Replantear Arquitectura)
+- **Latencia**: Registro >2 segundos → React Native no viable, considerar web móvil
+- **Funcionalidad**: <80% criterios cumplidos → arquitectura inadecuada para dominio
+- **Usabilidad**: Formulario >60 segundos → interfaz inutilizable para usuarios objetivo
+- **Seguridad**: <95% validaciones correctas → riesgo inaceptable para sector salud
+- **Disponibilidad**: <95% solicitudes exitosas → arquitectura no confiable
+
+## Métricas de validación específicas
+
+### Métricas Técnicas
+- **Latencia de registro**: <1 segundo (p95)
+- **Latencia de validación NIT**: <200ms (p95)
+- **Concurrencia**: 10 usuarios simultáneos sin degradación
+<!-- - **Throughput**: 100 registros/hora sostenido
+- **Disponibilidad**: 99% durante pruebas (8 horas continuas) -->
+
+### Métricas de Negocio (HU-MOV-007)
+- **Tasa de registro exitoso**: 100% con datos válidos y confirmación desde la app
+- **Tasa de rechazo NIT inválido**: 100% con mensaje específico
+- **Tasa de detección duplicados**: 100% con opción recuperación
+- **Tiempo completar formulario**: <30 segundos (usuario promedio)
+- **Tasa de abandono formulario**: <5%
+- **Tiempo mostrar confirmación**: <1s después de registro exitoso
+
+### Métricas de Calidad
+- **Cobertura de pruebas**: >80%
+- **Tiempo de respuesta UI**: <100ms para interacciones
+- **Tasa de errores de red**: <1%
+- **Satisfacción de usuario**: >4/5 en pruebas de usabilidad
+
+## Plan de pruebas detallado
+
+### Pruebas Unitarias (16 horas)
+- **React Native Components**: Formulario, validaciones, navegación
+- **Microservicios**: User Management, Tax Validation, Audit Service
+- **APIs**: Endpoints de registro, validación, autenticación
+- **Base de datos**: Queries, transacciones, constraints
+
+### Pruebas de Integración (8 horas)
+- **Flujo completo**: App móvil → API Gateway → Microservicios → BD
+- **Validación NIT**: Lista blanca → Cache → Respuesta
+- **Autenticación**: JWT → Refresh tokens → Sesiones
+- **Auditoría**: Logging → Trazabilidad → Reportes
+
+### Pruebas de Usabilidad (4 horas)
+- **Dispositivos reales**: Android (3 modelos) + iOS (2 modelos)
+- **Escenarios de usuario**: Registro exitoso con confirmación desde la app, error NIT, duplicado
+- **Métricas UX**: Tiempo completar, errores usuario, satisfacción, tiempo mostrar confirmación
+- **Accesibilidad**: Lectores de pantalla, contraste, navegación
+
+### Pruebas de Performance (4 horas)
+- **Carga**: 10 usuarios simultáneos registrándose
+- **Estrés**: 50 usuarios concurrentes
+- **Latencia**: Medición end-to-end con herramientas
+- **Memoria**: Uso de recursos en dispositivos móviles
+
+## Criterios de aceptación por funcionalidad
+
+### Mobile App (React Native)
+- **Formulario de registro**: Renderizado en <500ms, validación en tiempo real
+- **Navegación**: Transiciones fluidas <200ms entre pantallas
+- **Persistencia local**: AsyncStorage funcional para tokens y caché
+- **Manejo de errores**: Mensajes claros y específicos para cada tipo de error
+- **Confirmación de registro**: Pantalla de confirmación mostrada <500ms después de registro exitoso
+- **Offline handling**: Funcionalidad básica sin conectividad
+
+### User Management Service
+- **Creación de usuario**: <500ms para registro completo
+- **Validación de roles**: Asignación automática de rol "cliente institucional"
+- **Gestión de sesiones**: JWT tokens con refresh automático
+- **Prevención duplicados**: Detección 100% de instituciones ya registradas
+
+### Tax Validation Service
+- **Validación NIT**: Respuesta <200ms desde caché, <500ms desde BD
+- **Lista blanca**: Carga inicial <2 segundos, actualizaciones incrementales
+- **Cache Redis**: Hit rate >90% para validaciones recientes
+- **Auditoría**: Logging de todas las validaciones (exitosas y fallidas)
+
+### API Gateway
+- **Rate limiting**: 100 requests/minuto por IP
+- **Autenticación**: Validación JWT <100ms
+- **Routing**: Latencia adicional <50ms por request
+- **CORS**: Configuración correcta para React Native
+
+### Audit Service
+- **Logging**: Registro de eventos <100ms
+- **Trazabilidad**: Correlación de eventos por session_id
+- **Retención**: Datos auditables por 7 años
+- **Reportes**: Generación de reportes de seguridad
+
+<!-- ## Estrategia de rollback
+
+### Rollback Automático
+- **Trigger**: Error rate >5% durante 5 minutos consecutivos
+- **Acción**: Desactivar endpoint de registro móvil automáticamente
+- **Notificación**: Alertas inmediatas al equipo de desarrollo
+- **Fallback**: Redirección a versión web de registro
+
+### Rollback Manual
+- **Trigger**: Decisiones de negocio o problemas de seguridad
+- **Procedimiento**: 
+  1. Desactivar feature flag de registro móvil
+  2. Notificar usuarios vía push notification
+  3. Migrar datos pendientes a sistema web
+  4. Comunicar a stakeholders
+
+### Plan de Contingencia
+- **Versión web**: Mantener funcionalidad de registro web como backup
+- **Migración de datos**: Scripts para transferir registros móviles a web
+- **Comunicación**: Plan de comunicación a usuarios afectados
+- **Recuperación**: Procedimiento para reactivar móvil post-corrección -->
+
+## Monitoreo y alertas
+
+### Métricas de Monitoreo
+- **Latencia**: p50, p95, p99 de registro completo
+- **Throughput**: Registros por minuto, requests por segundo
+- **Errores**: Rate de errores por endpoint, tipos de error
+- **Disponibilidad**: Uptime de microservicios, conectividad móvil
+- **Recursos**: CPU, memoria, conexiones BD por servicio
+
+### Alertas Críticas
+- **Latencia alta**: p95 >1 segundo por 5 minutos
+- **Error rate**: >5% de requests fallidos por 5 minutos
+- **Disponibilidad**: Servicio down por >2 minutos
+- **Cache miss**: Redis hit rate <80% por 10 minutos
+- **BD connections**: Pool de conexiones >90% por 5 minutos
+
+### Dashboards
+- **Operacional**: Latencia, throughput, errores en tiempo real
+- **Negocio**: Registros exitosos, abandono de formularios, satisfacción
+- **Técnico**: Recursos de infraestructura, logs de aplicación
+- **Móvil**: Performance de app, crashes, uso de memoria
+
+## Documentación de APIs
+
+### OpenAPI/Swagger
+- **User Management API**: Endpoints de registro, autenticación, gestión de usuarios
+- **Tax Validation API**: Validación NIT, consulta lista blanca, auditoría
+- **Audit API**: Logging de eventos, reportes de seguridad
+<!-- - **Mobile API**: Endpoints específicos para React Native -->
+
+### Contratos de API
+- **Request/Response schemas**: Estructura de datos para cada endpoint
+- **Códigos de error**: Mapeo de errores HTTP a mensajes de usuario
+- **Autenticación**: Flujo JWT, refresh tokens, manejo de sesiones
+- **Rate limiting**: Límites por endpoint, headers de respuesta
+
+### Especificaciones Técnicas
+- **Endpoints móviles**: URLs, métodos HTTP, parámetros
+- **Validaciones**: Reglas de negocio, formatos de datos
+- **Seguridad**: Headers requeridos, certificados, CORS
+- **Versionado**: Estrategia de versionado de APIs
+
 ## Esfuerzo estimado
 
 **Total**: 32 horas hombre (8 horas por integrante)
@@ -88,7 +270,12 @@ React Native con Expo puede implementar efectivamente un sistema de registro de 
 
 # Historia de arquitectura asociada
 
-**HU-MOBILE-003**: Como cliente institucional que se registra por primera vez, quiero que el sistema valide automáticamente mi número de identificación tributaria contra una lista blanca precargada y me asigne el rol de cliente institucional, para poder acceder a las funcionalidades de creación de pedidos sin intervención manual.
+**HU-MOV-007**: Como Cliente Institucional quiero registrarme en la aplicación móvil para acceder a los servicios de autogestión y realizar pedidos.
+
+**Criterios de Aceptación del Experimento**:
+- **Registro exitoso**: Formulario completo con información válida → cuenta creada + confirmación desde la app + acceso a servicios
+- **Validación de datos**: NIT/RUC inválido → mensaje error específico + formulario no se envía + solicitud corrección
+- **Verificación duplicados**: Institución ya registrada → mensaje "Institución ya registrada" + opción recuperar credenciales + contacto administrador
 
 # Nivel de incertidumbre
 
@@ -168,7 +355,7 @@ React Native con Expo puede implementar efectivamente un sistema de registro de 
 | **Lenguajes de programación** - JavaScript/TypeScript, Python | JavaScript para React Native (requerido), Python para microservicios (equipo familiarizado) |
 | **Plataforma de despliegue** - Docker + Local/AWS | Contenedores para microservicios, desarrollo local inicial |
 | **Bases de datos** - PostgreSQL, Redis | PostgreSQL para datos persistentes ACID, Redis para caché de latencia |
-| **Herramientas de análisis** - React Native Flipper, FastAPI Profiler | Debugging y análisis de performance específicos para el stack |
+| **Herramientas de análisis** - React Native Flipper (prueba), FastAPI Profiler | Debugging y análisis de performance específicos para el stack |
 | **Librerías** - Expo SDK, React Navigation, Axios, SQLAlchemy | Expo acelera desarrollo móvil, otras son estándar para stack elegido |
 | **Frameworks de desarrollo** - React Native + Expo, FastAPI | React Native objetivo del experimento, FastAPI para APIs rápidas |
 

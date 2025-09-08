@@ -422,7 +422,7 @@ Feature: Registro de Cliente Institucional
     And proporciono información válida de la institución
     And confirmo el registro
     Then mi cuenta se crea exitosamente
-    And recibo confirmación por email
+    And recibo confirmación desde la app
     And puedo acceder a la aplicación
 
   Scenario: Validación de datos institucionales
