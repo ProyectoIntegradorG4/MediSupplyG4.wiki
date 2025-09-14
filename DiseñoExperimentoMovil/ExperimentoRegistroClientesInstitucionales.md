@@ -6,7 +6,7 @@
 
 ## Propósito del experimento
 
-Validar que el tiempo de respuesta (latencia) se mantiene por debajo de 1 segundo al introducir la validación tributaria (NIT) contra la tabla InstitucionesAsociadas y controles de seguridad (Asignación de un rol por defecto para clientes institucionales) en el servicio de registro de clientes institucionales desde APP Móvil desarrollada en React Native, Backend Python Flask. El experimento medirá la latencia en una primera versión sin validación y luego en una versión con validación completa, comparando resultados para verificar la viabilidad técnica de la arquitectura propuesta.
+Validar que el tiempo de respuesta (latencia) se mantiene por debajo de 1 segundo al introducir la validación tributaria (NIT) contra la tabla InstitucionesAsociadas y controles de seguridad (Asignación de un rol por defecto para clientes institucionales) en el servicio de registro de clientes institucionales desde APP Móvil desarrollada en React Native, Backend Python FastAPI. El experimento medirá la latencia en una primera versión sin validación y luego en una versión con validación completa, comparando resultados para verificar la viabilidad técnica de la arquitectura propuesta.
 
 ## Resultados esperados
 

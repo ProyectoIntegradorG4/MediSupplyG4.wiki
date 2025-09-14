@@ -339,13 +339,153 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 
 | Servicio | Endpoint | Método | Código | Significado | Manejo en App |
 | --- | --- | --- | --- | --- | --- |
-| User Management | POST /register | POST | 200 OK | Registro exitoso con NIT válido | Mostrar confirmación "Registro exitoso" y navegar a inicio |
-| User Management | POST /register | POST | 400 Bad Request | Datos inválidos/incompletos | Resaltar campos con error y pedir corrección |
-| User Management | POST /register | POST | 404 Not Found | NIT no encontrado en InstitucionesAsociadas | Mostrar "NIT no autorizado para registro" |
-| User Management | POST /register | POST | 409 Conflict | Correo electrónico ya registrado | Mostrar "Usuario ya existe" y ofrecer recuperación |
-| User Management | POST /register | POST | 422 Unprocessable Entity | Validaciones de formato fallidas | Mostrar mensajes específicos por campo |
-| User Management | POST /register | POST | 500 Internal Server Error | Error en BD o validación NIT | Mostrar "Error temporal, intente nuevamente" |
-| Audit | POST /audit/register | POST | 200 OK | Evento auditado correctamente | Sin acción para el usuario (proceso interno) |
-| Audit | POST /audit/register | POST | 5xx | Error al auditar | No bloquear UI; log interno y reintento asíncrono |
+| API Gateway | N/A (proxy) | N/A | 429 Too Many Requests | Límite de peticiones excedido | Informar y reintentar con backoff |
+| API Gateway | N/A (proxy) | N/A | 502/503/504 | Error/Timeout de servicio backend | Mostrar error temporal y reintentar |
+| User Management Orquestador | POST /register | POST | 200 OK | Registro exitoso con NIT válido | Mostrar confirmación y navegar a inicio |
+| User Management Orquestador | POST /register | POST | 400 Bad Request | Datos inválidos/incompletos | Resaltar campos con error y pedir corrección |
+| User Management Orquestador | POST /register | POST | 404 Not Found | NIT no encontrado en InstitucionesAsociadas | Mostrar "NIT no autorizado para registro" |
+| User Management Orquestador | POST /register | POST | 409 Conflict | Correo electrónico ya registrado | Mostrar "Usuario ya existe" y ofrecer recuperación |
+| User Management Orquestador | POST /register | POST | 422 Unprocessable Entity | Validaciones de formato fallidas | Mostrar mensajes específicos por campo |
+| User Management Orquestador | POST /register | POST | 500 Internal Server Error | Error en validación/creación | Mostrar "Error temporal, intente nuevamente" |
+| User Verification Service (interno) | GET /users/exists?email= | GET | 200 OK | Verificación ejecutada (exists: true/false) | No aplica (servicio interno) |
+| User Verification Service (interno) | GET /users/exists?email= | GET | 400 Bad Request | Parámetro email inválido | No aplica (servicio interno) |
+| User Verification Service (interno) | GET /users/exists?email= | GET | 500 Internal Server Error | Error interno de verificación | No aplica (servicio interno) |
+| NIT Validation Service (interno) | GET /nits/{nit}/validate | GET | 200 OK | NIT válido (valid: true) | No aplica (servicio interno) |
+| NIT Validation Service (interno) | GET /nits/{nit}/validate | GET | 404 Not Found | NIT no existe en InstitucionesAsociadas | No aplica (servicio interno) |
+| NIT Validation Service (interno) | GET /nits/{nit}/validate | GET | 400 Bad Request | Formato de NIT inválido | No aplica (servicio interno) |
+| NIT Validation Service (interno) | GET /nits/{nit}/validate | GET | 500 Internal Server Error | Error interno de validación | No aplica (servicio interno) |
+| User Creation Service (interno) | POST /users | POST | 201 Created | Usuario creado con rol asignado | No aplica (servicio interno) |
+| User Creation Service (interno) | POST /users | POST | 400 Bad Request | Datos incompletos/ inválidos | No aplica (servicio interno) |
+| User Creation Service (interno) | POST /users | POST | 409 Conflict | Correo ya existe | No aplica (servicio interno) |
+| User Creation Service (interno) | POST /users | POST | 422 Unprocessable Entity | Reglas de negocio fallidas | No aplica (servicio interno) |
+| User Creation Service (interno) | POST /users | POST | 500 Internal Server Error | Error al crear usuario | No aplica (servicio interno) |
+| Audit Service (interno) | POST /audit/register | POST | 200 OK | Evento auditado correctamente | No aplica (servicio interno) |
+| Audit Service (interno) | POST /audit/register | POST | 5xx | Error al auditar | No aplica (servicio interno) |
 
+## Contratos de API – Requests/Responses (Registro de Clientes)
+
+### User Management Orquestador – POST /register (externo)
+- Headers: Content-Type: application/json
+- Request body (JSON):
+```json
+{
+  "nombre": "Clínica Central",
+  "email": "admin@clinicacentral.org",
+  "nit": "901234567",
+  "password": "S3gura!2025"
+}
+```
+- 200 OK (JSON):
+```json
+{
+  "userId": 1287,
+  "institucionId": 452,
+  "rol": "usuario_institucional",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "mensaje": "Registro exitoso"
+}
+```
+- 400 Bad Request (JSON):
+```json
+{
+  "error": "Datos inválidos",
+  "detalles": {
+    "email": "Formato de correo inválido"
+  }
+}
+```
+- 404 Not Found (JSON):
+```json
+{
+  "error": "NIT no autorizado",
+  "detalles": { "nit": "901234567 no existe en InstitucionesAsociadas" }
+}
+```
+- 409 Conflict (JSON):
+```json
+{
+  "error": "Usuario ya existe",
+  "detalles": { "email": "admin@clinicacentral.org" }
+}
+```
+- 422 Unprocessable Entity (JSON):
+```json
+{
+  "error": "Reglas de negocio fallidas",
+  "detalles": { "password": "No cumple política de complejidad" }
+}
+```
+- 500 Internal Server Error (JSON):
+```json
+{
+  "error": "Error interno",
+  "traceId": "7a1f2c90-3b8d-4a1e-9c41-b1a7a2f2c1e0"
+}
+```
+
+### User Verification Service – GET /users/exists?email= (interno)
+- 200 OK (JSON):
+```json
+{ "exists": true }
+```
+- 400 Bad Request (JSON):
+```json
+{ "error": "Parámetro email inválido" }
+```
+
+### NIT Validation Service – GET /nits/{nit}/validate (interno)
+- 200 OK (JSON) – válido:
+```json
+{
+  "valid": true,
+  "institucionId": 452,
+  "nombreInstitucion": "Clínica Central",
+  "pais": "CO"
+}
+```
+- 404 Not Found (JSON) – no registrado:
+```json
+{ "error": "NIT no encontrado en InstitucionesAsociadas" }
+```
+- 400 Bad Request (JSON) – formato inválido:
+```json
+{ "error": "Formato de NIT inválido" }
+```
+
+### User Creation Service – POST /users (interno)
+- Request body (JSON):
+```json
+{
+  "nombre": "Clínica Central",
+  "email": "admin@clinicacentral.org",
+  "passwordHash": "$2b$12$C4uK...",
+  "institucionId": 452,
+  "rol": "usuario_institucional"
+}
+```
+- 201 Created (JSON):
+```json
+{ "userId": 1287 }
+```
+- 409 Conflict (JSON):
+```json
+{ "error": "Correo ya existe" }
+```
+
+### Audit Service – POST /audit/register (interno)
+- Request body (JSON):
+```json
+{
+  "event": "user_register",
+  "userId": 1287,
+  "nit": "901234567",
+  "outcome": "success",
+  "timestamp": "2025-09-14T15:03:21Z",
+  "correlationId": "a3c1f2c0-7181-4d2e-9b01-1f8b0c9e72e1"
+}
+```
+- 200 OK (JSON):
+```json
+{ "logged": true }
+```
 <!-- Nota: La app debe mapear los códigos a mensajes de usuario consistentes y registrar métricas (p50/p95/p99) de latencia por endpoint para monitoreo. -->
