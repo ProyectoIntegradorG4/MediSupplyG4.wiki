@@ -79,9 +79,9 @@ Validar que el tiempo de respuesta (latencia) se mantiene por debajo de 1 segund
 
 ```sql
 -- Tabla InstitucionesAsociadas
+
 CREATE TABLE InstitucionesAsociadas (
-    id SERIAL PRIMARY KEY,
-    nit VARCHAR(20) UNIQUE NOT NULL,
+    nit INT PRIMARY KEY,
     nombre_institucion VARCHAR(255) NOT NULL,
     pais VARCHAR(100) NOT NULL,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -94,7 +94,7 @@ CREATE TABLE Usuarios (
     nombre VARCHAR(255) NOT NULL,
     correo_electronico VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
-    institucion_id INTEGER REFERENCES InstitucionesAsociadas(id),
+    nit INT NOT NULL,
     rol VARCHAR(50) DEFAULT 'usuario_institucional',
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     activo BOOLEAN DEFAULT TRUE
