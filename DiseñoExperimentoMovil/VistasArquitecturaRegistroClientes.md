@@ -477,11 +477,13 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 ```json
 {
   "event": "user_register",
-  "userId": 1287,
-  "nit": "901234567",
-  "outcome": "success",
-  "timestamp": "2025-09-14T15:03:21Z",
-  "correlationId": "a3c1f2c0-7181-4d2e-9b01-1f8b0c9e72e1"
+  "request": {"nombreusuario": "Nombre del usuario"
+             "useremail": "email@email.com",
+             "nit": "901234567"}
+  "outcome": "success|fail",
+  "action": "email | nit | other",
+  "timestamp": "2025-09-14T15:03:21Z UTM",
+  "auditid": "a3c1f2c0-7181-4d2e-9b01-1f8b0c9e72e1"
 }
 ```
 - 200 OK (JSON):
