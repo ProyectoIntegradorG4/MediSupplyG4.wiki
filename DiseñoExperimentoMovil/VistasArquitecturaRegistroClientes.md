@@ -20,9 +20,15 @@ graph TD
     
     subgraph Capa_Lógica_de_Negocio [Capa de Lógica de Negocio]
         B[<<gateway>><br/>API Gateway]
-        C[<<service>><br/>User Management<br/>Service]
+        C[<<service>><br/>User Management<br/>Service Orquestador]
+        S1[<<service>><br/>User Verification<br/>Service]
+        S2[<<service>><br/>User Creation<br/>Service]
+        S3[<<service>><br/>NIT Validation<br/>Service]
         G[<<service>><br/>Audit<br/>Service]
         B --> C
+        C --> S1
+        C --> S3
+        C --> S2
         C -->|4. Audit Log| G
     end
     
@@ -37,9 +43,10 @@ graph TD
     end
     
     A --> B
-    C -->|1. Validar NIT| E
-    C -->|2. Crear Usuario| D
-    C -->|3. Asignar Rol| D
+    S3 -->|1. Validar NIT| E
+    S3 -->|cache| F
+    S1 -->|2. Verificar duplicado| D
+    S2 -->|3. Crear Usuario + Rol| D
 ```
 
 ---
@@ -94,10 +101,16 @@ graph TD
     
     subgraph Capa_Lógica_de_Negocio [Capa de Lógica de Negocio]
         B[<<container>><br/>API Gateway]
-        C[<<container>><br/>User Management<br/>FastAPI Container]
+        C[<<container>><br/>User Management Orquestador<br/>FastAPI Container]
+        S1[<<container>><br/>User Verification<br/>Service]
+        S2[<<container>><br/>User Creation<br/>Service]
+        S3[<<container>><br/>NIT Validation<br/>Service]
         G[<<container>><br/>Audit Service<br/>FastAPI Container]
         B -->|HTTP/REST| C
         B -->|health checks, routing| C
+        C --> S1
+        C --> S3
+        C --> S2
         C -->|HTTP/REST| G
     end
     
@@ -110,9 +123,9 @@ graph TD
     end
     
     A -->|HTTPS/JSON| B
-    C -->|TCP/5432| D
-    C -->|TCP/5432| E
-    C -->|TCP/6379| F
+    S2 -->|TCP/5432| D
+    S3 -->|TCP/5432| E
+    S3 -->|TCP/6379| F
     G -->|TCP/5432| H
 ```
 
