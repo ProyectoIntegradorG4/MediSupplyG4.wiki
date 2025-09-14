@@ -12,23 +12,34 @@
 
 ```mermaid
 graph TD
-    A[<<mobile app>><br/>React Native<br/>Cliente Institucional] --> B[<<gateway>><br/>API Gateway<br/>Nginx]
+    subgraph Capa_Presentación [Capa de Presentación]
+        A[<<mobile app>><br/>React Native<br/>Formulario 4 campos]
+        A -->|local storage| I[<<storage>><br/>AsyncStorage<br/>Session Data]
+        A -->|mostrar confirmación| J[<<ui>><br/>Confirmación Registro]
+    end
     
-    B --> C[<<service>><br/>User Management<br/>Service]
-    B --> D[<<service>><br/>Tax Validation<br/>Service]
-    B --> E[<<service>><br/>Audit<br/>Service]
+    subgraph Capa_Lógica_de_Negocio [Capa de Lógica de Negocio]
+        B[<<gateway>><br/>API Gateway]
+        C[<<service>><br/>User Management<br/>Service]
+        G[<<service>><br/>Audit<br/>Service]
+        B --> C
+        C -->|4. Audit Log| G
+    end
     
-    C --> F[<<database>><br/>PostgreSQL<br/>Users DB]
-    D --> G[<<database>><br/>PostgreSQL<br/>Tax DB]
-    D --> H[<<cache>><br/>Redis<br/>Validation Cache]
-    E --> I[<<database>><br/>PostgreSQL<br/>Audit DB]
+    subgraph Capa_de_Datos [Capa de Datos]
+        D[<<database>><br/>PostgreSQL<br/>Users DB]
+        E[<<database>><br/>PostgreSQL<br/>InstitucionesAsociadas]
+        F[<<cache>><br/>Redis<br/>NIT Cache]
+        H[<<database>><br/>PostgreSQL<br/>Audit DB]
+        K[<<data>><br/>Datos Instituciones<br/>NIT + Nombre + País]
+        G --> H
+        K --> E
+    end
     
-    C -->|validate role| D
-    D -->|audit events| E
-    A -->|local storage| J[<<storage>><br/>AsyncStorage<br/>Session & Cache]
-    A -->|mostrar confirmación| L[<<ui>><br/>Confirmación en pantalla]
-    
-    K[<<external>><br/>Lista Blanca<br/>NIT Precargada] --> D
+    A --> B
+    C -->|1. Validar NIT| E
+    C -->|2. Crear Usuario| D
+    C -->|3. Asignar Rol| D
 ```
 
 ---
@@ -39,21 +50,30 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Funcional"
 
 ## Tácticas de arquitectura utilizadas para favorecer la latencia
 
-**Caché distribuido con Redis**: El Tax Validation Service utiliza Redis para cachear validaciones recientes de NIT, reduciendo consultas repetitivas a la base de datos y mejorando el tiempo de respuesta a <1 segundo.
+**Caché Redis para validaciones NIT**: User Management Service utiliza Redis para cachear consultas frecuentes a InstitucionesAsociadas, reduciendo latencia de validación NIT de consultas repetitivas.
 
-**Almacenamiento local móvil**: React Native utiliza AsyncStorage para mantener caché local de validaciones y datos de sesión, permitiendo validación inmediata en casos de reconexión.
+**Validación integrada en User Management**: Consolidación de validación NIT, creación de usuario, asignación de roles y auditoría orquestada desde User Management, manteniendo la menor latencia posible y evitando acoplamientos innecesarios.
 
-**API Gateway optimizado**: Implementación de rate limiting y enrutamiento eficiente para minimizar latencia de red entre aplicación móvil y microservicios.
+
+**API Gateway optimizado**: Implementación de rate limiting, health checks y enrutamiento eficiente para minimizar latencia y garantizar disponibilidad entre la capa de presentación y la de lógica de negocio.
 
 ## Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
 **Separación de responsabilidades por dominio**: Cada microservicio maneja una responsabilidad específica (gestión usuarios, validación tributaria, auditoría) permitiendo escalabilidad independiente y mantenimiento especializado.
 
-**API Gateway como punto de entrada único**: Centraliza autenticación, autorización y enrutamiento, simplificando la integración desde React Native y proporcionando un punto de control de seguridad.
+**Separación en tres capas**: Presentación (web y móvil), Lógica de negocio (servicios), y Datos (bases de datos y cachés) para escalabilidad e independencia por capa.
 
-**Persistencia especializada**: PostgreSQL para datos transaccionales ACID (usuarios, auditoría), Redis para caché de alta velocidad, AsyncStorage para persistencia local móvil.
+<!-- **Consolidación en User Management Service**: Integrar validación NIT directamente en el servicio de gestión de usuarios elimina latencia de comunicación entre microservicios y simplifica el flujo transaccional. -->
 
-**Lista blanca precargada**: Los datos de NIT válidos se precargan en Tax Validation Service, eliminando dependencias externas en tiempo de validación y garantizando latencia predecible.
+**Tabla InstitucionesAsociadas centralizada**: Datos de instituciones autorizadas en tabla dedicada permite control granular de acceso y facilita auditoría de validaciones.
+
+**API Gateway como punto de entrada único**: Centraliza autenticación, autorización, health checks y enrutamiento; simplifica la integración desde React Native y permite redirigir tráfico a instancias saludables durante escalamiento.
+
+**Formulario de 4 campos específicos**: Interfaz React Native optimizada para capturar exactamente los datos requeridos (nombre, correo, NIT, contraseña) sin campos adicionales que aumenten complejidad.
+
+**Asignación automática de roles**: Lógica centralizada en User Management Service garantiza consistencia en asignación de rol "usuario_institucional" basada en validación NIT exitosa.
+
+**Auditoría de eventos críticos**: Servicio separado para auditoría mantiene trazabilidad sin impactar performance del flujo principal de registro.
 
 ---
 
@@ -67,23 +87,33 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Funcional"
 
 ```mermaid
 graph TD
-    A[<<device>><br/>Dispositivo Móvil<br/>Android/iOS] -->|HTTPS/JSON| B[<<container>><br/>API Gateway<br/>Docker Container]
+    subgraph Capa_Presentación [Capa de Presentación]
+        A[<<device>><br/>Dispositivo Móvil<br/>Android/iOS]
+        I[<<dev environment>><br/>React Native<br/>Development Server] -->|Hot Reload| A
+    end
     
-    B -->|HTTP/REST| C[<<container>><br/>User Management<br/>FastAPI Container]
-    B -->|HTTP/REST| D[<<container>><br/>Tax Validation<br/>FastAPI Container]
-    B -->|HTTP/REST| E[<<container>><br/>Audit Service<br/>FastAPI Container]
+    subgraph Capa_Lógica_de_Negocio [Capa de Lógica de Negocio]
+        B[<<container>><br/>API Gateway]
+        C[<<container>><br/>User Management<br/>FastAPI Container]
+        G[<<container>><br/>Audit Service<br/>FastAPI Container]
+        B -->|HTTP/REST| C
+        B -->|health checks, routing| C
+        C -->|HTTP/REST| G
+    end
     
-    C -->|TCP/5432| F[<<database server>><br/>PostgreSQL<br/>Users Database]
-    D -->|TCP/5432| G[<<database server>><br/>PostgreSQL<br/>Tax Database]
-    D -->|TCP/6379| H[<<cache server>><br/>Redis<br/>Cache Server]
-    E -->|TCP/5432| I[<<database server>><br/>PostgreSQL<br/>Audit Database]
+    subgraph Capa_de_Datos [Capa de Datos]
+        D[<<database server>><br/>PostgreSQL<br/>Users Database]
+        E[<<database server>><br/>PostgreSQL<br/>InstitucionesAsociadas DB]
+        F[<<cache server>><br/>Redis<br/>NIT Cache Server]
+        H[<<database server>><br/>PostgreSQL<br/>Audit Database]
+        K[<<data loader>><br/>Instituciones Data<br/>Batch Loader] -->|Initial Load| E
+    end
     
-    J[<<dev environment>><br/>React Native<br/>Development Server] -->|Hot Reload| A
-    
-    K[<<network>><br/>Docker Network<br/>medisupply-net] -.->|contains| B
-    K -.->|contains| C
-    K -.->|contains| D
-    K -.->|contains| E
+    A -->|HTTPS/JSON| B
+    C -->|TCP/5432| D
+    C -->|TCP/5432| E
+    C -->|TCP/6379| F
+    G -->|TCP/5432| H
 ```
 
 ---
@@ -94,23 +124,25 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Despliegue"
 
 ## Tácticas de arquitectura utilizadas para favorecer la disponibilidad
 
-**Contenedorización con Docker**: Cada microservicio se despliega en contenedores independientes, permitiendo aislamiento de fallos y recuperación rápida de servicios individuales.
+**Contenedorización simplificada**: User Management Service y Audit Service en contenedores independientes permiten aislamiento de fallos y despliegue independiente para el experimento.
 
-**Red Docker interna**: Los microservicios se comunican a través de una red Docker privada, reduciendo latencia y proporcionando aislamiento de red para mayor seguridad.
+**Red Docker interna**: Comunicación entre servicios a través de red Docker privada reduce latencia y proporciona aislamiento de red.
 
-**Separación de datos por servicio**: Cada base de datos PostgreSQL es independiente por microservicio, evitando puntos únicos de fallo en la persistencia.
+**Separación de bases de datos**: PostgreSQL independiente para Users, InstitucionesAsociadas y Audit evita contención de recursos y permite optimización específica.
+
+**Cache Redis dedicado**: Servidor Redis independiente para caché de validaciones NIT asegura disponibilidad de datos críticos sin impactar bases de datos principales.
 
 ## Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
-**Dispositivos móviles como clientes**: React Native se compila a aplicaciones nativas que se ejecutan directamente en dispositivos, proporcionando mejor performance y experiencia de usuario comparado con web móvil.
+**Comunicación a través de API Gateway**: La app móvil se comunica siempre con API Gateway, que realiza validación, health checks y enrutamiento hacia User Management, garantizando disponibilidad y desacoplamiento conforme a la arquitectura en tres capas.
 
-**API Gateway como proxy único**: Centraliza la gestión de certificados HTTPS, balanceeo de carga y políticas de seguridad, simplificando la configuración de red para la aplicación móvil.
+**Bases de datos especializadas**: Separación física entre Users DB e InstitucionesAsociadas DB permite optimización independiente y medición precisa de latencia por tipo de consulta.
 
-**Desarrollo con Hot Reload**: El servidor de desarrollo React Native permite iteración rápida durante el experimento, crítico dado que el equipo no tiene experiencia previa.
+**Desarrollo con Hot Reload**: Servidor de desarrollo React Native permite iteración rápida durante las 3 fases del experimento.
 
-**Persistencia distribuida**: Separación física de bases de datos permite optimización específica por tipo de datos (usuarios, validaciones tributarias, auditoría) y escalamiento independiente.
+**Carga inicial de datos**: Batch loader independiente para poblar InstitucionesAsociadas garantiza datos consistentes para pruebas comparativas.
 
-**Confirmación en-app**: La notificación de registro exitoso se muestra como mensaje en la UI móvil, eliminando dependencia de servicios de email externos y reduciendo la latencia de notificación.
+**Confirmación en-app inmediata**: Notificación de registro exitoso directa en UI móvil elimina dependencias externas y permite medición precisa de latencia end-to-end.
 
 ---
 
@@ -124,27 +156,39 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Despliegue"
 
 ```mermaid
 graph TD
-    A[React Native App] -->|POST /auth/register<br/>nit + userData| B[API Gateway]
-    B -->|validated request| C[User Management Service]
+    subgraph Capa_Presentación [Capa de Presentación]
+        A[React Native App]
+        A -->|store session| I[AsyncStorage]
+        A -->|mostrar confirmación| J[<<ui>><br/>Confirmación Registro Exitoso]
+    end
     
-    C -->|GET /validate/nit| D[Tax Validation Service]
-    D -->|query lista_blanca| E[Tax Database]
-    D -->|check cache| F[Redis Cache]
+    subgraph Capa_Lógica_de_Negocio [Capa de Lógica de Negocio]
+        B[API Gateway]
+        C[User Management Service]
+        G[Audit Service]
+        A -->|POST /register<br/>nombre + correo + nit + password| B
+        B -->|validated request + routing| C
+        C -->|4. POST /audit/register| G
+    end
     
-    D -->|valid: true/false| C
-    C -->|INSERT user + role| G[Users Database]
-    C -->|POST /audit/register| H[Audit Service]
-    H -->|INSERT audit_log| I[Audit Database]
+    subgraph Capa_de_Datos [Capa de Datos]
+        D[InstitucionesAsociadas DB]
+        E[Redis NIT Cache]
+        F[Users Database]
+        H[Audit Database]
+        K[Datos Instituciones<br/>NIT + Nombre + País] -->|batch load inicial| D
+    end
     
-    C -->|success + user_id + token| B
+    C -->|1. SELECT * FROM InstitucionesAsociadas WHERE nit=?| D
+    C -->|2. check cache| E
+    D -->|institucion_data| C
+    E -->|cache hit/miss| C
+    C -->|3. INSERT INTO Users<br/>+ institucion_id + rol| F
+    G -->|INSERT audit_log| H
+    C -->|success + user_data + token| B
     B -->|registration response| A
-    A -->|store token + user| J[AsyncStorage]
-    A -->|mostrar confirmación| L[<<ui>><br/>Confirmación en pantalla]
-    
-    K[Lista Blanca<br/>NIT Precargada] -->|batch load| E
-    
-    F -->|cache hit<br/>validation result| D
-    D -->|cache miss<br/>store result| F
+    E -->|cache validation result| C
+    C -->|update cache| E
 ```
 
 ---
@@ -155,23 +199,27 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Información"
 
 ## Tácticas de arquitectura utilizadas para favorecer la latencia
 
-**Caché de validaciones**: Redis almacena resultados de validaciones de NIT recientes, evitando consultas repetitivas a PostgreSQL y reduciendo latencia de validación.
+**Caché Redis para NIT**: Almacena resultados de consultas a InstitucionesAsociadas, evitando consultas repetitivas a PostgreSQL y reduciendo latencia de validación NIT.
 
-**Validación asíncrona**: Tax Validation Service puede responder inmediatamente desde caché mientras actualiza datos en background, manteniendo respuesta <1 segundo.
+**Flujo secuencial optimizado**: Validación NIT → Creación Usuario → Auditoría en secuencia minimiza transacciones concurrentes y reduce tiempo total.
 
-**Almacenamiento local**: AsyncStorage en React Native mantiene tokens y datos de usuario localmente, evitando validaciones redundantes en sesiones activas.
+**Consulta directa a InstitucionesAsociadas**: SELECT directo con índice en NIT proporciona validación O(log n) en lugar de comunicación inter-servicios.
+
+**Almacenamiento local de sesión**: AsyncStorage mantiene datos de sesión localmente, evitando re-autenticación en uso posterior de la app.
 
 ## Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
-**Flujo de validación centralizado**: Tax Validation Service actúa como autoridad única para validar NIT contra lista blanca, garantizando consistencia y auditabilidad.
+**Validación integrada en User Management**: Consolidar validación NIT y creación de usuario en un solo servicio elimina latencia de comunicación entre servicios y simplifica transacciones.
 
-**Token-based authentication**: JWT tokens permiten autenticación stateless entre móvil y microservicios, reduciendo overhead de sesiones de servidor.
+**Tabla InstitucionesAsociadas como fuente única**: Datos de instituciones autorizadas centralizados permiten control granular y facilitan medición precisa de latencia de validación.
 
-**Auditoría de eventos críticos**: Registro de intentos de registro (exitosos y fallidos) en Audit Service proporciona trazabilidad requerida para cumplimiento de seguridad.
+**Asignación automática de rol y asociación**: Lógica en User Management Service garantiza que usuarios con NIT válido reciban automáticamente rol "usuario_institucional" y asociación con institución correspondiente.
 
-**Lista blanca precargada**: Datos de NIT válidos se cargan en startup del Tax Validation Service, eliminando dependencias externas durante validación en tiempo real.
+**Auditoría asíncrona**: Registro de eventos en Audit Service después de completar registro principal evita que auditoría impacte latencia del flujo crítico.
 
-**Confirmación en la app**: Tras recibir la respuesta de registro, la app muestra un mensaje de confirmación en pantalla para notificar al usuario de forma inmediata.
+**Datos precargados**: InstitucionesAsociadas poblada por batch loader inicial elimina dependencias externas durante validación en tiempo real.
+
+**Confirmación inmediata en app**: Mensaje de confirmación mostrado directamente en UI móvil tras respuesta exitosa proporciona feedback inmediato al usuario.
 
 ---
 
@@ -185,22 +233,24 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista Información"
 
 ```mermaid
 graph TD
-    A[<<async process>><br/>Mobile Registration<br/>Process Pool] --> B[<<async handler>><br/>API Gateway<br/>Request Handler]
+    A[<<async process>><br/>Mobile Registration<br/>Request Pool] --> B[<<async handler>><br/>User Management<br/>Request Handler]
     
-    B --> C[<<async process>><br/>User Creation<br/>Process]
-    B --> D[<<async process>><br/>NIT Validation<br/>Process]
+    B --> C[<<async process>><br/>NIT Validation<br/>Process]
+    B --> D[<<async process>><br/>User Creation<br/>Process]
     B --> E[<<async process>><br/>Audit Logging<br/>Process]
     
-    C -->|async query| F[<<connection pool>><br/>Users DB<br/>Connection Pool]
-    D -->|async query| G[<<connection pool>><br/>Tax DB<br/>Connection Pool]
-    D -->|async cache| H[<<async cache>><br/>Redis<br/>Connection Pool]
-    E -->|async insert| I[<<connection pool>><br/>Audit DB<br/>Connection Pool]
+    C -->|async query| F[<<connection pool>><br/>InstitucionesAsociadas<br/>Connection Pool]
+    C -->|async cache| G[<<async cache>><br/>Redis NIT Cache<br/>Connection Pool]
+    D -->|async insert| H[<<connection pool>><br/>Users DB<br/>Connection Pool]
+    E -->|async post| I[<<async handler>><br/>Audit Service<br/>Handler]
+    I -->|async insert| J[<<connection pool>><br/>Audit DB<br/>Connection Pool]
     
-    J[<<process group>><br/>Cache Warming<br/>Background Process] --> H
-    J --> G
+    K[<<background process>><br/>Cache Warming<br/>NIT Cache Process] --> G
+    K --> F
     
-    K[<<thread pool>><br/>React Native<br/>UI Thread Pool] --> A
-    L[<<async scheduler>><br/>FastAPI<br/>ASGI Scheduler] --> B
+    L[<<thread pool>><br/>React Native<br/>UI Thread Pool] --> A
+    M[<<async scheduler>><br/>FastAPI ASGI<br/>User Management] --> B
+    N[<<async scheduler>><br/>FastAPI ASGI<br/>Audit Service] --> I
 ```
 
 ---
@@ -211,43 +261,64 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 
 ## Tácticas de arquitectura utilizadas para favorecer la disponibilidad
 
-**Pool de conexiones de base de datos**: Cada microservicio mantiene un pool de conexiones PostgreSQL, permitiendo manejo concurrente de múltiples solicitudes de registro sin bloqueos.
+**Pool de conexiones especializados**: User Management Service mantiene pools separados para Users DB e InstitucionesAsociadas DB, evitando contención de recursos entre diferentes tipos de consultas.
 
-**Procesamiento asíncrono en FastAPI**: Uso de ASGI permite que cada microservicio maneje múltiples solicitudes concurrentemente sin bloquear threads.
+**Procesamiento asíncrono secuencial**: FastAPI ASGI maneja validación NIT → creación usuario → auditoría en secuencia asíncrona, optimizando para latencia en lugar de paralelismo.
 
-**Cache warming en background**: Proceso separado mantiene Redis actualizado con validaciones frecuentes, asegurando disponibilidad de datos críticos.
+**Cache warming de NIT**: Proceso background mantiene Redis actualizado con validaciones NIT frecuentes, asegurando disponibilidad de datos críticos sin impactar flujo principal.
+
+**Audit Service independiente**: Procesamiento asíncrono de auditoría en servicio separado evita que logging impacte performance del registro principal.
 
 ## Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
-**Separación de procesos de validación**: NIT validation, user creation y audit logging ejecutan en paralelo cuando es posible, reduciendo tiempo total de registro.
+**Flujo secuencial optimizado**: Validación NIT → Creación Usuario → Auditoría ejecutan secuencialmente para minimizar transacciones concurrentes y medir latencia precisa de cada paso.
 
-**Thread pool en React Native**: Interfaz de usuario permanece responsiva mientras validaciones ejecutan en background threads.
+**Thread pool React Native**: Interfaz de usuario permanece responsiva mientras validación y registro ejecutan en background, crítico para UX del formulario de 4 campos.
 
-**ASGI para concurrencia**: FastAPI con ASGI scheduler permite manejar alta concurrencia de solicitudes de registro sin overhead de threading tradicional.
+**ASGI para experimento**: FastAPI con ASGI scheduler permite manejar concurrencia de pruebas (10 usuarios simultáneos) sin overhead de threading tradicional.
 
-**Background cache management**: Proceso independiente para warming de caché Redis evita que validaciones en tiempo real compitan por recursos de actualización de caché.
+**Cache management independiente**: Proceso background para warming de caché NIT evita que validaciones en tiempo real compitan por recursos de actualización, garantizando latencia predecible para mediciones comparativas.
 
 ---
 
 ## Métricas de Validación del Experimento
 
-- **Latencia objetivo**: <1 segundo para registro completo con validación de NIT.
-- **Concurrencia objetivo**: 10 registros simultáneos sin degradación de performance.
-- **Usabilidad objetivo**: Formulario completable en <30 segundos por usuario promedio.
-- **Confirmación objetivo**: Pantalla de confirmación mostrada <1 segundo después de registro exitoso.
-- **Seguridad objetivo**: 100% de registros con NIT inválido rechazados.
-- **Disponibilidad objetivo**: 99% de solicitudes exitosas durante pruebas.
+- **Latencia Fase 1**: Registro sin validación NIT (línea base para comparación)
+- **Latencia Fase 2**: Registro con validación NIT completa (<1 segundo objetivo)
+- **Diferencia de latencia**: Impacto de validación NIT (<300ms objetivo)
+- **Concurrencia objetivo**: 10 registros simultáneos sin degradación >10%
+- **Validación NIT**: Consulta a InstitucionesAsociadas (<200ms objetivo)
+- **Usabilidad objetivo**: Formulario 4 campos completable en <30 segundos
+- **Confirmación objetivo**: Pantalla de confirmación mostrada <1 segundo después de registro exitoso
 
 ---
 
 ## Criterios de Éxito del Experimento
 
-1. **Técnico**: React Native puede implementar el flujo completo de registro en <1 segundo
-2. **Arquitectónico**: Microservicios responden adecuadamente a cargas concurrentes
-3. **Usabilidad**: Interfaz intuitiva validada por usuarios no técnicos
-4. **Seguridad**: Validación de lista blanca funciona 100% efectivamente
-5. **Aprendizaje**: Equipo puede desarrollar funcionalidad adicional en React Native post-experimento
-6. **Confirmación**: Usuario recibe confirmación desde la app inmediatamente después del registro exitoso
+1. **Latencia Comparativa**: Diferencia entre Fase 1 y Fase 2 <300ms (validación NIT no degrada significativamente performance)
+2. **Umbral Absoluto**: Registro completo con validación NIT en <1 segundo en 95% de casos
+3. **Funcionalidad**: 100% de NIT válidos en InstitucionesAsociadas permiten registro exitoso con rol y asociación correcta
+4. **Arquitectónico**: User Management Service maneja validación integrada sin degradación de concurrencia
+5. **Usabilidad**: Formulario de 4 campos intuitivo y completable en tiempo objetivo
+6. **Confirmación**: Usuario recibe confirmación inmediata en app tras registro exitoso
+
+---
+
+## Descripción del Flujo de Registro Modificado
+
+### Flujo Completo de Registro
+1. **Captura de datos**: Usuario completa formulario React Native con 4 campos (nombre, correo, NIT, contraseña)
+2. **Envío a User Management**: POST /register con datos completos
+3. **Validación NIT**: Consulta a tabla InstitucionesAsociadas para verificar NIT válido
+4. **Creación de usuario**: INSERT en tabla Users con institucion_id y rol "usuario_institucional"
+5. **Auditoría**: Registro del evento en Audit Service
+6. **Respuesta**: Confirmación exitosa con token JWT
+7. **Confirmación UI**: Mensaje de éxito mostrado en pantalla de la app
+
+### Validación y Asignación Automática
+- **NIT válido**: Usuario creado con rol "usuario_institucional" y asociado a institución correspondiente
+- **NIT inválido**: Registro rechazado con mensaje "NIT no autorizado para registro"
+- **Duplicado**: Detección de correo existente con mensaje apropiado
 
 ---
 
@@ -255,16 +326,13 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 
 | Servicio | Endpoint | Método | Código | Significado | Manejo en App |
 | --- | --- | --- | --- | --- | --- |
-| User Management | POST /auth/register | POST | 200 OK | Registro exitoso | Mostrar confirmación en pantalla y navegar a inicio |
-| User Management | POST /auth/register | POST | 400 Bad Request | Datos inválidos/incompletos | Resaltar campos con error y pedir corrección |
-| User Management | POST /auth/register | POST | 401 Unauthorized | Credenciales/token inválido | Solicitar autenticación o reintentar inicio de sesión |
-| User Management | POST /auth/register | POST | 409 Conflict | Institución ya registrada | Mostrar mensaje y ofrecer recuperación de credenciales |
-| User Management | POST /auth/register | POST | 422 Unprocessable Entity | Validaciones de negocio fallidas | Mostrar mensajes específicos por campo |
-| API Gateway | N/A (cualquier) | N/A | 429 Too Many Requests | Límite de peticiones excedido | Informar al usuario y reintentar con backoff |
-| API Gateway | N/A (proxy) | N/A | 502/503/504 | Error/Timeout de servicio | Mostrar error temporal y reintentar |
-| Tax Validation | GET /validate/nit?value= | GET | 200 OK | Validación exitosa (true/false) | Continuar si válido; si false, mostrar error NIT |
-| Tax Validation | GET /validate/nit?value= | GET | 404 Not Found | NIT no está en lista blanca | Mostrar mensaje “NIT no autorizado” |
-| Audit | POST /audit/register | POST | 200 OK | Evento auditado | Sin acción para el usuario |
+| User Management | POST /register | POST | 200 OK | Registro exitoso con NIT válido | Mostrar confirmación "Registro exitoso" y navegar a inicio |
+| User Management | POST /register | POST | 400 Bad Request | Datos inválidos/incompletos | Resaltar campos con error y pedir corrección |
+| User Management | POST /register | POST | 404 Not Found | NIT no encontrado en InstitucionesAsociadas | Mostrar "NIT no autorizado para registro" |
+| User Management | POST /register | POST | 409 Conflict | Correo electrónico ya registrado | Mostrar "Usuario ya existe" y ofrecer recuperación |
+| User Management | POST /register | POST | 422 Unprocessable Entity | Validaciones de formato fallidas | Mostrar mensajes específicos por campo |
+| User Management | POST /register | POST | 500 Internal Server Error | Error en BD o validación NIT | Mostrar "Error temporal, intente nuevamente" |
+| Audit | POST /audit/register | POST | 200 OK | Evento auditado correctamente | Sin acción para el usuario (proceso interno) |
 | Audit | POST /audit/register | POST | 5xx | Error al auditar | No bloquear UI; log interno y reintento asíncrono |
 
-Nota: La app debe mapear los códigos a mensajes de usuario consistentes y registrar métricas (p50/p95/p99) de latencia por endpoint para monitoreo.
+<!-- Nota: La app debe mapear los códigos a mensajes de usuario consistentes y registrar métricas (p50/p95/p99) de latencia por endpoint para monitoreo. -->

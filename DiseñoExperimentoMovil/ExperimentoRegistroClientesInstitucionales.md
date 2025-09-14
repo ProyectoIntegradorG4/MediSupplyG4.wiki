@@ -2,24 +2,25 @@
 
 ---
 
-# Experimento de Registro de Clientes Institucionales desde APP Móvil con Validación de Lista Blanca
+# Experimento de Registro de Clientes Institucionales desde APP Móvil con Validación NIT (Lista Blanca)
 
 ## Propósito del experimento
 
-Validar la implementación de un sistema de registro de clientes institucionales desde APP Móvil desarrollada en React Native que integre validación automática de identificación tributaria contra una lista blanca precargada, con gestión automática de roles y cumplimiento de atributos de calidad críticos: latencia (<1 segundo), seguridad (autenticación y autorización) y usabilidad (interfaz intuitiva). El experimento busca probar la viabilidad técnica de React Native para este dominio crítico en la aplicación, considerando que ningún integrante del equipo tiene experiencia previa en esta tecnología.
+Validar que el tiempo de respuesta (latencia) se mantiene por debajo de 1 segundo al introducir la validación tributaria (NIT) contra la tabla InstitucionesAsociadas y controles de seguridad (Asignación de un rol por defecto para clientes institucionales) en el servicio de registro de clientes institucionales desde APP Móvil desarrollada en React Native, Backend Python Flask. El experimento medirá la latencia en una primera versión sin validación y luego en una versión con validación completa, comparando resultados para verificar la viabilidad técnica de la arquitectura propuesta.
 
 ## Resultados esperados
 
 ### Resultados Técnicos
-- **Latencia**: Demostrar que React Native puede cumplir los requisitos de latencia (<1 segundo) para registro y validación requeridas.
-- **Funcionalidad**: Implementar un flujo de registro que valide automáticamente contra lista blanca y asigne rol de cliente institucional.
-- **Arquitectura**: Validar que la integración con microservicios backend funciona eficientemente desde React Native.
+- **Latencia Comparativa**: Medir diferencia de latencia entre versión sin validación vs versión con validación NIT completa y asignacion de ROL usuario Institucional.
+- **Umbral de Latencia**: Mantener tiempo de respuesta <1 segundo en versión con validación NIT contra InstitucionesAsociadas
+- **Funcionalidad**: Implementar flujo de registro con 4 campos (nombre, correo, NIT, contraseña) y validación automática.
+- **Arquitectura**: Validar integración eficiente entre React Native y User Management Service con validación NIT y asignacion de rol.
 
 ### Resultados de Negocio (basados en HU-MOV-007)
-- **Registro exitoso**: 100% de representantes de instituciones médicas pueden completar el formulario de registro y recibir confirmación desde la app.
-- **Validación de datos**: 100% de NIT/RUC inválidos son rechazados con mensajes de error específicos.
-- **Prevención de duplicados**: 100% de clientes instituciones ya registradas son detectadas y se ofrece recuperación de credenciales.
-- **Acceso a servicios**: 100% de usuarios registrados exitosamente pueden acceder a servicios de autogestión.
+- **Registro exitoso**: 100% de representantes (Clientes) institucionales con NIT válido pueden completar registro y recibir confirmación desde la app
+- **Validación NIT**: 100% de NIT no registrados en InstitucionesAsociadas son rechazados con mensaje específico
+- **Asignación de roles**: 100% de usuarios con NIT válido reciben automáticamente rol de usuario institucional
+- **Asociación institucional**: 100% de usuarios quedan asociados correctamente con institución y país correspondiente
 
 ### Resultados de Calidad
 - **Usabilidad**: Confirmar que la interfaz es intuitiva para usuarios de instituciones de salud sin capacitación técnica.
@@ -58,31 +59,57 @@ Validar la implementación de un sistema de registro de clientes institucionales
 ## Elementos de arquitectura involucrados
 
 **ASR Asociados:**
-- **Latencia** (Escenario 4): Registro de clientes institucionales con validación automática en <1 segundo 99.95% de las veces
-- **Seguridad** (Escenario 2): Creación controlada de cuentas con validación y auditoría 100% de las veces
-- **Usabilidad** (Escenario 2): Interfaz intuitiva y multilenguaje
+- **Latencia** (Escenario 4): Registro de clientes institucionales con validación NIT en <1 segundo 99.95% de las veces
+- **Seguridad** (Escenario 2): Validación controlada contra InstitucionesAsociadas con auditoría 100% de las veces
+- **Usabilidad** (Escenario 2): Interfaz intuitiva para formulario de 4 campos
 
 **Elementos de Arquitectura:**
-- **Vista Funcional**: Microservicio de gestión de usuarios, microservicio de validación tributaria
-- **Vista de Información**: Flujo de datos entre app móvil, API Gateway y servicios backend
-- **Vista de Despliegue**: Aplicación móvil React Native, contenedores de microservicios
-- **Vista de Concurrencia**: Procesamiento asíncrono de validaciones tributarias
+- **Vista Funcional**: User Management Service con validación NIT integrada
+- **Vista de Información**: Flujo de datos entre app móvil, User Management Service y tabla InstitucionesAsociadas
+- **Vista de Despliegue**: Aplicación móvil React Native, contenedor User Management Service
+- **Vista de Concurrencia**: Procesamiento asíncrono de validaciones NIT y asignación de roles
 
 **Puntos de Sensibilidad:**
-- Tiempo de respuesta de validación de NIT
-- Capacidad de React Native para manejar validación en tiempo real
-- Seguridad en transmisión y almacenamiento de datos tributarios
-- Usabilidad del formulario de registro para usuarios no técnicos
+- Tiempo de respuesta de consulta y Validacion a tabla InstitucionesAsociadas
+- Impacto de validación NIT en latencia total del registro
+- Capacidad de React Native para manejar formulario de 4 campos con validación en tiempo real
+- Correcta asignación automática de roles y asociación institucional
+
+**Modelo de Datos Requerido:**
+
+```sql
+-- Tabla InstitucionesAsociadas
+CREATE TABLE InstitucionesAsociadas (
+    id SERIAL PRIMARY KEY,
+    nit VARCHAR(20) UNIQUE NOT NULL,
+    nombre_institucion VARCHAR(255) NOT NULL,
+    pais VARCHAR(100) NOT NULL,
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    activo BOOLEAN DEFAULT TRUE
+);
+
+-- Tabla Usuarios (modificada para incluir asociación institucional)
+CREATE TABLE Usuarios (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    correo_electronico VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    institucion_id INTEGER REFERENCES InstitucionesAsociadas(id),
+    rol VARCHAR(50) DEFAULT 'usuario_institucional',
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    activo BOOLEAN DEFAULT TRUE
+);
+```
 
 ## Interpretación de resultados
 
 ### Criterios de Éxito (Experimento Exitoso)
-- **Latencia**: Registro completo en <1 segundo en 95% de casos
-- **Funcionalidad**: 100% de criterios de aceptación de HU-MOV-007 cumplidos
-- **Usabilidad**: Formulario completable en <30 segundos por usuario promedio
-- **Seguridad**: 100% de validaciones de NIT correctas, 0% falsos positivos
-- **Disponibilidad**: 99% de solicitudes exitosas durante pruebas
-- **Aprendizaje**: Equipo puede desarrollar funcionalidad adicional en React Native
+- **Latencia Comparativa**: Diferencia <300ms entre versión sin validación vs con validación NIT
+- **Umbral Absoluto**: Registro completo con validación NIT en <1 segundo en 95% de casos
+- **Funcionalidad**: 100% de NIT válidos en InstitucionesAsociadas permiten registro exitoso
+- **Asignación Roles**: 100% de usuarios registrados reciben automáticamente rol institucional
+- **Asociación**: 100% de usuarios quedan correctamente asociados con institución y país
+- **Usabilidad**: Formulario de 4 campos completable en <30 segundos por usuario promedio
 
 ### Criterios de Ajuste Parcial (Requiere Optimización)
 - **Latencia**: Registro en 1-2 segundos → optimizar caché Redis, reducir payloads
@@ -98,21 +125,49 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - **Seguridad**: <95% validaciones correctas → riesgo inaceptable para sector salud
 - **Disponibilidad**: <95% solicitudes exitosas → arquitectura no confiable
 
+## Plan Experimental con Fases
+
+### Fase 1: Implementación Base (8 horas)
+**Objetivo**: Desarrollar versión sin validación NIT para establecer línea base de latencia
+- Implementar formulario React Native con 4 campos (nombre, correo, NIT, contraseña)
+- Desarrollar User Management Service básico sin validación NIT
+- Configurar base de datos con tabla Usuarios básica
+- **Métricas a medir**: Latencia de registro sin validación (p50, p95, p99)
+
+### Fase 2: Implementación con Validación NIT (12 horas)
+**Objetivo**: Integrar validación contra InstitucionesAsociadas y medir impacto en latencia
+- Crear tabla InstitucionesAsociadas con datos de prueba
+- Implementar validación NIT en User Management Service
+- Integrar asignación automática de roles y asociación institucional
+- **Métricas a medir**: Latencia de registro con validación completa (p50, p95, p99)
+
+### Fase 3: Optimización y Comparación (8 horas)
+**Objetivo**: Optimizar performance y generar reporte comparativo
+- Implementar caché Redis para consultas frecuentes a InstitucionesAsociadas
+- Optimizar queries de base de datos con índices apropiados
+- Ejecutar pruebas de carga comparativas entre Fase 1 y Fase 2
+- **Entregable**: Reporte de latencia comparativa con recomendaciones
+
+### Criterios de Transición entre Fases
+- **Fase 1 → Fase 2**: Latencia base <500ms establecida y documentada
+- **Fase 2 → Fase 3**: Funcionalidad completa implementada, latencia medida
+- **Finalización**: Diferencia de latencia documentada y dentro de umbrales aceptables
+
 ## Métricas de validación específicas
 
-### Métricas Técnicas
-- **Latencia de registro**: <1 segundo (p95)
-- **Latencia de validación NIT**: <200ms (p95)
-- **Concurrencia**: 10 usuarios simultáneos sin degradación
-<!-- - **Throughput**: 100 registros/hora sostenido
-- **Disponibilidad**: 99% durante pruebas (8 horas continuas) -->
+### Métricas Técnicas Comparativas
+- **Latencia Fase 1 (sin validación)**: Registro básico (p50, p95, p99)
+- **Latencia Fase 2 (con validación)**: Registro con validación NIT (p50, p95, p99)
+- **Diferencia de latencia**: Impacto de validación NIT en tiempo total
+- **Latencia consulta InstitucionesAsociadas**: <200ms (p95)
+- **Concurrencia**: 10 usuarios simultáneos sin degradación >10%
 
 ### Métricas de Negocio (HU-MOV-007)
-- **Tasa de registro exitoso**: 100% con datos válidos y confirmación desde la app
-- **Tasa de rechazo NIT inválido**: 100% con mensaje específico
-- **Tasa de detección duplicados**: 100% con opción recuperación
-- **Tiempo completar formulario**: <30 segundos (usuario promedio)
-- **Tasa de abandono formulario**: <5%
+- **Tasa de registro exitoso**: 100% con NIT válido en InstitucionesAsociadas
+- **Tasa de rechazo NIT inválido**: 100% con mensaje específico "NIT no autorizado"
+- **Asignación correcta de roles**: 100% usuarios reciben rol "usuario_institucional"
+- **Asociación institucional**: 100% usuarios asociados con institución y país correcto
+- **Tiempo completar formulario**: <30 segundos (4 campos)
 - **Tiempo mostrar confirmación**: <1s después de registro exitoso
 
 ### Métricas de Calidad
@@ -121,11 +176,23 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - **Tasa de errores de red**: <1%
 - **Satisfacción de usuario**: >4/5 en pruebas de usabilidad
 
+## Matriz de Riesgos y Mitigaciones
+
+| Riesgo | Probabilidad | Impacto | Mitigación | Responsable |
+|--------|--------------|---------|------------|-------------|
+| **Latencia de validación NIT excede 1s** | Media | Alto | Implementar caché Redis, optimizar queries con índices, considerar validación asíncrona | Wilson Aponte |
+| **Tabla InstitucionesAsociadas con datos insuficientes** | Baja | Alto | Preparar dataset de prueba con 100+ instituciones reales, validar integridad de datos | Julio César Forero |
+| **Fallo en asignación automática de roles** | Baja | Medio | Implementar transacciones ACID, pruebas unitarias exhaustivas, rollback automático | Wilson Aponte |
+| **React Native no maneja formulario 4 campos eficientemente** | Baja | Medio | Validación incremental, optimización de renders, uso de React | Julio César Forero |
+| **Consultas concurrentes degradan performance** | Media | Alto | Pool de conexiones optimizado, monitoreo de queries lentas, límites de concurrencia | Wilson Aponte |
+| **Diferencia latencia Fase 1 vs Fase 2 >300ms** | Media | Alto | Optimización de queries, caché inteligente, revisión de arquitectura | Ambos |
+| **Datos de prueba no representativos** | Media | Medio | Usar datos reales anonimizados, validar con stakeholders de negocio | Julio César Forero |
+
 ## Plan de pruebas detallado
 
 ### Pruebas Unitarias (16 horas)
 - **React Native Components**: Formulario, validaciones, navegación
-- **Microservicios**: User Management, Tax Validation, Audit Service
+- **Microservicios**: User Management, Nit Service (NIT válidos en InstitucionesAsociadas), Audit Service
 - **APIs**: Endpoints de registro, validación, autenticación
 - **Base de datos**: Queries, transacciones, constraints
 
@@ -136,7 +203,7 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - **Auditoría**: Logging → Trazabilidad → Reportes
 
 ### Pruebas de Usabilidad (4 horas)
-- **Dispositivos reales**: Android (3 modelos) + iOS (2 modelos)
+- **Dispositivos reales**: Android (1 modelo) + iOS (1 modelo)
 - **Escenarios de usuario**: Registro exitoso con confirmación desde la app, error NIT, duplicado
 - **Métricas UX**: Tiempo completar, errores usuario, satisfacción, tiempo mostrar confirmación
 - **Accesibilidad**: Lectores de pantalla, contraste, navegación
@@ -154,21 +221,15 @@ Validar la implementación de un sistema de registro de clientes institucionales
 - **Navegación**: Transiciones fluidas <200ms entre pantallas
 - **Persistencia local**: AsyncStorage funcional para tokens y caché
 - **Manejo de errores**: Mensajes claros y específicos para cada tipo de error
-- **Confirmación de registro**: Pantalla de confirmación mostrada <500ms después de registro exitoso
+- **Confirmación de registro**: Pantalla de confirmación mostrada <1s después de registro exitoso
 - **Offline handling**: Funcionalidad básica sin conectividad
 
 ### User Management Service
-- **Creación de usuario**: <500ms para registro completo
+- **Creación de usuario**: <1s para registro completo
 - **Validación de roles**: Asignación automática de rol "cliente institucional"
 - **Gestión de sesiones**: JWT tokens con refresh automático
 - **Prevención duplicados**: Detección 100% de instituciones ya registradas
-
-### Tax Validation Service
-- **Validación NIT**: Respuesta <200ms desde caché, <500ms desde BD
-- **Lista blanca**: Carga inicial <2 segundos, actualizaciones incrementales
-- **Cache Redis**: Hit rate >90% para validaciones recientes
-- **Auditoría**: Logging de todas las validaciones (exitosas y fallidas)
-
+ 
 ### API Gateway
 - **Rate limiting**: 100 requests/minuto por IP
 - **Autenticación**: Validación JWT <100ms
@@ -229,7 +290,7 @@ Validar la implementación de un sistema de registro de clientes institucionales
 
 ### OpenAPI/Swagger
 - **User Management API**: Endpoints de registro, autenticación, gestión de usuarios
-- **Tax Validation API**: Validación NIT, consulta lista blanca, auditoría
+- **Validación NIT (NIT Validation API)**: Validación NIT contra InstitucionesAsociadas
 - **Audit API**: Logging de eventos, reportes de seguridad
 <!-- - **Mobile API**: Endpoints específicos para React Native -->
 
@@ -247,17 +308,17 @@ Validar la implementación de un sistema de registro de clientes institucionales
 
 ## Esfuerzo estimado
 
-**Total**: 32 horas hombre (8 horas por integrante)
-- Desarrollo React Native: 16 horas
-- Desarrollo microservicios backend: 8 horas  
-- Integración y pruebas: 6 horas
-- Documentación y análisis de resultados: 2 horas
+**Total**: 32 horas hombre (16 horas por integrante - 2 integrantes)
+- Fase 1 - Implementación base: 8 horas
+- Fase 2 - Validación NIT integrada: 12 horas  
+- Fase 3 - Optimización y comparación: 8 horas
+- Pruebas completas y despliegue de servicios: 4 horas
 
 ---
 
 # Hipótesis de diseño
 
-React Native con Expo puede implementar efectivamente un sistema de registro de clientes institucionales que cumpla con los requisitos de latencia (<1 segundo), seguridad (validación automática contra lista blanca) y usabilidad (interfaz intuitiva) en el dominio de suministros médicos, sin requerir experiencia previa significativa del equipo en la tecnología.
+La implementación de validación NIT contra la tabla InstitucionesAsociadas en el User Management Service mantendrá el tiempo de respuesta del registro de clientes institucionales por debajo de 1 segundo, con una diferencia de latencia menor a 300ms comparado con una versión sin validación, demostrando la viabilidad técnica de la arquitectura propuesta para el dominio de suministros médicos.
 
 # Punto de sensibilidad
 
@@ -333,7 +394,7 @@ React Native con Expo puede implementar efectivamente un sistema de registro de 
 | --- | --- | --- |
 | **API Gateway** | Enrutamiento de peticiones, autenticación JWT, rate limiting | FastAPI + Nginx |
 | **User Management Service** | Gestión de registro, roles y perfiles de usuarios institucionales | FastAPI + SQLAlchemy + PostgreSQL |
-| **Tax Validation Service** | Validación de NIT contra lista blanca, consultas a servicios externos | FastAPI + Redis Cache + PostgreSQL |
+| **NIT Validation Service** | Validación de NIT contra lista blanca, consultas a NIT válidos en InstitucionesAsociadas | FastAPI + Redis Cache + PostgreSQL |
 | **Audit Service** | Registro de eventos de seguridad, trazabilidad de acciones | FastAPI + PostgreSQL |
 | **Mobile App** | Interfaz de usuario, formularios de registro, gestión de estado local | React Native + Expo + AsyncStorage |
 
@@ -365,7 +426,5 @@ React Native con Expo puede implementar efectivamente un sistema de registro de 
 
 | Integrante | Tareas a realizar | Esfuerzo Estimado |
 | --- | --- | --- |
-| **Julio César Forero** | Configuración React Native + Expo, desarrollo componentes UI de registro, integración con APIs | 8 horas |
-| **Luz Stella Ochoa** | Desarrollo User Management Service, implementación validación de roles y lista blanca | 8 horas |
-| **Wilson Aponte** | Desarrollo Tax Validation Service, implementación de caché Redis, estrategia de testing | 8 horas |
-| **Juan Pablo Rodriguez** | Configuración API Gateway, Audit Service, orquestación de microservicios, documentación | 8 horas |
+| **Julio César Forero** | Desarrollo React Native: formulario 4 campos, navegación, integración con User Management Service, pruebas de usabilidad, preparación datos de prueba InstitucionesAsociadas | 14 horas |
+| **Wilson Aponte** | Desarrollo User Management Service: validación NIT, asignación roles, asociación institucional, optimización BD, implementación caché Redis, análisis comparativo de latencia | 14 horas |
