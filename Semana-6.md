@@ -103,6 +103,8 @@
 
 ## **4. Plan de trabajo y tablero (10 puntos)**
 
+[Tablero de Actividades](https://uniandes-team-4.atlassian.net/jira/core/projects/PIDA/board?filter=&groupBy=status)<br>
+[Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 ## **5. Video con evidencias (10 puntos)**
 
