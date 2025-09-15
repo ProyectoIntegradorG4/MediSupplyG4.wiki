@@ -7,6 +7,7 @@
 #### **Experimento 1: Validación de Carga Masiva de Productos Médicos**
 - **Estado**: En progreso
 - ** Diagrama conceptual del experimento**
+
 flowchart TD
     A[Dataset de Productos Médicos (CSV)] -->|Carga Lotes 5K-50K| B[S3 Bucket]
     B --> C[Step Functions Map]
