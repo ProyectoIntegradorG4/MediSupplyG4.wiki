@@ -6,6 +6,19 @@
 
 #### **Experimento 1: Validación de Carga Masiva de Productos Médicos**
 - **Estado**: En progreso
+- ** Diagrama conceptual del experimento**
+flowchart TD
+    A[Dataset de Productos Médicos (CSV)] -->|Carga Lotes 5K-50K| B[S3 Bucket]
+    B --> C[Step Functions Map]
+    C --> D[Lambda Validator / Upserter]
+    D --> E[Aurora Serverless v2 Staging]
+    E --> F[Consolidación y Upsert en DB de Producción]
+    D -->|Errores| G[products_stg.errors]
+    F --> H[Frontend React/TypeScript]
+    H --> I[Panel de trazabilidad y métricas]
+    C -.->|Paridad Local| J[Docker Compose / Entorno Local]
+
+
 - **Actividades Realizadas**: 
     * Diseño de microservicios en Python para ingestión y validación de productos.
 
