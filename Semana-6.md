@@ -116,9 +116,9 @@
 - **[Elemento de Navegación 4]**: [Descripción del elemento]
 
 #### **Estado de Implementación**
-- **Frontend**: [Porcentaje] completado
-- **Integración con APIs**: [Porcentaje] completado
-- **Testing**: [Porcentaje] completado
+- **Frontend**: Pendiente
+- **Integración con APIs**: Pendiente
+- **Testing**: 0% PEndiente
 
 ### **2.2. Avance de la versión móvil que incluye navegación sobre la funcionalidad definida (15 puntos)**
 
