@@ -28,7 +28,7 @@
    * Despliegue completo en AWS con integración de API Gateway y Aurora Serverless v2.
    * Ajuste de configuración de Lambdas: memoria, concurrencia y manejo de cuotas de servicio.
    * Implementación del pipeline básico S3 → Step Functions (Map) → Lambdas → Aurora.
-   * Desarrollo del Frontend en React/TypeScript para monitoreo y panel de trazabilidad.
+   * Desarrollo del Frontend en React/TypeScript con integración con APIs
    * Validación de métricas de latencia, throughput y disponibilidad bajo cargas ≥250K filas.
    * Implementación de alertas y dashboards CloudWatch completos.
 
