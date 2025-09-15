@@ -109,10 +109,8 @@
 - **[Funcionalidad 5]**: [Descripción de la funcionalidad]
 
 #### **Navegación Implementada**
-- **[Elemento de Navegación 1]**: [Descripción del elemento]
-- **[Elemento de Navegación 2]**: [Descripción del elemento]
-- **[Elemento de Navegación 3]**: [Descripción del elemento]
-- **[Elemento de Navegación 4]**: [Descripción del elemento]
+- **[Design System](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-2&t=wL6LEGgAvHHJfOI4-1)**: Elementos básicos, componentes reutilizables, definición de íconos, tipografía y gama de colores.
+- **[Navegación Web](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-3&t=wL6LEGgAvHHJfOI4-1)**: Avances de la primera semana de la Navegación del componente Web
 
 #### **Estado de Implementación**
 - **Frontend**: Pendiente
@@ -130,8 +128,7 @@
 
 #### **Navegación Implementada**
 - **[Design System](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-2&t=wL6LEGgAvHHJfOI4-1)**: Elementos básicos, componentes reutilizables, definición de íconos, tipografía y gama de colores.
-- **[Navegación Web](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-3&t=wL6LEGgAvHHJfOI4-1)**: Avances de la primera semana de la Navegación del componente Web
-- **[Navegación Web](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=wL6LEGgAvHHJfOI4-1)**: Avances de la primera semana de la Navegación del Componente Mobile
+- **[Navegación Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=wL6LEGgAvHHJfOI4-1)**: Avances de la primera semana de la Navegación del Componente Mobile
 
 #### **Estado de Implementación**
 - **UI/UX**: [Porcentaje] completado
