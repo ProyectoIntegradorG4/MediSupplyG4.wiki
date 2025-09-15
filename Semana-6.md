@@ -64,7 +64,7 @@
    * Revisar límites de Aurora, locks y índices para optimizar COPY y UPSERT paginado.
    * Evaluar métricas de errores y DLQ bajo carga completa, garantizar DLQ=0.
 
-## **Experimento 1: Validación de Carga Masiva de Productos Médicos**
+## **Experimento 2: **
 
 #### **ASR 1: [Descripción del ASR]**
 - **Resultado del Experimento**: [Descripción del resultado]
