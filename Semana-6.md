@@ -29,7 +29,33 @@
    * Validación de métricas de latencia, throughput y disponibilidad bajo cargas ≥250K filas.
    * Implementación de alertas y dashboards CloudWatch completos.
 
-#### **Experimento 2: Validación de Registro de Clientes Institucionales desde APP Móvil con Validación NIT**
+### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**
+
+## **Experimento 1: Validación de Carga Masiva de Productos Médicos**
+
+#### **ASR 1: Disponibilidad y resiliencia del pipeline de carga masiva**
+- **Resultado del Experimento**: 
+    * Pipeline local funciona con paridad Docker, procesando lotes de hasta 50K filas de prueba
+    * Idempotencia y manejo de duplicados garantizados mediante unique_key y hashes.
+    * Trazabilidad end-to-end asegurada con import_id y logs correlacionados.
+
+- **Decisión de Diseño**: 
+    * Mantener arquitectura serverless en AWS: S3 + Lambda + Step Functions + Aurora Serverless v2.
+    * Exponer microservicios mediante API Gateway y preparar frontend para monitoreo.
+    * Paridad local opcional con Docker para desarrollo y pruebas rápidas.
+
+- **Justificación**: 
+    * Permite procesar volúmenes grandes de datos sin retrabajo manual y asegura cumplimiento regulatorio y trazabilidad.
+    * Cumple los ASRs críticos: disponibilidad ≥ 99.95%, latencia ≤ 2 s para consultas, escalabilidad controlada, integración con sistemas móviles y logísticos, y observabilidad completa.
+
+- **Acciones de Mejora**: 
+   * Desplegar y validar completamente en AWS para verificar desempeño real (250K filas / ≤20 min).
+   * Ajustar memoria y concurrencia de Lambdas según métricas de throughput y costos.
+   * Implementar panel de monitoreo y alertas en Frontend con React/TypeScript.
+   * Revisar límites de Aurora, locks y índices para optimizar COPY y UPSERT paginado.
+   * Evaluar métricas de errores y DLQ bajo carga completa, garantizar DLQ=0.
+
+## **Experimento 2: Validación de Registro de Clientes Institucionales desde APP Móvil con Validación NIT**
 - **Estado**: En progreso
 
 - **Repositorios:**
@@ -63,33 +89,6 @@
    * Pruebas de concurrencia con 10 usuarios simultáneos.
 
 
-### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**
-
-## **Experimento 1: Validación de Carga Masiva de Productos Médicos**
-
-#### **ASR 1: Disponibilidad y resiliencia del pipeline de carga masiva**
-- **Resultado del Experimento**: 
-    * Pipeline local funciona con paridad Docker, procesando lotes de hasta 50K filas de prueba
-    * Idempotencia y manejo de duplicados garantizados mediante unique_key y hashes.
-    * Trazabilidad end-to-end asegurada con import_id y logs correlacionados.
-
-- **Decisión de Diseño**: 
-    * Mantener arquitectura serverless en AWS: S3 + Lambda + Step Functions + Aurora Serverless v2.
-    * Exponer microservicios mediante API Gateway y preparar frontend para monitoreo.
-    * Paridad local opcional con Docker para desarrollo y pruebas rápidas.
-
-- **Justificación**: 
-    * Permite procesar volúmenes grandes de datos sin retrabajo manual y asegura cumplimiento regulatorio y trazabilidad.
-    * Cumple los ASRs críticos: disponibilidad ≥ 99.95%, latencia ≤ 2 s para consultas, escalabilidad controlada, integración con sistemas móviles y logísticos, y observabilidad completa.
-
-- **Acciones de Mejora**: 
-   * Desplegar y validar completamente en AWS para verificar desempeño real (250K filas / ≤20 min).
-   * Ajustar memoria y concurrencia de Lambdas según métricas de throughput y costos.
-   * Implementar panel de monitoreo y alertas en Frontend con React/TypeScript.
-   * Revisar límites de Aurora, locks y índices para optimizar COPY y UPSERT paginado.
-   * Evaluar métricas de errores y DLQ bajo carga completa, garantizar DLQ=0.
-
-## **Experimento 2: **
 
 #### **ASR 1: [Descripción del ASR]**
 - **Resultado del Experimento**: [Descripción del resultado]
