@@ -33,6 +33,10 @@
    * Implementación de alertas y dashboards CloudWatch completos.
 
 #### **Experimento 2: [Nombre del experimento]**
+
+- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
+- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
+
 - **Estado**: [Estado del experimento]
 - **Resultados Obtenidos**: [Descripción de resultados]
 - **Métricas Clave**: [Lista de métricas clave]
