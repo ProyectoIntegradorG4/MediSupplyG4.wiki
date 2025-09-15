@@ -90,12 +90,6 @@
 
 
 
-#### **ASR 1: [Descripción del ASR]**
-- **Resultado del Experimento**: [Descripción del resultado]
-- **Decisión de Diseño**: [Descripción de la decisión]
-- **Justificación**: [Descripción de la justificación]
-- **Acciones de Mejora**: [Lista de acciones de mejora]
-
 
 ## **2. Avances del prototipo versión web/móvil (40 puntos)**
 
@@ -120,11 +114,11 @@
 ### **2.2. Avance de la versión móvil que incluye navegación sobre la funcionalidad definida (15 puntos)**
 
 #### **Funcionalidades Implementadas**
-- **[Funcionalidad 1]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 2]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 3]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 4]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 5]**: [Descripción de la funcionalidad]
+- **[Funcionalidad 1 Login ]**: [Login de usuarios desde la APP]
+- **[Funcionalidad 2 Registro de Cliente]**: [Formulario de Registro de cliente desde APP Movil]
+`- **[Funcionalidad 3]**: [Descripción de la funcionalidad]`
+`- **[Funcionalidad 4]**: [Descripción de la funcionalidad]`
+`- **[Funcionalidad 5]**: [Descripción de la funcionalidad]`
 
 #### **Navegación Implementada**
 - **[Design System](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-2&t=wL6LEGgAvHHJfOI4-1)**: Elementos básicos, componentes reutilizables, definición de íconos, tipografía y gama de colores.
