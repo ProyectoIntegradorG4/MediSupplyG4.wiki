@@ -118,7 +118,7 @@
 #### **Estado de Implementación**
 - **Frontend**: Pendiente
 - **Integración con APIs**: Pendiente
-- **Testing**: 0% PEndiente
+- **Testing**: 0% Pendiente
 
 ### **2.2. Avance de la versión móvil que incluye navegación sobre la funcionalidad definida (15 puntos)**
 
