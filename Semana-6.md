@@ -116,42 +116,42 @@
 #### **Funcionalidades Implementadas**
 - **[Funcionalidad 1 Login ]**: [Login de usuarios desde la APP]
 - **[Funcionalidad 2 Registro de Cliente]**: [Formulario de Registro de cliente desde APP Movil]
-`- **[Funcionalidad 3]**: [Descripción de la funcionalidad]`
-`- **[Funcionalidad 4]**: [Descripción de la funcionalidad]`
-`- **[Funcionalidad 5]**: [Descripción de la funcionalidad]`
-
+<!--
+- **[Funcionalidad 3]**: [Descripción de la funcionalidad]`
+- **[Funcionalidad 4]**: [Descripción de la funcionalidad]`
+- **[Funcionalidad 5]**: [Descripción de la funcionalidad]`
+-->
 #### **Navegación Implementada**
 - **[Design System](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=1-2&t=wL6LEGgAvHHJfOI4-1)**: Elementos básicos, componentes reutilizables, definición de íconos, tipografía y gama de colores.
 - **[Navegación Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=wL6LEGgAvHHJfOI4-1)**: Avances de la primera semana de la Navegación del Componente Mobile
 
 #### **Estado de Implementación**
-- **UI/UX**: [Porcentaje] completado
-- **Funcionalidades Core**: [Porcentaje] completado
-- **Integración con Backend**: [Porcentaje] completado
+- **UI/UX**: En Proceso
+- **Funcionalidades Core**: En Proceso
+- **Integración con Backend**: En Proceso
 
 ### **2.3. Implementación de condiciones de usabilidad (Accesibilidad, Localización, Internacionalización) (10 puntos)**
 
-#### **Accesibilidad (WCAG 2.1 AA)**
-- **[Aspecto de Accesibilidad 1]**: [Descripción de la implementación]
-- **[Aspecto de Accesibilidad 2]**: [Descripción de la implementación]
-- **[Aspecto de Accesibilidad 3]**: [Descripción de la implementación]
-- **[Aspecto de Accesibilidad 4]**: [Descripción de la implementación]
+`#### **Accesibilidad (WCAG 2.1 AA)**`
+- Contraste Dark / Light
+<!--
+`- **[Aspecto de Accesibilidad 1]**: [Descripción de la implementación]`
+`- **[Aspecto de Accesibilidad 2]**: [Descripción de la implementación]`
+`- **[Aspecto de Accesibilidad 3]**: [Descripción de la implementación]`
+`- **[Aspecto de Accesibilidad 4]**: [Descripción de la implementación]`
+-->
 
 #### **Localización**
-- **[Aspecto de Localización 1]**: [Descripción de la implementación]
-- **[Aspecto de Localización 2]**: [Descripción de la implementación]
-- **[Aspecto de Localización 3]**: [Descripción de la implementación]
-- **[Aspecto de Localización 4]**: [Descripción de la implementación]
+- No aplica para el experimento.
 
 #### **Internacionalización**
-- **[Aspecto de Internacionalización 1]**: [Descripción de la implementación]
-- **[Aspecto de Internacionalización 2]**: [Descripción de la implementación]
-- **[Aspecto de Internacionalización 3]**: [Descripción de la implementación]
-- **[Aspecto de Internacionalización 4]**: [Descripción de la implementación]
+- No aplica para el experimento.
 
 ## **3. Documento de arquitectura ajustado (10 Puntos)**
 
 ### **3.1. Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación**
+
+
 - **Ajuste 1**: [Descripción del ajuste]
 - **Ajuste 2**: [Descripción del ajuste]
 - **Ajuste 3**: [Descripción del ajuste]
