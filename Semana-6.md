@@ -23,9 +23,7 @@ flowchart TD
 - **Actividades Realizadas**: 
     * Diseño de microservicios en Python para ingestión y validación de productos.
 
-    * Configuración local de pruebas con Docker para paridad con AWS.
-
-    * Implementación del pipeline básico S3 → Step Functions (Map) → Lambdas → Aurora.
+    * Configuración local de pruebas con Docker para paridad con AWS.    
 
     * Desarrollo de validaciones de idempotencia por sha256_file + hash_key.
 
@@ -35,6 +33,7 @@ flowchart TD
 
    * Despliegue completo en AWS con integración de API Gateway y Aurora Serverless v2.
    * Ajuste de configuración de Lambdas: memoria, concurrencia y manejo de cuotas de servicio.
+   * Implementación del pipeline básico S3 → Step Functions (Map) → Lambdas → Aurora.
    * Desarrollo del Frontend en React/TypeScript para monitoreo y panel de trazabilidad.
    * Validación de métricas de latencia, throughput y disponibilidad bajo cargas ≥250K filas.
    * Implementación de alertas y dashboards CloudWatch completos.
