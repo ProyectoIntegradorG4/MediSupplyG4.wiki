@@ -16,11 +16,8 @@
 
 - **Actividades Realizadas**: 
     * Diseño de microservicios en Python para ingestión y validación de productos.
-
     * Configuración local de pruebas con Docker para paridad con AWS.    
-
     * Desarrollo de validaciones de idempotencia por sha256_file + hash_key.
-
     * Captura y aislamiento de filas con errores (products_stg.errors) para trazabilidad.
 
 - **Actividades Pendientes**: 
@@ -32,14 +29,38 @@
    * Validación de métricas de latencia, throughput y disponibilidad bajo cargas ≥250K filas.
    * Implementación de alertas y dashboards CloudWatch completos.
 
-#### **Experimento 2: [Nombre del experimento]**
+#### **Experimento 2: Validación de Registro de Clientes Institucionales desde APP Móvil con Validación NIT**
+- **Estado**: En progreso
 
-- [Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
-- [Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
+- **Repositorios:**
 
-- **Estado**: [Estado del experimento]
-- **Resultados Obtenidos**: [Descripción de resultados]
-- **Métricas Clave**: [Lista de métricas clave]
+[BackEnd](https://github.com/ProyectoIntegradorG4/backend)
+
+[FrontEnd Movil](https://github.com/ProyectoIntegradorG4/MediSupplyMovilApp)
+
+- **Documentación del experimento:**
+
+[Experimento Registro Clientes](ExperimentoRegistroClientesInstitucionales)
+
+[Vista Arquitectura Registro Clientes](VistasArquitecturaRegistroClientes)
+
+- **Actividades Realizadas**: 
+    * Diseño de arquitectura de microservicios para registro de clientes institucionales con validación NIT.
+    * Desarrollo de formulario React Native con 4 campos (nombre, correo, NIT, contraseña) para registro móvil.
+    * Implementación User Validation contra tabla Usuarios.
+    * Implementación Nit Service contra tabla InstitucionesAsociadas.
+    * Implementación de caché Redis para optimización de consultas NIT frecuentes.
+    * Configuración de base de datos PostgreSQL con tablas Usuarios e InstitucionesAsociadas para lista blanca NIT.
+    * Pruebas de usabilidad en dispositivos móviles reales (Android/iOS).
+
+
+- **Actividades Pendientes**: 
+   * Implementación de User Management Service con validación integrada contra tabla InstitucionesAsociadas.
+   * Integracion completa de la aplicación móvil React Native con Expo SDK a Backend User Management Service.
+   * Configuración de API Gateway con autenticación JWT y rate limiting.
+   * Validación de métricas de latencia <1 segundo para registro con validación NIT.
+   * Implementación de Audit Service para trazabilidad de registros.
+   * Pruebas de concurrencia con 10 usuarios simultáneos.
 
 
 ### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**

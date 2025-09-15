@@ -379,7 +379,7 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 ```json
 {
   "userId": 1287,
-  "institucionId": 452,
+  "nit": "901234567",
   "rol": "usuario_institucional",
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "mensaje": "Registro exitoso"
@@ -438,7 +438,7 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
 ```json
 {
   "valid": true,
-  "institucionId": 452,
+  "nit": "901234567",
   "nombreInstitucion": "Clínica Central",
   "pais": "CO"
 }
@@ -459,7 +459,7 @@ Justificaciones y Razonamiento del "Diagrama de arquitectura Vista de Concurrenc
   "nombre": "Clínica Central",
   "email": "admin@clinicacentral.org",
   "passwordHash": "$2b$12$C4uK...",
-  "institucionId": 452,
+  "nit": "901234567",
   "rol": "usuario_institucional"
 }
 ```
