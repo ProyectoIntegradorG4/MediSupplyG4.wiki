@@ -14,10 +14,6 @@
 - **Resultados Obtenidos**: [Descripción de resultados]
 - **Métricas Clave**: [Lista de métricas clave]
 
-#### **Experimento 3: [Nombre del experimento]**
-- **Estado**: [Estado del experimento]
-- **Actividades Realizadas**: [Lista de actividades realizadas]
-- **Actividades Pendientes**: [Lista de actividades pendientes]
 
 ### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**
 
@@ -33,11 +29,6 @@
 - **Justificación**: [Descripción de la justificación]
 - **Acciones de Mejora**: [Lista de acciones de mejora]
 
-#### **ASR 3: [Descripción del ASR]**
-- **Resultado del Experimento**: [Descripción del resultado]
-- **Decisión de Diseño**: [Descripción de la decisión]
-- **Justificación**: [Descripción de la justificación]
-- **Acciones de Mejora**: [Lista de acciones de mejora]
 
 ## **2. Avances del prototipo versión web/móvil (40 puntos)**
 
@@ -111,16 +102,7 @@
 - **Ajuste 5**: [Descripción del ajuste]
 
 ## **4. Plan de trabajo y tablero (10 puntos)**
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
-- [ ] [Tarea del plan de trabajo]
+
 
 ## **5. Video con evidencias (10 puntos)**
-- [ ] [Evidencia del video]
-- [ ] [Evidencia del video]
-- [ ] [Evidencia del video]
-- [ ] [Evidencia del video]
-- [ ] [Evidencia del video]
-- [ ] [Evidencia del video]
+
