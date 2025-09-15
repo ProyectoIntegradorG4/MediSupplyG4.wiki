@@ -4,10 +4,26 @@
 
 ### **1.1. Avance en la ejecución de los experimentos que se realizaron para la validación de los ASR (15 puntos)**
 
-#### **Experimento 1: [Nombre del experimento]**
-- **Estado**: [Estado del experimento]
-- **Actividades Realizadas**: [Lista de actividades realizadas]
-- **Actividades Pendientes**: [Lista de actividades pendientes]
+#### **Experimento 1: Validación de Carga Masiva de Productos Médicos**
+- **Estado**: En progreso
+- **Actividades Realizadas**: 
+    * Diseño de microservicios en Python para ingestión y validación de productos.
+
+    * Configuración local de pruebas con Docker para paridad con AWS.
+
+    * Implementación del pipeline básico S3 → Step Functions (Map) → Lambdas → Aurora.
+
+    * Desarrollo de validaciones de idempotencia por sha256_file + hash_key.
+
+    * Captura y aislamiento de filas con errores (products_stg.errors) para trazabilidad.
+
+- **Actividades Pendientes**: 
+
+   * Despliegue completo en AWS con integración de API Gateway y Aurora Serverless v2.
+   * Ajuste de configuración de Lambdas: memoria, concurrencia y manejo de cuotas de servicio.
+   * Desarrollo del Frontend en React/TypeScript para monitoreo y panel de trazabilidad.
+   * Validación de métricas de latencia, throughput y disponibilidad bajo cargas ≥250K filas.
+   * Implementación de alertas y dashboards CloudWatch completos.
 
 #### **Experimento 2: [Nombre del experimento]**
 - **Estado**: [Estado del experimento]
@@ -17,11 +33,29 @@
 
 ### **1.2. Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR, indicando aquellas decisiones que merecen ser corregidas y/o revisadas. (15 puntos)**
 
-#### **ASR 1: [Descripción del ASR]**
-- **Resultado del Experimento**: [Descripción del resultado]
-- **Decisión de Diseño**: [Descripción de la decisión]
-- **Justificación**: [Descripción de la justificación]
-- **Acciones de Mejora**: [Lista de acciones de mejora]
+# **Experimento 1: Validación de Carga Masiva de Productos Médicos**
+
+#### **ASR 1: Disponibilidad y resiliencia del pipeline de carga masiva**
+- **Resultado del Experimento**: 
+    * Pipeline local funciona con paridad Docker, procesando lotes de hasta 50K filas de prueba
+    * Idempotencia y manejo de duplicados garantizados mediante unique_key y hashes.
+    * Trazabilidad end-to-end asegurada con import_id y logs correlacionados.
+
+- **Decisión de Diseño**: 
+    * Mantener arquitectura serverless en AWS: S3 + Lambda + Step Functions + Aurora Serverless v2.
+    * Exponer microservicios mediante API Gateway y preparar frontend para monitoreo.
+    * Paridad local opcional con Docker para desarrollo y pruebas rápidas.
+
+- **Justificación**: 
+    * Permite procesar volúmenes grandes de datos sin retrabajo manual y asegura cumplimiento regulatorio y trazabilidad.
+    * Cumple los ASRs críticos: disponibilidad ≥ 99.95%, latencia ≤ 2 s para consultas, escalabilidad controlada, integración con sistemas móviles y logísticos, y observabilidad completa.
+
+- **Acciones de Mejora**: 
+   * Desplegar y validar completamente en AWS para verificar desempeño real (250K filas / ≤20 min).
+   * Ajustar memoria y concurrencia de Lambdas según métricas de throughput y costos.
+   * Implementar panel de monitoreo y alertas en Frontend con React/TypeScript.
+   * Revisar límites de Aurora, locks y índices para optimizar COPY y UPSERT paginado.
+   * Evaluar métricas de errores y DLQ bajo carga completa, garantizar DLQ=0.
 
 #### **ASR 2: [Descripción del ASR]**
 - **Resultado del Experimento**: [Descripción del resultado]
