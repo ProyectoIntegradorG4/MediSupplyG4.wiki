@@ -101,74 +101,68 @@
 
 # Planificación de Sprints – Proyecto MediSupply
 
-Capacidad del equipo: **48h/semana × 4 integrantes = 192h por sprint de 2 semanas**  
-Sprint 3: 3 semanas → 288h  
-Capacidad total: 672h  
+# Resumen de Planificación de Sprints – Proyecto MediSupply
+
+El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
+
+- **Equipo de 4 personas** con **48 horas semanales por persona**.
+- **Capacidad total por sprint**:
+  - Sprint 1: 2 semanas → 96 horas
+  - Sprint 2: 2 semanas → 96 horas
+  - Sprint 3: 3 semanas → 144 horas
+- **Total de HU:** 112 puntos de historia
+- **Criterios de priorización:** funcionalidad crítica primero, luego cumplimiento de requisitos de calidad según documento.
+- **Dependencias:** Cada HU respeta el orden de precondiciones entre historias para garantizar que la funcionalidad esté disponible de forma incremental.
+
+## Sprint 1 (2 semanas – 96 h capacidad total del equipo)
+
+| HU | Nombre | Descripción | PHU | Horas | Prioridad | Dependencias |
+|----|--------|-------------|-----|-------|-----------|--------------|
+| HU-MOV-001 | Ingreso App Móvil | Como Usuario de la app móvil, quiero loguearme para acceder a la información | 5 | 15 | Alta | Ninguna |
+| HU-WEB-013 | Login App Web | Como Usuario de la app Web quiero loguearme | 5 | 15 | Alta | Ninguna |
+| HU-MOV-007 | Registro Cliente | Como Cliente Institucional quiero registrarme en la app móvil | 8 | 24 | Alta | HU-MOV-001 |
+| HU-WEB-001 | Registro Proveedores | Como Administrador de Compras quiero registrar proveedores | 5 | 15 | Media | HU-WEB-013 |
+| HU-WEB-003 | Carga Producto Individual | Como Administrador de Compras quiero cargar productos individualmente | 5 | 15 | Alta | HU-WEB-001 |
+| HU-WEB-006 | Registro Vendedores | Como Administrador de Ventas quiero registrar vendedores | 3 | 12 | Alta | HU-WEB-013 |
+
+**Total horas Sprint 1:** 96 h
 
 ---
 
-## **Sprint 1 – Funcionalidad básica y registro (2 semanas)**
+## Sprint 2 (2 semanas – 96 h capacidad total del equipo)
 
-| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
-|----|--------|----|-------|-----------|-----------------|
-| HU-MOV-001 | Ingreso App Movil | 5 | 15 | Alta | Req 3, Req 9 |
-| HU-MOV-007 | Registro de Cliente | 8 | 24 | Alta | Req 2, Req 3, Req 6 |
-| HU-WEB-001 | Registro de Proveedores | 5 | 15 | Media | Req 2, Req 3, Req 6 |
-| HU-WEB-003 | Carga de Productos Individual | 5 | 15 | Alta | Req 2, Req 3 |
-| HU-WEB-006 | Registro de Vendedores | 3 | 9 | Alta | Req 2, Req 3, Req 6 |
-| HU-WEB-013 | Login Web | 5 | 15 | Alta | Req 2, Req 3 |
-| HU-WEB-014 | Sistema de Autenticación | 5 | 15 | Alta | Req 2, Req 3 |
-| HU-WEB-015 | Sistema de Autorización | 5 | 15 | Alta | Req 2, Req 3 |
+| HU | Nombre | Descripción | PHU | Horas | Prioridad | Dependencias |
+|----|--------|-------------|-----|-------|-----------|--------------|
+| HU-MOV-002 | Consulta Clientes | Como Gerente de Cuenta quiero consultar clientes asignados | 5 | 15 | Media | HU-MOV-001, HU-MOV-007 |
+| HU-MOV-004 | Registro Visita Cliente | Como Gerente de Cuenta quiero registrar visitas | 3 | 9 | Media | HU-MOV-002 |
+| HU-MOV-005 | Creación Pedidos en Línea | Como Gerente de Cuenta quiero crear pedidos en línea | 5 | 15 | Media | HU-MOV-004 |
+| HU-MOV-008 | Creación de Pedido | Como Cliente Institucional quiero crear pedidos | 5 | 15 | Media | HU-MOV-007 |
+| HU-WEB-011 | Consulta Productos en Bodegas | Como Supervisor de Inventario quiero consultar productos en bodegas | 5 | 15 | Alta | HU-WEB-003 |
+| HU-WEB-004 | Carga Productos Masiva | Como Administrador de Compras quiero cargar productos masivamente | 8 | 24 | Alta | HU-WEB-003 |
+| HU-WEB-008 | Creación Planes de Venta | Como Administrador de Ventas quiero crear planes de venta | 5 | 7 | Baja | HU-WEB-006 |
 
-**Horas Totales Sprint 1:** 123h  
-**PHU Totales Sprint 1:** 41  
+**Total horas Sprint 2:** 96 h
 
 ---
 
-## **Sprint 2 – Pedidos y consultas iniciales (2 semanas)**
+## Sprint 3 (3 semanas – 144 h capacidad total del equipo)
 
-| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
-|----|--------|----|-------|-----------|-----------------|
-| HU-MOV-002 | Consulta de Clientes | 5 | 15 | Media | Req 3, Req 2 |
-| HU-MOV-004 | Registro de Visita a Cliente | 3 | 9 | Media | Req 2, Req 3 |
-| HU-MOV-005 | Creación de Pedidos en Línea | 5 | 15 | Media | Req 1, Req 2, Req 8 |
-| HU-MOV-008 | Creación de Pedido | 5 | 15 | Media | Req 1, Req 2, Req 3, Req 6, Req 8 |
-| HU-WEB-004 | Carga de Productos Masiva | 8 | 24 | Alta | Req 2, Req 3 |
-| HU-WEB-011 | Consulta y Localización de Productos | 5 | 15 | Alta | Req 2, Req 3, Req 5 |
-| HU-WEB-008 | Creación de Planes de Venta | 5 | 15 | Baja | Req 2, Req 3 |
-| HU-WEB-009 | Listado de Planes de Venta | 3 | 9 | Baja | Req 2, Req 3 |
-| HU-WEB-010 | Consulta de Reportes e Informes de Vendedores | 5 | 15 | Baja | Req 2, Req 3 |
+| HU | Nombre | Descripción | PHU | Horas | Prioridad | Dependencias |
+|----|--------|-------------|-----|-------|-----------|--------------|
+| HU-WEB-012 | Generación Rutas Entrega | Como Supervisor de Logística quiero generar rutas óptimas | 8 | 24 | Media | HU-MOV-005, HU-WEB-011 |
+| HU-MOV-003 | Consulta Ruta Visitas | Como Gerente de Cuenta quiero consultar ruta de visitas por fecha | 8 | 24 | Baja | HU-MOV-002, HU-WEB-012 |
+| HU-MOV-006 | Cargar Evidencia Foto/Video | Como Gerente de Cuenta quiero cargar evidencia y comentario | 8 | 24 | Baja | HU-MOV-004 |
+| HU-MOV-009 | Consulta Estado Pedidos | Como Cliente Institucional quiero consultar estado de pedidos | 3 | 9 | Baja | HU-MOV-008 |
+| HU-MOV-010 | Consulta Entregas Programadas | Como Cliente Institucional quiero consultar entregas | 3 | 9 | Baja | HU-MOV-008 |
+| HU-WEB-010 | Consulta Reportes Vendedores | Como Supervisor de Ventas quiero consultar reportes | 5 | 15 | Baja | HU-WEB-008 |
+| HU-WEB-014 | Sistema Autenticación | Como Administrador quiero un sistema de autenticación | 5 | 15 | Alta | HU-WEB-013 |
+| HU-WEB-015 | Sistema Autorización | Como Administrador quiero un sistema de autorización | 5 | 15 | Alta | HU-WEB-014 |
+| HU-WEB-002 | Listado Proveedores | Como Administrador de Compras quiero consultar proveedores | 3 | 9 | Baja | HU-WEB-001 |
+| HU-WEB-005 | Lista de Productos | Como Administrador de Compras quiero consultar listado de productos | 3 | 9 | Baja | HU-WEB-003 |
+| HU-WEB-007 | Listar Vendedores | Como Administrador de Ventas quiero consultar vendedores | 3 | 9 | Baja | HU-WEB-006 |
 
-**Horas Totales Sprint 2:** 132h  
-**PHU Totales Sprint 2:** 44  
+**Total horas Sprint 3:** 144 h
 
----
-
-## **Sprint 3 – Rutas, evidencia, entregas y optimización logística (3 semanas)**
-
-| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
-|----|--------|----|-------|-----------|-----------------|
-| HU-MOV-003 | Consulta de Ruta de Visita | 8 | 24 | Baja | Req 2, Req 1, Req 3 |
-| HU-MOV-006 | Cargar Evidencia Foto/Video y Redactar Comentario | 8 | 24 | Baja | Req 2, Req 3 |
-| HU-MOV-009 | Consulta de Estados de Pedidos | 3 | 9 | Baja | Req 2, Req 3, Req 7 |
-| HU-MOV-010 | Consulta de Entregas Programadas | 3 | 9 | Baja | Req 2, Req 3 |
-| HU-WEB-002 | Listado de Proveedores | 3 | 9 | Baja | Req 2, Req 3 |
-| HU-WEB-005 | Lista de Productos | 3 | 9 | Baja | Req 2, Req 3 |
-| HU-WEB-007 | Listar Vendedores | 3 | 9 | Baja | Req 2, Req 3 |
-| HU-WEB-012 | Generación de Rutas de Entrega | 8 | 24 | Media | Req 1, Req 2, Req 3 |
-
-**Horas Totales Sprint 3:** 117h  
-**PHU Totales Sprint 3:** 39  
-
----
-
-## **Resumen por Sprint**
-
-| Sprint | Duración | Capacidad Horas | Horas Asignadas | PHU Totales |
-|--------|----------|----------------|----------------|------------|
-| 1 | 2 semanas | 192h | 123h | 41 |
-| 2 | 2 semanas | 192h | 132h | 44 |
-| 3 | 3 semanas | 288h | 117h | 39 |
 
 ### **4.2. Versión inicial del detalle de historias de usuario refinadas para el Sprint 1 del Proyecto II (10 puntos)**
 
