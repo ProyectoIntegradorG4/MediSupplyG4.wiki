@@ -99,23 +99,76 @@
 
 ### **4.1. Versión inicial del plan de trabajo para los sprints 1, 2 y 3 de Proyecto Final 2 (10 puntos)**
 
-#### **Sprint 1 (Semanas 9-10): [Nombre del Sprint]**
-- **Objetivo**: [Descripción del objetivo]
-- **Entregables**: [Lista de entregables]
-- **Equipo**: [Descripción del equipo]
-- **Duración**: [Duración del sprint]
+# Planificación de Sprints – Proyecto MediSupply
 
-#### **Sprint 2 (Semanas 11-12): [Nombre del Sprint]**
-- **Objetivo**: [Descripción del objetivo]
-- **Entregables**: [Lista de entregables]
-- **Equipo**: [Descripción del equipo]
-- **Duración**: [Duración del sprint]
+Capacidad del equipo: **48h/semana × 4 integrantes = 192h por sprint de 2 semanas**  
+Sprint 3: 3 semanas → 288h  
+Capacidad total: 672h  
 
-#### **Sprint 3 (Semanas 13-14): [Nombre del Sprint]**
-- **Objetivo**: [Descripción del objetivo]
-- **Entregables**: [Lista de entregables]
-- **Equipo**: [Descripción del equipo]
-- **Duración**: [Duración del sprint]
+---
+
+## **Sprint 1 – Funcionalidad básica y registro (2 semanas)**
+
+| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
+|----|--------|----|-------|-----------|-----------------|
+| HU-MOV-001 | Ingreso App Movil | 5 | 15 | Alta | Req 3, Req 9 |
+| HU-MOV-007 | Registro de Cliente | 8 | 24 | Alta | Req 2, Req 3, Req 6 |
+| HU-WEB-001 | Registro de Proveedores | 5 | 15 | Media | Req 2, Req 3, Req 6 |
+| HU-WEB-003 | Carga de Productos Individual | 5 | 15 | Alta | Req 2, Req 3 |
+| HU-WEB-006 | Registro de Vendedores | 3 | 9 | Alta | Req 2, Req 3, Req 6 |
+| HU-WEB-013 | Login Web | 5 | 15 | Alta | Req 2, Req 3 |
+| HU-WEB-014 | Sistema de Autenticación | 5 | 15 | Alta | Req 2, Req 3 |
+| HU-WEB-015 | Sistema de Autorización | 5 | 15 | Alta | Req 2, Req 3 |
+
+**Horas Totales Sprint 1:** 123h  
+**PHU Totales Sprint 1:** 41  
+
+---
+
+## **Sprint 2 – Pedidos y consultas iniciales (2 semanas)**
+
+| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
+|----|--------|----|-------|-----------|-----------------|
+| HU-MOV-002 | Consulta de Clientes | 5 | 15 | Media | Req 3, Req 2 |
+| HU-MOV-004 | Registro de Visita a Cliente | 3 | 9 | Media | Req 2, Req 3 |
+| HU-MOV-005 | Creación de Pedidos en Línea | 5 | 15 | Media | Req 1, Req 2, Req 8 |
+| HU-MOV-008 | Creación de Pedido | 5 | 15 | Media | Req 1, Req 2, Req 3, Req 6, Req 8 |
+| HU-WEB-004 | Carga de Productos Masiva | 8 | 24 | Alta | Req 2, Req 3 |
+| HU-WEB-011 | Consulta y Localización de Productos | 5 | 15 | Alta | Req 2, Req 3, Req 5 |
+| HU-WEB-008 | Creación de Planes de Venta | 5 | 15 | Baja | Req 2, Req 3 |
+| HU-WEB-009 | Listado de Planes de Venta | 3 | 9 | Baja | Req 2, Req 3 |
+| HU-WEB-010 | Consulta de Reportes e Informes de Vendedores | 5 | 15 | Baja | Req 2, Req 3 |
+
+**Horas Totales Sprint 2:** 132h  
+**PHU Totales Sprint 2:** 44  
+
+---
+
+## **Sprint 3 – Rutas, evidencia, entregas y optimización logística (3 semanas)**
+
+| ID | Nombre | PHU | Horas | Prioridad | Requisito Calidad |
+|----|--------|----|-------|-----------|-----------------|
+| HU-MOV-003 | Consulta de Ruta de Visita | 8 | 24 | Baja | Req 2, Req 1, Req 3 |
+| HU-MOV-006 | Cargar Evidencia Foto/Video y Redactar Comentario | 8 | 24 | Baja | Req 2, Req 3 |
+| HU-MOV-009 | Consulta de Estados de Pedidos | 3 | 9 | Baja | Req 2, Req 3, Req 7 |
+| HU-MOV-010 | Consulta de Entregas Programadas | 3 | 9 | Baja | Req 2, Req 3 |
+| HU-WEB-002 | Listado de Proveedores | 3 | 9 | Baja | Req 2, Req 3 |
+| HU-WEB-005 | Lista de Productos | 3 | 9 | Baja | Req 2, Req 3 |
+| HU-WEB-007 | Listar Vendedores | 3 | 9 | Baja | Req 2, Req 3 |
+| HU-WEB-012 | Generación de Rutas de Entrega | 8 | 24 | Media | Req 1, Req 2, Req 3 |
+
+**Horas Totales Sprint 3:** 117h  
+**PHU Totales Sprint 3:** 39  
+
+---
+
+## **Resumen por Sprint**
+
+| Sprint | Duración | Capacidad Horas | Horas Asignadas | PHU Totales |
+|--------|----------|----------------|----------------|------------|
+| 1 | 2 semanas | 192h | 123h | 41 |
+| 2 | 2 semanas | 192h | 132h | 44 |
+| 3 | 3 semanas | 288h | 117h | 39 |
 
 ### **4.2. Versión inicial del detalle de historias de usuario refinadas para el Sprint 1 del Proyecto II (10 puntos)**
 
