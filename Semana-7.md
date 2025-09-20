@@ -68,6 +68,9 @@
 |--------------|--------|-------------------------------------------------------------------|
 | De carga     | 361 ms |<img width="1326" height="766" alt="Cargue 1000 productos" src="https://github.com/user-attachments/assets/14ea3bef-f9fc-4063-98e0-e252a490ebe1" />|
 | De validación|278 ms|<img width="1326" height="766" alt="valicacion 1000" src="https://github.com/user-attachments/assets/d46abdf1-fab4-4094-a985-717cce387f30" />|
+| De insercción| 172 ms|
+<img width="1132" height="520" alt="Inserccción 1000" src="https://github.com/user-attachments/assets/82ee871d-8c57-45f5-a803-ec851e0baa7f" />|
+
 
 
 
