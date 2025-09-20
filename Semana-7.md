@@ -63,9 +63,7 @@
 - **Evidencias**: 
 | No. Registros | Tiempo | Imagen de evidencia | 
 |---------------|--------|---------------------|
-|               |        |                
-<img width="1326" height="766" alt="Cargue 1000 productos" src="https://github.com/user-attachments/assets/14ea3bef-f9fc-4063-98e0-e252a490ebe1" />
-     |
+|1000 registros | 361 ms |<img width="1326" height="766" alt="Cargue 1000 productos" src="https://github.com/user-attachments/assets/14ea3bef-f9fc-4063-98e0-e252a490ebe1" />|
 
 
 #### **Experimento 2: [Nombre del experimento]**
