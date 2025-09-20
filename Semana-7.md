@@ -50,7 +50,7 @@
 
 ### **2.1. Evidencias de la experimentación (10 puntos)**
 
-#### **Experimento 1: [Nombre del experimento]**
+#### **Experimento 1:  Validación de Carga Masiva de Productos Médicos**
 
 - **Estado**: Finalizado
 
