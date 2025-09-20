@@ -173,19 +173,121 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 ### **4.2. Versión inicial del detalle de historias de usuario refinadas para el Sprint 1 del Proyecto II (10 puntos)**
 
 
-#### **Historias de Usuario Refinadas para Sprint 1**
-- **HU-001**: [Descripción de la historia de usuario]
-- **HU-002**: [Descripción de la historia de usuario]
-- **HU-003**: [Descripción de la historia de usuario]
-- **HU-004**: [Descripción de la historia de usuario]
-- **HU-005**: [Descripción de la historia de usuario]
+# Sprint 1 – Detalle de Historias de Usuario (Versión inicial)
 
-#### **Criterios de Aceptación**
-- **HU-001**: [Criterios de aceptación]
-- **HU-002**: [Criterios de aceptación]
-- **HU-003**: [Criterios de aceptación]
-- **HU-004**: [Criterios de aceptación]
-- **HU-005**: [Criterios de aceptación]
+**Duración:** 2 semanas  
+**Capacidad del equipo:** 96 h  
+**Objetivo:** Funcionalidad básica de acceso, registro de usuarios y carga inicial de datos críticos.
+
+---
+
+## HU-MOV-001 – Ingreso App Móvil
+**Como:** Usuario de la app móvil  
+**Quiero:** Loguearme  
+**Para:** Tener acceso a la información  
+
+**Detalles:**
+- PHU: 5  
+- Horas: 15  
+- Prioridad: Alta  
+- Dependencias: Ninguna  
+- **Criterios de Aceptación:**  
+  1. Usuario puede ingresar con credenciales válidas.  
+  2. Mensaje de error para credenciales incorrectas.  
+  3. Acceso al dashboard tras login.  
+  4. Tiempo de respuesta < 3s.  
+  5. Soporta hasta 100 usuarios concurrentes.
+
+---
+
+## HU-WEB-013 – Login App Web
+**Como:** Usuario de la app web  
+**Quiero:** Loguearme  
+**Para:** Acceder a funcionalidades administrativas  
+
+**Detalles:**
+- PHU: 5  
+- Horas: 15  
+- Prioridad: Alta  
+- Dependencias: Ninguna  
+- **Criterios de Aceptación:**  
+  1. Validación de usuario y contraseña.  
+  2. Mensaje de error para credenciales inválidas.  
+  3. Acceso a página principal.  
+  4. Control de acceso por roles.
+
+---
+
+## HU-MOV-007 – Registro Cliente
+**Como:** Cliente institucional  
+**Quiero:** Registrarme en la app móvil  
+**Para:** Acceder a servicios de autogestión y pedidos  
+
+**Detalles:**
+- PHU: 8  
+- Horas: 24  
+- Prioridad: Alta  
+- Dependencias: HU-MOV-001  
+- **Criterios de Aceptación:**  
+  1. Registro de nombre, NIT, dirección y contacto.  
+  2. Validación automática de NIT.  
+  3. Confirmación de registro exitoso.  
+  4. Información disponible para futuras consultas.
+
+---
+
+## HU-WEB-001 – Registro Proveedores
+**Como:** Administrador de Compras  
+**Quiero:** Registrar proveedores  
+**Para:** Mantener portafolio actualizado para adquisiciones  
+
+**Detalles:**
+- PHU: 5  
+- Horas: 15  
+- Prioridad: Media  
+- Dependencias: HU-WEB-013  
+- **Criterios de Aceptación:**  
+  1. Registro de nombre, NIT, país y contacto.  
+  2. Validación de campos obligatorios.  
+  3. Confirmación de registro exitoso.  
+  4. Proveedor disponible en listado.
+
+---
+
+## HU-WEB-003 – Carga Producto Individual
+**Como:** Administrador de Compras  
+**Quiero:** Cargar productos individualmente  
+**Para:** Mantener catálogo actualizado de productos  
+
+**Detalles:**
+- PHU: 5  
+- Horas: 15  
+- Prioridad: Alta  
+- Dependencias: HU-WEB-001  
+- **Criterios de Aceptación:**  
+  1. Registro de nombre, código, categoría, unidad, precio y condiciones de almacenamiento.  
+  2. Validación de campos obligatorios y SKU único.  
+  3. Confirmación visual de carga.  
+  4. Producto disponible en inventario.
+
+---
+
+## HU-WEB-006 – Registro Vendedores
+**Como:** Administrador de Ventas  
+**Quiero:** Registrar vendedores  
+**Para:** Gestionar la fuerza comercial  
+
+**Detalles:**
+- PHU: 3  
+- Horas: 12  
+- Prioridad: Alta  
+- Dependencias: HU-WEB-013  
+- **Criterios de Aceptación:**  
+  1. Registro de nombre, correo, teléfono y región.  
+  2. Validación de campos obligatorios.  
+  3. Confirmación de registro.  
+  4. Vendedor disponible para asignación y consultas.
+
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
 - [ ] [Tarea del plan de trabajo]
