@@ -127,7 +127,8 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 | HU-WEB-006 | Registro Vendedores | Como Administrador de Ventas quiero registrar vendedores | 3 | 12 | Alta | HU-WEB-013 |
 
 **Total horas Sprint 1:** 120 h
-** Nota: este sprint muestra más de la capacidad del equipo, pero alguna HU ya se adelantaron en los experimentos, solo sería reinarlas. 
+
+** Nota**: este sprint muestra más de la capacidad del equipo, pero algunas HU ya se adelantaron en los experimentos, solo sería reinarlas. 
 
 ---
 
