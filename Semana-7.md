@@ -172,21 +172,6 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 
 ### **4.2. Versión inicial del detalle de historias de usuario refinadas para el Sprint 1 del Proyecto II (10 puntos)**
 
-# Sprint 1 – Detalle de Historias de Usuario (Versión inicial)
-
-**Duración:** 2 semanas  
-**Capacidad del equipo:** 96 h  
-**Objetivo:** Funcionalidad básica de acceso, registro de usuarios y carga inicial de datos críticos.
-
-| HU | Nombre | Como | Quiero | Para | PHU | Horas | Prioridad | Dependencias | Criterios de Aceptación |
-|----|--------|------|--------|------|-----|-------|-----------|--------------|------------------------|
-| HU-MOV-001 | Ingreso App Móvil | Usuario de la app móvil | Loguearme | Tener acceso a la información | 5 | 15 | Alta | Ninguna | 1. Usuario puede ingresar con credenciales válidas<br>2. Mensaje de error para credenciales incorrectas<br>3. Acceso al dashboard tras login<br>4. Tiempo de respuesta < 3s<br>5. Soporta hasta 100 usuarios concurrentes |
-| HU-WEB-013 | Login App Web | Usuario de la app web | Loguearme | Acceder a funcionalidades administrativas | 5 | 15 | Alta | Ninguna | 1. Validación de usuario y contraseña<br>2. Mensaje de error para credenciales inválidas<br>3. Acceso a página principal<br>4. Control de acceso por roles |
-| HU-MOV-007 | Registro Cliente | Cliente institucional | Registrarme en la app móvil | Acceder a servicios de autogestión y pedidos | 8 | 24 | Alta | HU-MOV-001 | 1. Registro de nombre, NIT, dirección y contacto<br>2. Validación automática de NIT<br>3. Confirmación de registro exitoso<br>4. Información disponible para futuras consultas |
-| HU-WEB-001 | Registro Proveedores | Administrador de Compras | Registrar proveedores | Mantener portafolio actualizado para adquisiciones | 5 | 15 | Media | HU-WEB-013 | 1. Registro de nombre, NIT, país y contacto<br>2. Validación de campos obligatorios<br>3. Confirmación de registro exitoso<br>4. Proveedor disponible en listado |
-| HU-WEB-003 | Carga Producto Individual | Administrador de Compras | Cargar productos individualmente | Mantener catálogo actualizado de productos | 5 | 15 | Alta | HU-WEB-001 | 1. Registro de nombre, código, categoría, unidad, precio y condiciones de almacenamiento<br>2. Validación de campos obligatorios y SKU único<br>3. Confirmación visual de carga<br>4. Producto disponible en inventario |
-| HU-WEB-006 | Registro Vendedores | Administrador de Ventas | Registrar vendedores | Gestionar la fuerza comercial | 3 | 12 | Alta | HU-WEB-013 | 1. Registro de nombre, correo, teléfono y región<br>2. Validación de campos obligatorios<br>3. Confirmación de registro<br>4. Vendedor disponible para asignación y consultas |
-
 
 #### **Historias de Usuario Refinadas para Sprint 1**
 - **HU-001**: [Descripción de la historia de usuario]
