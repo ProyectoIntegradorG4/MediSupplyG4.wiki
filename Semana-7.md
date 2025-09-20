@@ -61,7 +61,10 @@
 
 ### **2.2. Análisis de resultados indicando si se cumplieron o no las hipótesis de diseño (10 puntos)**
 
-#### **Hipótesis 1:** Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + Step Functions + Lambdas → Aurora PostgreSQL, expuesta vía API Gateway con microservicios en Python y frontend en React— y mantenemos paridad local opcional con Docker, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs de disponibilidad, latencia, escalabilidad e integración.
+#### **Hipótesis 1:**
+
+Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + Step Functions + Lambdas → Aurora PostgreSQL, expuesta vía API Gateway con microservicios en Python y frontend en React— y mantenemos paridad local opcional con Docker, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs de disponibilidad, latencia, escalabilidad e integración.
+
 - **Resultado**: [Estado de cumplimiento]
 - **Análisis**: [Descripción del análisis]
 - **Impacto**: [Descripción del impacto]
