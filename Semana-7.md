@@ -272,6 +272,25 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 
 ---
 
+## HU-WEB-004 – Carga Productos Masiva
+**Como:** Administrador de Compras  
+**Quiero:** Cargar productos médicos de manera masiva  
+**Para:** Mantener un catálogo actualizado de productos disponibles  
+
+**Detalles:**
+- PHU: 8  
+- Horas: 24  
+- Prioridad: Alta  
+- Dependencias: HU-WEB-003  
+- **Criterios de Aceptación:**  
+  1. Posibilidad de cargar múltiples productos desde archivo CSV/Excel.  
+  2. Validación de cada registro antes de su inclusión.  
+  3. Confirmación de carga exitosa con reporte de errores si existen.  
+  4. Productos disponibles en inventario inmediatamente después de la carga.  
+  5. Tiempo de carga optimizado (< 3 segundos por lote inicial de prueba).
+
+---
+
 ## HU-WEB-006 – Registro Vendedores
 **Como:** Administrador de Ventas  
 **Quiero:** Registrar vendedores  
@@ -287,6 +306,7 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
   2. Validación de campos obligatorios.  
   3. Confirmación de registro.  
   4. Vendedor disponible para asignación y consultas.
+
 
 
 ## **5. Plan de trabajo y tablero (10 puntos)**
