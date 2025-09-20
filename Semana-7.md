@@ -128,7 +128,7 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 
 **Total horas Sprint 1:** 120 h
 
-** Nota**: este sprint muestra más de la capacidad del equipo, pero algunas HU ya se adelantaron en los experimentos, solo sería reinarlas. 
+**Nota**: este sprint muestra más de la capacidad del equipo, pero algunas HU ya se adelantaron en los experimentos, solo sería reinarlas. 
 
 ---
 
