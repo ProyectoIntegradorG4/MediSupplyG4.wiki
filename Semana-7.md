@@ -122,7 +122,8 @@ El proyecto MediSupply se ha planificado en **3 sprints**, considerando:
 | HU-WEB-013 | Login App Web | Como Usuario de la app Web quiero loguearme | 5 | 15 | Alta | Ninguna |
 | HU-MOV-007 | Registro Cliente | Como Cliente Institucional quiero registrarme en la app móvil | 8 | 24 | Alta | HU-MOV-001 |
 | HU-WEB-001 | Registro Proveedores | Como Administrador de Compras quiero registrar proveedores | 5 | 15 | Media | HU-WEB-013 |
-| HU-WEB-003 | Carga Producto Individual | Como Administrador de Compras quiero cargar productos individualmente | 5 | 15 | Alta | HU-WEB-001 |
+| HU-WEB-003 | Carga Producto Individual | Como Administrador de Compras quiero cargar productos individualmente | 5 | 15 | Alta | HU-WEB-001|
+| HU-WEB-004 | Carga de productos masivos | Como Administrador de comparas quiero cargar producto médicos de manera masiva | 8 | 24| Alta| HU-WEB-003|
 | HU-WEB-006 | Registro Vendedores | Como Administrador de Ventas quiero registrar vendedores | 3 | 12 | Alta | HU-WEB-013 |
 
 **Total horas Sprint 1:** 96 h
