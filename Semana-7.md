@@ -62,13 +62,14 @@
 - **Resultados Finales**: [Descripción de resultados finales]
 - **Evidencias**: 
 
-* Proceso 1000 registros
+* Proceso 50 K registros En Local con Docker
 
 | Microservico | Tiempo | Imagen de evidencia                                               | 
 |--------------|--------|-------------------------------------------------------------------|
-| De carga     | 361 ms |<img width="1326" height="766" alt="Cargue 1000 productos" src="https://github.com/user-attachments/assets/14ea3bef-f9fc-4063-98e0-e252a490ebe1" />|
-| De validación|278 ms|<img width="1326" height="766" alt="valicacion 1000" src="https://github.com/user-attachments/assets/d46abdf1-fab4-4094-a985-717cce387f30" />|
-| De insercción| 172 ms|<img width="1132" height="520" alt="Inserccción 1000" src="https://github.com/user-attachments/assets/82ee871d-8c57-45f5-a803-ec851e0baa7f" />|
+| De carga     | 9.53 ms s|<img width="1065" height="653" alt="250 K Registros - carga" src="https://github.com/user-attachments/assets/7a94514b-0fe5-4680-8b37-5497b7b7733f" />|
+| De validación| 14.88 s|<img width="1068" height="665" alt="50 K  validacion" src="https://github.com/user-attachments/assets/2aed86e5-197f-43da-bad7-445b8144961b" />|
+| De insercción| 7.95 s|<img width="1065" height="548" alt="50 k inser" src="https://github.com/user-attachments/assets/821ce410-5cc9-46f5-8887-f9162db450f1" />|
+
 
 
 
