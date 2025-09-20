@@ -51,6 +51,16 @@
 ### **2.1. Evidencias de la experimentación (10 puntos)**
 
 #### **Experimento 1: [Nombre del experimento]**
+
+- **Estado**: Finalizado
+
+- **Repositorios:**
+[BackEnd](https://github.com/ProyectoIntegradorG4/backend)
+
+- **Colección de postman para probar el experimento**
+
+[Colección Postman](https://app.getpostman.com/join-team?invite_code=2728f21e13b34202b10d82f8f13f453896e881a0a658f1a775566e450ff05109&target_code=7504702449a1c4cf0765f9edeb4ef59f)
+
 - **Resultados Finales**: [Descripción de resultados finales]
 - **Evidencias**: [Lista de evidencias]
 
