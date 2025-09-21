@@ -60,9 +60,8 @@
 - **Colección de postman para probar el experimento:** [Colección Postman](https://app.getpostman.com/join-team?invite_code=2728f21e13b34202b10d82f8f13f453896e881a0a658f1a775566e450ff05109&target_code=7504702449a1c4cf0765f9edeb4ef59f)
 
 - **Resultados Finales**: [Descripción de resultados finales]
-- **Evidencias**: 
 
-* Proceso 50 K registros En Local con Docker
+- **Evidencias**: Proceso 50 K registros en Local con Docker
 
 | Microservico | Tiempo | Imagen de evidencia                                               | 
 |--------------|--------|-------------------------------------------------------------------|
