@@ -95,9 +95,9 @@ Si implementamos un pipeline basado en microservicios Python, con orquestación 
   - **Inserción en tabla final:** 33,268 registros en 7.95 s → ~4,180 filas/s  
 - Se mantiene la idempotencia y la trazabilidad por `import_id` y `SHA256`.
 
----
 
-### **2. Resultados del Experimento**
+**Resultados del Experimento**
+
 | Microservicio | Registros procesados | Tiempo (s) | Observaciones |
 |---------------|-------------------|------------|---------------|
 | Cargue        | 50,000            | 9.53       | CSV cargado correctamente, validación preliminar de campos completada |
