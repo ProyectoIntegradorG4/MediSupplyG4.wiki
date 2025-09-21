@@ -123,6 +123,20 @@ Productos Inválidos: ██████████████ 16,732
 
 - Trazabilidad: Cada fila tiene import_id único; errores y resultados validados pueden ser auditados.
 
+
+**Tácticas Aplicadas**
+
+- Uso de funciones safe_float y safe_int para normalización de datos.
+
+- Validación de campos críticos: sku, name, category, import_id, unit_price, expiration_date, cold_chain_required.
+
+- Captura de errores en tabla products_stg_errors para filas inválidas sin detener el flujo.
+
+- Idempotencia mediante import_id para evitar inserciones duplicadas.
+
+- Procesamiento parcial: solo los registros validados se insertan en la tabla final products y se marcan como processed en products_stg.
+
+
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
 
 - **Cumplimiento**: [Descripción del cumplimiento]
