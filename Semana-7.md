@@ -139,37 +139,23 @@ Productos Inválidos: ██████████████ 16,732
 
 ### **Resultados con carga en local de 250 K - implementada en AWS** 
 
-### Diagrama de arquitectura
+### Explicación de arquitectura
 
-flowchart LR
-    subgraph VPC ["MediSupply VPC"]
-        direction TB
-        subgraph PublicSubnet ["Subred Pública"]
-            APIGW[API Gateway]
-            Internet["Internet"]
-        end
+1. API Gateway está en la subred pública, expone los endpoints /upload-csv, /validate y /upsert.
 
-        subgraph PrivateSubnet ["Subred Privada"]
-            LambdaCarga[Lambda: CargaMicroservice]
-            LambdaVal[Lambda: ValidatorMicroservice]
-            LambdaUpsert[Lambda: UpserterMicroservice]
-            AuroraDB[(Aurora PostgreSQL)]
-            NatGW[NAT Gateway]
-        end
-    end
+2. Cada Lambda está en la subred privada, conectada a Aurora PostgreSQL para procesar la información de products_stg y products.
 
-    Internet --> APIGW
-    APIGW --> LambdaCarga
-    APIGW --> LambdaVal
-    APIGW --> LambdaUpsert
+3. NAT Gateway permite que las Lambdas privadas salgan a internet si necesitan descargar dependencias externas o conectarse a servicios AWS.
 
-    LambdaCarga --> AuroraDB
-    LambdaVal --> AuroraDB
-    LambdaUpsert --> AuroraDB
+4. CloudWatch Logs recibe los logs de las tres Lambdas para trazabilidad y métricas de observabilidad.
 
-    LambdaCarga -->|CloudWatch Logs| LogsCW[CloudWatch]
-    LambdaVal -->|CloudWatch Logs| LogsCW
-    LambdaUpsert -->|CloudWatch Logs| LogsCW
+5. Aurora PostgreSQL almacena:
+
+   * La tabla staging (products_stg)
+
+   * La tabla de errores (products_stg_errors)
+
+   * La tabla final (products)
 
 
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
