@@ -112,10 +112,11 @@ Productos Inválidos: ██████████████ 16,732
 
 
 
-## **Informe del Experimento 2 : Carga Masiva de Productos Médicos – MediSupply**
-- **Resultado**: [Estado de cumplimiento]
-- **Análisis**: [Descripción del análisis]
-- **Impacto**: [Descripción del impacto]
+## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
+
+- **Cumplimiento**: [Descripción del cumplimiento]
+- **Hipótesis de diseño**: [Descripción del impacto]
+- **Resultado**: [Estado resultados]
 
 
 ## **3. Documento de arquitectura ajustado (20 puntos)**
