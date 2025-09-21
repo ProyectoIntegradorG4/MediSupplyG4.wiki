@@ -71,8 +71,6 @@
 | De insercción| 7.95 s|<img width="1065" height="548" alt="50 k inser" src="https://github.com/user-attachments/assets/821ce410-5cc9-46f5-8887-f9162db450f1" />|
 
 
-
-
 #### **Experimento 2: [Nombre del experimento]**
 - **Resultados Finales**: [Descripción de resultados finales]
 - **Evidencias**: [Lista de evidencias]
@@ -81,6 +79,8 @@
 ### **2.2. Análisis de resultados indicando si se cumplieron o no las hipótesis de diseño (10 puntos)**
 
 ## **Informe del Experimento 1 : Carga Masiva de Productos Médicos – MediSupply**
+
+**### Resultados con carda en local de 50 K** 
 
 **Hipótesis de diseño:**  
 
@@ -111,6 +111,17 @@ Productos Validados: ███████████████████�
 Productos Inválidos: ██████████████ 16,732
 
 
+**Análisis de Resultados**
+
+- Tiempos de procesamiento: Todos los microservicios superan la meta mínima de 12,500 filas/min (~208 filas/s) para volúmenes de prueba de 50k, con latencia baja por fila.
+
+- Errores: ~33% de registros inválidos principalmente por requerimiento de cadena de frío y fechas de expiración; correctamente aislados y trazados.
+
+- Escalabilidad: Con 50k registros, el sistema muestra capacidad de paralelismo y manejo de carga; proyectable a 250k registros con ajuste de concurrencia y lotes en Aurora.
+
+- Disponibilidad: Servicio estable sin interrupciones durante las pruebas.
+
+- Trazabilidad: Cada fila tiene import_id único; errores y resultados validados pueden ser auditados.
 
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
 
