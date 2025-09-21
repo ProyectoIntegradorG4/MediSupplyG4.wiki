@@ -36,7 +36,7 @@ Los puntos de sensibilidad clave son: la variabilidad y calidad de datos, la cap
 
       - Motivo: sector salud = auditoría y cumplimiento. Necesitas demostrar qué entró, qué se rechazó y por qué.
 
-      -  Métrica mínima útil: rows_processed, rows_error, duration_per_state, aurora_cpu, lambda_throttles, dlq_depth. Con eso sabes si el  límite es datos, compute, DB o cuotas.
+      -  Métrica mínima útil: rows_processed, rows_error, duration_per_state, aurora_cpu, lambda_throttles, dlq_depth. Con eso sabemos si el  límite es datos, compute, DB o cuotas.
      
 
 
