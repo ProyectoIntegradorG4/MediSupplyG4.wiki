@@ -80,7 +80,7 @@
 
 ## **Informe del Experimento 1 : Carga Masiva de Productos Médicos – MediSupply**
 
-**### Resultados con carga en local de 50 K - implementada en Docker** 
+### **Resultados con carga en local de 50 K - implementada en Docker** 
 
 **Hipótesis de diseño:**  
 
@@ -137,7 +137,7 @@ Productos Inválidos: ██████████████ 16,732
 - Trazabilidad: Cada fila tiene import_id único; errores y resultados validados pueden ser auditados.
 
 
-**### Resultados con carga en local de 250 K - implementada en AWS** 
+### **Resultados con carga en local de 250 K - implementada en AWS** 
 
 
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
