@@ -107,6 +107,7 @@ Si implementamos un pipeline basado en microservicios Python, con orquestación 
 **Gráfica de Distribución de Productos Validados vs Inválidos:**
 
 Productos Validados: ██████████████████████████████ 33,268
+
 Productos Inválidos: ██████████████ 16,732
 
 
