@@ -80,7 +80,7 @@
 
 ## **Informe del Experimento 1 : Carga Masiva de Productos Médicos – MediSupply**
 
-**### Resultados con carda en local de 50 K** 
+**### Resultados con carga en local de 50 K - implementada en Docker** 
 
 **Hipótesis de diseño:**  
 
