@@ -85,6 +85,35 @@
 
 Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + Step Functions + Lambdas → Aurora PostgreSQL, expuesta vía API Gateway con microservicios en Python y frontend en React— y mantenemos paridad local opcional con Docker, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs de disponibilidad, latencia, escalabilidad e integración.
 
+## **Informe del Experimento: Carga Masiva de Productos Médicos – MediSupply**
+
+### **1. Hipótesis de Diseño**
+**Hipótesis:**  
+Si implementamos un pipeline basado en microservicios Python, con orquestación serverless (Lambdas) y paridad local con Docker, y conectividad a Aurora PostgreSQL para staging y consolidación, entonces podremos procesar cargas masivas de productos médicos (≥ 50,000 filas) cumpliendo los objetivos de disponibilidad, latencia, escalabilidad y trazabilidad, con errores ≤ 0.1% y DLQ=0.  
+
+**Cumplimiento:**  
+- La hipótesis se cumple parcialmente para el volumen de prueba de 50,000 registros.  
+- El sistema ingirió, validó e insertó correctamente los registros con tiempos aceptables:  
+  - **Carga en microservicio de ingesta:** 50,000 filas en 9.53 s → ~5,250 filas/s  
+  - **Validación:** 50,000 filas en 14.88 s → ~3,360 filas/s  
+  - **Inserción en tabla final:** 33,268 registros en 7.95 s → ~4,180 filas/s  
+- Se mantiene la idempotencia y la trazabilidad por `import_id` y `SHA256`.
+
+---
+
+### **2. Resultados del Experimento**
+| Microservicio | Registros procesados | Tiempo (s) | Observaciones |
+|---------------|-------------------|------------|---------------|
+| Cargue        | 50,000            | 9.53       | CSV cargado correctamente, validación preliminar de campos completada |
+| Validator     | 50,000            | 14.88      | 33,268 válidos, 16,732 inválidos. Errores registrados en tabla `products_stg_errors` |
+| Inserción     | 33,268            | 7.95       | Inserción en tabla `products` exitosa. Registros validados marcados como procesados en `products_stg` |
+
+**Gráfica de Distribución de Productos Validados vs Inválidos:**
+
+```text
+Productos Validados: ██████████████████████████████ 33,268
+Productos Inválidos: ██████████████ 16,732
+
 - **Resultado**: [Estado de cumplimiento]
 - **Análisis**: [Descripción del análisis]
 - **Impacto**: [Descripción del impacto]
