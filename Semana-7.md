@@ -65,7 +65,7 @@
 
 | Microservico | Tiempo | Imagen de evidencia                                               | 
 |--------------|--------|-------------------------------------------------------------------|
-| De carga     | 9.53 ms s|<img width="1065" height="653" alt="250 K Registros - carga" src="https://github.com/user-attachments/assets/7a94514b-0fe5-4680-8b37-5497b7b7733f" />|
+| De carga     | 9.53 s|<img width="1065" height="653" alt="250 K Registros - carga" src="https://github.com/user-attachments/assets/7a94514b-0fe5-4680-8b37-5497b7b7733f" />|
 | De validación| 14.88 s|<img width="1068" height="665" alt="50 K  validacion" src="https://github.com/user-attachments/assets/2aed86e5-197f-43da-bad7-445b8144961b" />|
 | De insercción| 7.95 s|<img width="1065" height="548" alt="50 k inser" src="https://github.com/user-attachments/assets/821ce410-5cc9-46f5-8887-f9162db450f1" />|
 
