@@ -139,6 +139,38 @@ Productos Inválidos: ██████████████ 16,732
 
 ### **Resultados con carga en local de 250 K - implementada en AWS** 
 
+### Diagrama de arquitectura
+
+flowchart LR
+    subgraph VPC ["MediSupply VPC"]
+        direction TB
+        subgraph PublicSubnet ["Subred Pública"]
+            APIGW[API Gateway]
+            Internet["Internet"]
+        end
+
+        subgraph PrivateSubnet ["Subred Privada"]
+            LambdaCarga[Lambda: CargaMicroservice]
+            LambdaVal[Lambda: ValidatorMicroservice]
+            LambdaUpsert[Lambda: UpserterMicroservice]
+            AuroraDB[(Aurora PostgreSQL)]
+            NatGW[NAT Gateway]
+        end
+    end
+
+    Internet --> APIGW
+    APIGW --> LambdaCarga
+    APIGW --> LambdaVal
+    APIGW --> LambdaUpsert
+
+    LambdaCarga --> AuroraDB
+    LambdaVal --> AuroraDB
+    LambdaUpsert --> AuroraDB
+
+    LambdaCarga -->|CloudWatch Logs| LogsCW[CloudWatch]
+    LambdaVal -->|CloudWatch Logs| LogsCW
+    LambdaUpsert -->|CloudWatch Logs| LogsCW
+
 
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
 
