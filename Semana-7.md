@@ -80,14 +80,14 @@
 
 ### **2.2. Análisis de resultados indicando si se cumplieron o no las hipótesis de diseño (10 puntos)**
 
-#### **Hipótesis 1:  Validación de Carga Masiva de Productos Médicos**
-
-## **Informe del Experimento: Carga Masiva de Productos Médicos – MediSupply**
+## **Informe del Experimento 1 : Carga Masiva de Productos Médicos – MediSupply**
 
 **Hipótesis de diseño:**  
+
 Si implementamos un pipeline basado en microservicios Python, con orquestación serverless (Lambdas) y paridad local con Docker, y conectividad a Aurora PostgreSQL para staging y consolidación, entonces podremos procesar cargas masivas de productos médicos (≥ 50,000 filas) cumpliendo los objetivos de disponibilidad, latencia, escalabilidad y trazabilidad, con errores ≤ 0.1% y DLQ=0.  
 
 **Cumplimiento:**  
+
 - La hipótesis se cumple parcialmente para el volumen de prueba de 50,000 registros.  
 - El sistema ingirió, validó e insertó correctamente los registros con tiempos aceptables:  
   - **Carga en microservicio de ingesta:** 50,000 filas en 9.53 s → ~5,250 filas/s  
@@ -112,7 +112,7 @@ Productos Inválidos: ██████████████ 16,732
 
 
 
-#### **Hipótesis 2: [Descripción de la hipótesis]**
+## **Informe del Experimento 2 : Carga Masiva de Productos Médicos – MediSupply**
 - **Resultado**: [Estado de cumplimiento]
 - **Análisis**: [Descripción del análisis]
 - **Impacto**: [Descripción del impacto]
