@@ -73,7 +73,6 @@
 
 
 
-
 #### **Experimento 2: [Nombre del experimento]**
 - **Resultados Finales**: [Descripción de resultados finales]
 - **Evidencias**: [Lista de evidencias]
@@ -83,12 +82,9 @@
 
 #### **Hipótesis 1:  Validación de Carga Masiva de Productos Médicos**
 
-Si implementamos la carga masiva de productos médicos sobre una arquitectura serverless en AWS —S3 + Step Functions + Lambdas → Aurora PostgreSQL, expuesta vía API Gateway con microservicios en Python y frontend en React— y mantenemos paridad local opcional con Docker, entonces el sistema podrá ingerir, validar y consolidar catálogos a escala multinacional cumpliendo los ASRs de disponibilidad, latencia, escalabilidad e integración.
-
 ## **Informe del Experimento: Carga Masiva de Productos Médicos – MediSupply**
 
-### **1. Hipótesis de Diseño**
-**Hipótesis:**  
+**Hipótesis de diseño:**  
 Si implementamos un pipeline basado en microservicios Python, con orquestación serverless (Lambdas) y paridad local con Docker, y conectividad a Aurora PostgreSQL para staging y consolidación, entonces podremos procesar cargas masivas de productos médicos (≥ 50,000 filas) cumpliendo los objetivos de disponibilidad, latencia, escalabilidad y trazabilidad, con errores ≤ 0.1% y DLQ=0.  
 
 **Cumplimiento:**  
@@ -110,13 +106,10 @@ Si implementamos un pipeline basado en microservicios Python, con orquestación 
 
 **Gráfica de Distribución de Productos Validados vs Inválidos:**
 
-```text
 Productos Validados: ██████████████████████████████ 33,268
 Productos Inválidos: ██████████████ 16,732
 
-- **Resultado**: [Estado de cumplimiento]
-- **Análisis**: [Descripción del análisis]
-- **Impacto**: [Descripción del impacto]
+
 
 #### **Hipótesis 2: [Descripción de la hipótesis]**
 - **Resultado**: [Estado de cumplimiento]
