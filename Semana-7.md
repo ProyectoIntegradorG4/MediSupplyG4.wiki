@@ -69,6 +69,7 @@
 | De validación| 14.88 s|<img width="1068" height="665" alt="50 K  validacion" src="https://github.com/user-attachments/assets/2aed86e5-197f-43da-bad7-445b8144961b" />|
 | De insercción| 7.95 s|<img width="1065" height="548" alt="50 k inser" src="https://github.com/user-attachments/assets/821ce410-5cc9-46f5-8887-f9162db450f1" />|
 
+- **Evidencias**: Proceso 250 K registros en AWS
 
 #### **Experimento 2: [Nombre del experimento]**
 - **Resultados Finales**: [Descripción de resultados finales]
@@ -134,6 +135,9 @@ Productos Inválidos: ██████████████ 16,732
 - Disponibilidad: Servicio estable sin interrupciones durante las pruebas.
 
 - Trazabilidad: Cada fila tiene import_id único; errores y resultados validados pueden ser auditados.
+
+
+**### Resultados con carga en local de 250 K - implementada en AWS** 
 
 
 ## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
