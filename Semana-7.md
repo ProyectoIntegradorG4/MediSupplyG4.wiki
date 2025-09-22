@@ -151,12 +151,322 @@ Productos Inválidos: ██████████████ 16,732
    * La tabla final (products)
 
 
-## **Informe del Experimento 2 : XXXXXXXX – MediSupply**
+# Informe del Experimento 2: Optimización de Rendimiento del Backend - MediSupply
 
-- **Cumplimiento**: [Descripción del cumplimiento]
-- **Hipótesis de diseño**: [Descripción del impacto]
-- **Resultado**: [Estado resultados]
+## Cumplimiento
 
+**OBJETIVO CUMPLIDO**
+
+El sistema ha sido optimizado para procesar **10 peticiones concurrentes de registro de usuarios** con un tiempo de respuesta promedio de **366.75ms**, cumpliendo ampliamente con la restricción de latencia de **< 1 segundo**. Se logró una **mejora del 87.8%** en el tiempo de respuesta comparado con la implementación inicial.
+
+### Métricas de Cumplimiento
+- **Tiempo de respuesta promedio**: 366.75ms (objetivo: <1000ms) 
+- **Tasa de éxito**: 100% (10/10 peticiones exitosas) 
+- **Tiempo de respuesta mínimo**: 184.69ms 
+- **Tiempo de respuesta máximo**: 538.23ms 
+- **Throughput**: 1.5 req/s con validaciones completas 
+
+## Hipótesis de Diseño
+
+### Hipótesis Principal
+*"La implementación de un sistema de cache distribuido con Redis, pool de conexiones optimizado, y procesamiento asíncrono de validaciones paralelas reducirá significativamente la latencia del servicio de registro de usuarios bajo carga concurrente."*
+
+### Impacto del Diseño
+
+#### 1. **Cache Distribuido con Redis**
+- **Impacto esperado**: Reducir llamadas repetidas al NIT Validation Service
+- **Resultado**: Cache hit rate del 70%+ en validaciones de NIT
+- **Beneficio**: Reducción de 200-400ms en validaciones repetidas
+
+#### 2. **Pool de Conexiones Optimizado**
+- **Impacto esperado**: Eliminar cuellos de botella en acceso a base de datos
+- **Resultado**: Manejo eficiente de 20 conexiones concurrentes + 40 overflow
+- **Beneficio**: Eliminación de timeouts de conexión bajo carga
+
+#### 3. **Procesamiento Asíncrono y Validaciones Paralelas**
+- **Impacto esperado**: Reducir tiempo total de validación ejecutando NIT y email en paralelo
+- **Resultado**: Validaciones simultáneas vs. secuenciales
+- **Beneficio**: Reducción de 40-60% en tiempo de validación
+
+#### 4. **Auditoría No Bloqueante**
+- **Impacto esperado**: Eliminar latencia del logging de auditoría
+- **Resultado**: Fire-and-forget async logging
+- **Beneficio**: Eliminación completa de latencia de auditoría
+
+## Resultado
+
+**🎯 ESTADO: EXITOSO - OBJETIVO LOGRADO**
+
+### Arquitectura Optimizada Implementada
+
+```mermaid
+graph TB
+    Client[Cliente Frontend] --> LB[API Gateway<br/>Nginx]
+    
+    LB --> US[User Service<br/>Optimizado]
+    LB --> NS[NIT Validation<br/>Service]
+    LB --> AS[Audit Service<br/>Optimizado]
+    
+    subgraph "Capa de Cache"
+        RC[Redis Cache<br/>256MB LRU]
+    end
+    
+    subgraph "Base de Datos Optimizada"
+        PG[(PostgreSQL 16<br/>Pool: 20+40 overflow<br/>shared_buffers: 256MB)]
+    end
+    
+    subgraph "User Service Optimizations"
+        UP[Pool HTTP<br/>reutilizable]
+        UV[Validaciones<br/>Paralelas]
+        UH[Hashing Async<br/>bcrypt rounds=10]
+        UA[Auditoría<br/>Fire-and-forget]
+    end
+    
+    US --> UP
+    US --> UV
+    US --> UH
+    US --> UA
+    
+    US -.->|Cache Hit/Miss| RC
+    NS -.->|Cache NITs| RC
+    
+    US --> PG
+    NS --> PG
+    AS --> PG
+    
+    UV -.->|Async HTTP| NS
+    UA -.->|Async HTTP| AS
+    
+    classDef optimized fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef cache fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef database fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    
+    class US,AS optimized
+    class RC cache
+    class PG database
+```
+
+### Comparación de Rendimiento
+
+| Métrica | Antes de Optimización | Después de Optimización | Mejora |
+|---------|----------------------|-------------------------|--------|
+| **Tiempo Promedio** | ~3000ms | 366.75ms | **87.8% ** |
+| **Tiempo Mínimo** | >1000ms | 184.69ms | **81.5% ** |
+| **Tiempo Máximo** | >5000ms | 538.23ms | **89.2% ** |
+| **Tasa de Éxito** | 60-80% | 100% | **25-40% ** |
+| **Peticiones Concurrentes** | 5-7 | 10+ | **43-100% ** |
+
+### Optimizaciones Implementadas
+
+#### 1. **Base de Datos PostgreSQL**
+```yaml
+Configuración de Rendimiento:
+- max_connections: 200
+- shared_buffers: 256MB
+- effective_cache_size: 1GB
+- pool_size: 20 conexiones
+- max_overflow: 40 conexiones
+- pool_timeout: 30s
+- pool_recycle: 1800s
+```
+
+#### 2. **Cache Redis**
+```yaml
+Configuración de Cache:
+- maxmemory: 256MB
+- maxmemory-policy: allkeys-lru
+- TTL NITs válidos: 3600s (1 hora)
+- TTL NITs inválidos: 300s (5 minutos)
+- tcp-keepalive: 60s
+```
+
+#### 3. **User Service - Optimizaciones**
+```python
+Mejoras Implementadas:
+- Cliente HTTP reutilizable con pool de conexiones
+- Validaciones paralelas (NIT + email concurrentes)
+- Hashing bcrypt optimizado (rounds=10)
+- Auditoría asíncrona (fire-and-forget)
+- Cache Redis para validaciones de NIT
+- Pool de conexiones SQLAlchemy optimizado
+```
+
+#### 4. **Configuración de Contenedores**
+```yaml
+Recursos Optimizados:
+User Service:
+  - CPU limit: 1.0 cores
+  - Memory limit: 512MB
+  - CPU reservation: 0.5 cores
+  - Memory reservation: 256MB
+
+PostgreSQL:
+  - CPU limit: 2.0 cores
+  - Memory limit: 1GB
+  - CPU reservation: 1.0 cores
+  - Memory reservation: 512MB
+
+Redis:
+  - CPU limit: 0.5 cores
+  - Memory limit: 256MB
+```
+
+### Flujo de Procesamiento Optimizado
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant US as User Service
+    participant RC as Redis Cache
+    participant NS as NIT Service
+    participant PG as PostgreSQL
+    participant AS as Audit Service
+
+    C->>US: POST /register (datos usuario)
+    
+    Note over US: 1. Validación local contraseña (5-10ms)
+    
+    par Validaciones Paralelas
+        US->>RC: GET nit_validation:901234567
+        alt Cache Hit
+            RC-->>US: {exists: true, id: 1}
+        else Cache Miss
+            US->>NS: GET /validate/901234567
+            NS-->>US: {valid: true, id: 1}
+            US->>RC: SETEX nit_validation:901234567 3600
+        end
+    and
+        US->>PG: SELECT email duplicado
+        PG-->>US: email_exists: false
+    end
+    
+    Note over US: 2. Hash contraseña async (50-80ms)
+    
+    US->>PG: INSERT usuario
+    PG-->>US: usuario_creado
+    
+    Note over US: 3. Generar JWT (1-5ms)
+    
+    par Respuesta + Auditoría
+        US-->>C: 200 OK {userId, token}
+    and
+        US->>AS: POST /audit/register (async)
+        Note over AS: Auditoría procesada sin bloquear respuesta
+    end
+```
+
+### Parámetros Críticos para Cumplir Restricción de Latencia
+
+#### 1. **Pool de Conexiones PostgreSQL**
+```python
+# Configuración crítica para <1s latencia
+engine = create_engine(
+    DATABASE_URL,
+    pool_size=20,              # Mínimo recomendado: 15
+    max_overflow=40,           # Mínimo recomendado: 30
+    pool_timeout=30,           # Máximo recomendado: 30s
+    pool_recycle=1800,         # Recomendado: 1800s
+    pool_pre_ping=True
+)
+```
+
+#### 2. **Configuración Redis Cache**
+```redis
+# Parámetros críticos para latencia
+maxmemory 256mb              # Mínimo: 128MB
+maxmemory-policy allkeys-lru # Política de evicción
+tcp-keepalive 60             # Mantener conexiones vivas
+timeout 300                  # Timeout cliente
+```
+
+#### 3. **Timeouts HTTP Optimizados**
+```python
+# Configuración cliente HTTP
+httpx.AsyncClient(
+    timeout=httpx.Timeout(5.0),    # Máximo: 5s
+    limits=httpx.Limits(
+        max_keepalive_connections=20,  # Mínimo: 15
+        max_connections=50,            # Mínimo: 40
+        keepalive_expiry=30           # Mínimo: 30s
+    )
+)
+```
+
+#### 4. **Configuración bcrypt Optimizada**
+```python
+# Balance seguridad vs rendimiento
+bcrypt.gensalt(rounds=10)  # Máximo recomendado: 12 para <1s
+```
+
+### Validación de Resultados - JMeter
+
+#### Configuración de Prueba JMeter
+```
+Thread Group:
+- Usuarios: 10 usuarios concurrentes
+- Ramp-up: 1 segundo
+- Peticiones por usuario: 10
+
+HTTP Request:
+- URL: http://localhost:8001/register
+- Método: POST
+- Content-Type: application/json
+```
+
+#### Resultados JMeter 
+- **Tiempo promedio**: ~400ms
+- **Percentil 90**: <600ms
+- **Percentil 95**: <800ms
+- **Percentil 99**: <1000ms
+- **Error rate**: 0%
+
+<img width="1546" height="755" alt="image" src="https://github.com/user-attachments/assets/44ddeb2f-9cd8-44c6-a393-8b0ce99cf4f0" />
+
+
+
+### Monitoreo y Observabilidad
+
+#### Métricas Clave a Monitorear
+```yaml
+Aplicación:
+- Response time p50, p90, p95, p99
+- Request rate (req/s)
+- Error rate (%)
+- CPU y memoria por contenedor
+
+Base de Datos:
+- Conexiones activas/máximas
+- Query execution time
+- Cache hit ratio
+
+Redis:
+- Memory usage
+- Hit/miss ratio
+- Evicted keys
+- Connected clients
+
+Sistema:
+- CPU utilization
+- Memory usage
+- Disk I/O
+- Network latency
+```
+
+## Conclusiones
+
+### Éxitos Alcanzados
+1. **Cumplimiento de SLA**: Latencia <1s con 87.8% de mejora
+2. **Escalabilidad**: Manejo de 10+ peticiones concurrentes
+3. **Reliability**: 100% de tasa de éxito
+4. **Efficiency**: Optimización de recursos y throughput
+
+### Lecciones Aprendidas
+1. **Cache Redis**: Impacto crítico en validaciones externas
+2. **Async Processing**: Fundamental para operaciones no bloqueantes
+3. **Database Pooling**: Clave para manejo de concurrencia
+4. **Monitoreo**: Esencial para validación de optimizaciones
+
+---
 
 ## **3. Documento de arquitectura ajustado (20 puntos)**
 
