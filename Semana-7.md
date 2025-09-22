@@ -43,6 +43,7 @@
 ## **2. Resultados finales de experimentación (20 puntos)**
 
 ### **2.1. Evidencias de la experimentación (10 puntos)**
+[Video demo experimento carga masiva](https://voicethread.com/myvoice/thread/31669970)
 
 #### **Experimento 1:  Validación de Carga Masiva de Productos Médicos**
 
@@ -63,7 +64,6 @@
 | De validación| 14.88 s|<img width="1068" height="665" alt="50 K  validacion" src="https://github.com/user-attachments/assets/2aed86e5-197f-43da-bad7-445b8144961b" />|
 | De insercción| 7.95 s|<img width="1065" height="548" alt="50 k inser" src="https://github.com/user-attachments/assets/821ce410-5cc9-46f5-8887-f9162db450f1" />|
 
-- **Evidencias**: Proceso 250 K registros en AWS
 
 #### **Experimento 2: [Nombre del experimento]**
 - **Resultados Finales**: [Descripción de resultados finales]
