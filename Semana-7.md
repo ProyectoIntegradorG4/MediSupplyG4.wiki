@@ -1,8 +1,10 @@
 # Semana 7 - Prototipo Final y Experimentación
 
-## **1. Versión final del prototipo (20 puntos)**
+## **1. Versión final del prototipo **
 
-### **1.1. Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad (10 puntos)**
+https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=BWT7FJZxbHdbFIgC-1
+
+### **1.1. Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad**
 
 #### **Funcionalidades Completadas**
 - **Login**: Login básico a la Web.
@@ -17,31 +19,26 @@
 - **Localización]**: No aplica para el experimento.
 - **Internacionalización]**: No aplica para el experimento.
 
-#### **Estado Final**
-- **Frontend**: 100% completado
-- **Integración con APIs**: [Porcentaje] completado
-- **Testing**: [Porcentaje] completado
-- **Documentación de Usuario**: [Porcentaje] completado
+### **1.2. Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad**
 
-### **1.2. Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad (10 puntos)**
+https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=BWT7FJZxbHdbFIgC-1
 
 #### **Funcionalidades Completadas**
-- **[Funcionalidad 1]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 2]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 3]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 4]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 5]**: [Descripción de la funcionalidad]
+- **Gestión de clientes**: Consulta de clientes por parte de los vendedores
+- **Gestión de Rutas y visitas**: Consulta de ruta de visita por fecha
+- **Registro de visitas**: Registro de la visita de un cliente
+- **Gestión de videos**: Procesamiento de video y generación de recomendación
+- **Creación de pedidos**: Creación de un pedido en línea con consulta de inventario en tiempo real
+- **Registro de cliente**: Registro de cliente institucional
+- **Creción de pedidos**: Creación de pedidos por parte de clientes institucionales
+- **Gestión de pedidos**: Consulta de los estados de los pedidos
+- **Gestión de entregas**: Consulta de las entregas programadas
+
 
 #### **Condiciones de Usabilidad Implementadas**
 - **Accesibilidad (WCAG 2.1 AA)**: Contraste Dark / Light
 - **Localización]**: No aplica para el experimento.
 - **Internacionalización]**: No aplica para el experimento.
-
-#### **Estado Final**
-- **UI/UX**: 100% completado
-- **Funcionalidades Core**: [Porcentaje] completado
-- **Integración con Backend**: [Porcentaje] completado
-- **Testing**: [Porcentaje] completado
 
 ## **2. Resultados finales de experimentación (20 puntos)**
 
