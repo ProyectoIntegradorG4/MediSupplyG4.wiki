@@ -1,6 +1,6 @@
 # Semana 7 - Prototipo Final y Experimentación
 
-## ** 1. Versión final del prototipo **
+## **1. Versión final del prototipo**
 
 [Prototipo](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=BWT7FJZxbHdbFIgC-1)
 
