@@ -43,6 +43,7 @@
 ## **2. Resultados finales de experimentación (20 puntos)**
 
 ### **2.1. Evidencias de la experimentación (10 puntos)**
+
 [Video demo experimento carga masiva](https://voicethread.com/myvoice/thread/31669970)
 
 #### **Experimento 1:  Validación de Carga Masiva de Productos Médicos**
@@ -73,8 +74,6 @@
 ### **2.2. Análisis de resultados indicando si se cumplieron o no las hipótesis de diseño (10 puntos)**
 
 ## **Informe del Experimento 1 : Carga Masiva de Productos Médicos – MediSupply**
-
-(Video demo experimento carga masiva)[https://voicethread.com/myvoice/thread/31669970]
 
 ### **Resultados con carga en local de 50 K - implementada en Docker** 
 
