@@ -13,14 +13,12 @@
 - **Gestión de Vendedores**: Registro de vendedores y creación de planes de venta.
 
 #### **Condiciones de Usabilidad Implementadas**
-- **[Condición de Usabilidad 1]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 2]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 3]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 4]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 5]**: [Descripción de la implementación]
+- **Accesibilidad (WCAG 2.1 AA)**: Contraste Dark / Light
+- **Localización]**: No aplica para el experimento.
+- **Internacionalización]**: No aplica para el experimento.
 
 #### **Estado Final**
-- **Frontend**: [Porcentaje] completado
+- **Frontend**: 100% completado
 - **Integración con APIs**: [Porcentaje] completado
 - **Testing**: [Porcentaje] completado
 - **Documentación de Usuario**: [Porcentaje] completado
@@ -35,13 +33,12 @@
 - **[Funcionalidad 5]**: [Descripción de la funcionalidad]
 
 #### **Condiciones de Usabilidad Implementadas**
-- **[Condición de Usabilidad 1]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 2]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 3]**: [Descripción de la implementación]
-- **[Condición de Usabilidad 4]**: [Descripción de la implementación]
+- **Accesibilidad (WCAG 2.1 AA)**: Contraste Dark / Light
+- **Localización]**: No aplica para el experimento.
+- **Internacionalización]**: No aplica para el experimento.
 
 #### **Estado Final**
-- **UI/UX**: [Porcentaje] completado
+- **UI/UX**: 100% completado
 - **Funcionalidades Core**: [Porcentaje] completado
 - **Integración con Backend**: [Porcentaje] completado
 - **Testing**: [Porcentaje] completado
