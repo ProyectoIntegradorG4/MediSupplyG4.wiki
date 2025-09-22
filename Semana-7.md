@@ -5,12 +5,12 @@
 ### **1.1. Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad (10 puntos)**
 
 #### **Funcionalidades Completadas**
-- **[Funcionalidad 1]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 2]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 3]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 4]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 5]**: [Descripción de la funcionalidad]
-- **[Funcionalidad 6]**: [Descripción de la funcionalidad]
+- **Login**: Login básico a la Web.
+- **Sistema de métricas y reportes**: Se añade la vista de gráficas y generación de reportes para descargar.
+- **Generación de rutas de entrega**: Consulta de módulo de entregas y generación de rutas de entrega.
+- **Gestión de Vendedores**: Consulta de reportes e informes de los vendedores.
+- **Gestión de Inventario**: Consulta y localización de productos en bodegas.
+- **Gestión de Vendedores**: Registro de vendedores y creación de planes de venta.
 
 #### **Condiciones de Usabilidad Implementadas**
 - **[Condición de Usabilidad 1]**: [Descripción de la implementación]
