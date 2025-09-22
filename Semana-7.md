@@ -151,7 +151,7 @@ Productos Inválidos: ██████████████ 16,732
    * La tabla final (products)
 
 
-# Informe del Experimento 2: Optimización de Rendimiento del Backend - MediSupply
+# Informe del Experimento 2: Registro de usuarios concurrentes - MediSupply
 
 ## Cumplimiento
 
@@ -195,7 +195,7 @@ El sistema ha sido optimizado para procesar **10 peticiones concurrentes de regi
 
 ## Resultado
 
-**🎯 ESTADO: EXITOSO - OBJETIVO LOGRADO**
+**ESTADO: EXITOSO - OBJETIVO LOGRADO**
 
 ### Arquitectura Optimizada Implementada
 
