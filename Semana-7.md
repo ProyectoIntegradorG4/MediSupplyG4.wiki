@@ -1,8 +1,8 @@
 # Semana 7 - Prototipo Final y Experimentación
 
-## **1. Versión final del prototipo **
+## ** 1. Versión final del prototipo **
 
-https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=BWT7FJZxbHdbFIgC-1
+[Prototipo](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=BWT7FJZxbHdbFIgC-1)
 
 ### **1.1. Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad**
 
@@ -21,7 +21,7 @@ https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125
 
 ### **1.2. Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad**
 
-https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=BWT7FJZxbHdbFIgC-1
+[Prototipo](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=0-1&t=BWT7FJZxbHdbFIgC-1)
 
 #### **Funcionalidades Completadas**
 - **Gestión de clientes**: Consulta de clientes por parte de los vendedores
