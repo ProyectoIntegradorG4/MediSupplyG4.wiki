@@ -122,7 +122,7 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 
 [Ver Modelo de Estados](https://raw.githubusercontent.com/ProyectoIntegradorG4/MediSupplyG4/main/Arquitectura/vista-funcional/imagenes/estados-pedido-event-sourcing.svg)
 ***
-## **1.2 Vista de Despliegue
+## **1.2 Vista de Despliegue**
 
 ### **Modelo de Componentes**
 Representa la **organización estructural** y responsabilidades principales de los componentes.
