@@ -327,7 +327,7 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 - **DR Testing**: Mensual automatizado
 
 [Ver Estrategia de Replicacion](https://raw.githubusercontent.com/ProyectoIntegradorG4/MediSupplyG4/main/Arquitectura/vista-informacion/imagenes/EstrategiaReplicacion.svg)
----
+***
 
 ## Decisiones Arquitectónicas
 
