@@ -129,7 +129,7 @@ El sistema implementa una arquitectura de eventos donde cada transición de esta
 ### **Modelo de Componentes**
 Representa la **organización estructural** y responsabilidades principales de los componentes.
 
-![ModeloComponentes](https://raw.githubusercontent.com/ProyectoIntegradorG4/MediSupplyG4/main/Arquitectura/vista-despliegue/imagenes/ModeloComponentes.svg)
+[Ver Modelo de Componentes](https://raw.githubusercontent.com/ProyectoIntegradorG4/MediSupplyG4/main/Arquitectura/vista-despliegue/imagenes/ModeloComponentes.svg)
 ***
 
 ### **Modelo de Nodos**
