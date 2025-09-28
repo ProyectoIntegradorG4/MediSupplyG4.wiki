@@ -139,6 +139,10 @@ flowchart TD
   J --> K[Consultar estado y descargar reporte al finalizar]
 ```
 
+### Imagen Mockup
+<img width="1628" height="727" alt="Mockup_HU-WEB-004-Carga de Productos Masiva" src="https://github.com/user-attachments/assets/a0ddc23a-2904-4434-8e4f-fb4da98d01c4" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Plantilla XLSX/CSV definida y aprobada (encabezados = campos de HU-003)
 - [ ] Reglas de validación (obligatorios y formatos) documentadas
@@ -166,11 +170,6 @@ flowchart TD
 **BE**: Endpoint POST /productos/carga-masiva (sincrónico y asíncrono), GET estado de job, generación de reporte CSV de errores, auditoría
 
 **Plantilla**: XLSX/CSV con encabezados y ejemplos válidos/inválidos
-
-## Aceptación por Stakeholder
-- [ ] Aprobado por Administrador de Compras
-- [ ] Aprobado por Product Owner
-- [ ] Aprobado por Tech Lead
 
 ---
 
