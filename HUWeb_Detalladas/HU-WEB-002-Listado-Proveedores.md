@@ -135,6 +135,10 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+## Imagen Mockup
+<img width="985" height="871" alt="Mockup_HU-WEB-002-Listado-Proveedores" src="https://github.com/user-attachments/assets/9f7f85c3-283d-4489-835a-59d559031ad8" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Campos de UI confirmados: Nombre, NIT, País, Estado proveedor, Estado certificación (calculado)
 - [ ] Regla de derivación de estado_certificacion acordada (sin tocar modelo)
@@ -158,11 +162,6 @@ flowchart TD
 
 **Compatibilidad:**
 - Cuando HU-WEB-001 cree/actualice proveedores/certificados, se debe invalidar para reflejar el estado de certificación.
-
-## Aceptación por Stakeholder
-- [ ] Aprobado por Administrador de Compras
-- [ ] Aprobado por Product Owner
-- [ ] Aprobado por Tech Lead
 
 ---
 **Revisión y detalle de la HU por:**
