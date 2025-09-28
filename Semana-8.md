@@ -465,19 +465,35 @@ Evalúan el sistema completo en un ambiente controlado, validando tanto flujos E
 
 - **Pruebas de Aceptación**: 
 
-Pruebas orientadas al usuario final (UAT), para validar que las HU implementadas satisfacen las necesidades del negocio. Su alcance incluye la demostración de funcionalidades completas por sprint  y la validación de criterios de aceptación en cada historia de usuario. 
+  Pruebas orientadas al usuario final (UAT), para validar que las HU implementadas satisfacen las necesidades del negocio. Su alcance incluye la demostración de funcionalidades completas por sprint  y la validación de criterios de aceptación en cada historia de usuario. 
 
 - **Pruebas de Regresión**: [Descripción del alcance]
 
-Se enfocan en verificar que nuevas funcionalidades incorporadas no afectan negativamente las ya implementadas. Su alcance cubre reejecución de pruebas unitarias, integración y E2E en todos los módulos (web, móvil y backend). Incluyen validación de seguridad (SAST/DAST), performance y compatibilidad. En la última semana del plan (Semana 8), se consolidan en una regresión total para garantizar que el sistema completo (26 HU) está operativo y libre de defectos críticos antes de la entrega final.
+  Se enfocan en verificar que nuevas funcionalidades incorporadas no afectan negativamente las ya implementadas. Su alcance cubre reejecución de pruebas unitarias, integración y E2E en todos los módulos (web, móvil y backend). Incluyen validación de seguridad (SAST/DAST), performance y compatibilidad. En la última semana del plan (Semana 8), se consolidan en una regresión total para garantizar que el sistema completo (26 HU) está operativo y libre de defectos críticos antes de la entrega final.
 
 #### **Tipos de Pruebas**
-- **Pruebas Manuales**: [Descripción de tipos de pruebas manuales]
-- **Pruebas Automáticas**: [Descripción de tipos de pruebas automáticas]
-- **Pruebas de Rendimiento**: [Descripción de tipos de pruebas de rendimiento]
-- **Pruebas de Usabilidad**: [Descripción de tipos de pruebas de usabilidad]
-- **Pruebas de Seguridad**: [Descripción de tipos de pruebas de seguridad]
-- **Pruebas de Internacionalización**: [Descripción de tipos de pruebas de internacionalización]
+- **Pruebas Manuales**: 
+   Se enfocan en la validación exploratoria y de usabilidad de las funcionalidades desarrolladas. Incluyen la verificación de flujos de negocio críticos (ej. registro de clientes, creación de pedidos, consultas de inventario), pruebas de validación de formularios, navegación en la aplicación móvil y pruebas de aceptación
+
+- **Pruebas Automáticas**: 
+
+Comprenden pruebas unitarias, de integración y de extremo a extremo (E2E), ejecutadas de manera continua en los pipelines CI/CD. Permiten validar la lógica de negocio en backend (FastAPI), frontend (React) y móvil (React Native), así como asegurar la no regresión de funcionalidades ya liberadas.
+
+- **Pruebas de Rendimiento**: 
+
+Validan que el sistema cumpla con los tiempos de respuesta definidos en los requisitos de calidad: consultas ≤2s, generación de rutas ≤5s, navegación móvil <2s y procesamiento concurrente de ≥100 pedidos/min con picos de hasta 400. Incluyen pruebas de carga, estrés y concurrencia sobre APIs y flujos críticos.
+
+- **Pruebas de Usabilidad**:
+
+Evalúan la facilidad de uso e interacción del usuario con las aplicaciones web y móvil. Incluyen validación de diseño de interfaz, consistencia de menús y botones, accesibilidad básica (WCAG nivel AA) y experiencia de usuario en la navegación.
+
+- **Pruebas de Seguridad**: 
+
+Verifican la protección de datos y la resistencia frente a vulnerabilidades comunes. Incluyen validación de autenticación, autorización basada en roles, pruebas estáticas y dinámicas (SAST/DAST), encriptación de credenciales, y pruebas de ataque comunes como SQL Injection, XSS y CSRF.
+
+- **Pruebas de Internacionalización**: 
+
+Aseguran que el sistema pueda ser usado en diferentes idiomas y configuraciones regionales. Incluyen validación de traducciones en la aplicación web y móvil (ES/EN), soporte para formatos locales (fechas, monedas) y pruebas de compatibilidad cultural en la interfaz de usuario.
 
 #### **Frameworks y Herramientas**
 - **Framework de Pruebas**: [Descripción del framework]
