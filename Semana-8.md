@@ -487,22 +487,21 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ### **4.1. Documento de historias de usuario final que incluye historias de usuario web y móvil, historias de arquitectura y priorización (20 puntos)**
 
 #### **Historias de Usuario Web**
-- **HU-WEB-001-Registro-Proveedores**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-001-Registro-Proveedores]
-- **HU-WEB-002-Listado-Proveedores**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-002-Listado-Proveedores]
-- **HU-WEB-003-Carga-Productos-Individual**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-003-Carga-Productos-Individual]
-- **HU-WEB-004-Carga-Productos-Masiva**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-004-Carga-Productos-Masiva]
-- **HU-WEB-005-Lista-Productos**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-005-Lista-Productos]
-- **HU-WEB-006-Registro-Vendedores**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-006-Registro-Vendedores]
-- **HU-WEB-007-Listar-Vendedores**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-007-Listar-Vendedores]
-- **HU-WEB-008-Creacion-Planes-Venta**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-008-Creacion-Planes-Venta]
-- **HU-WEB-009-Listado-Planes-Venta**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-009-Listado-Planes-Venta]
-- **HU-WEB-010-Consulta-Reportes-Vendedores]**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-010-Consulta-Reportes-Vendedores]
-- **HU-WEB-011-Consulta-Localizacion-Productos-Bodegas**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-011-Consulta-Localizacion-Productos-Bodegas]
-- **HU-WEB-012-Generacion-Rutas-Entrega**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-012-Generacion-Rutas-Entrega]
-- **HU-WEB-013-Login-Usuario-Web**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-013-Login-Usuario-Web]
-- **HU-WEB-014-Sistema-Autenticacion**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-014-Sistema-Autenticacion]
-- **HU-WEB-015-Sistema-Autorizacion**: [https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-015-Sistema-Autorizacion]
-
+- [**HU-WEB-001-Registro-Proveedores**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-001-Registro-Proveedores)
+- [**HU-WEB-002-Listado-Proveedores**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-002-Listado-Proveedores)
+- [**HU-WEB-003-Carga-Productos-Individual**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-003-Carga-Productos-Individual)
+- [**HU-WEB-004-Carga-Productos-Masiva**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-004-Carga-Productos-Masiva)
+- [**HU-WEB-005-Lista-Productos**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-005-Lista-Productos)
+- [**HU-WEB-006-Registro-Vendedores**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-006-Registro-Vendedores)
+- [**HU-WEB-007-Listar-Vendedores**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-007-Listar-Vendedores)
+- [**HU-WEB-008-Creacion-Planes-Venta**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-008-Creacion-Planes-Venta)
+- [**HU-WEB-009-Listado-Planes-Venta**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-009-Listado-Planes-Venta)
+- [**HU-WEB-010-Consulta-Reportes-Vendedores**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-010-Consulta-Reportes-Vendedores)
+- [**HU-WEB-011-Consulta-Localizacion-Productos-Bodegas**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-011-Consulta-Localizacion-Productos-Bodegas)
+- [**HU-WEB-012-Generacion-Rutas-Entrega**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-012-Generacion-Rutas-Entrega)
+- [**HU-WEB-013-Login-Usuario-Web**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-013-Login-Usuario-Web)
+- [**HU-WEB-014-Sistema-Autenticacion**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-014-Sistema-Autenticacion)
+- [**HU-WEB-015-Sistema-Autorizacion**](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/HU-WEB-015-Sistema-Autorizacion)
 
 
 #### **Historias de Usuario Móvil**
