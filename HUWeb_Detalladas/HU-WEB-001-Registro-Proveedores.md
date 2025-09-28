@@ -141,7 +141,7 @@ flowchart TD
 ```
 
 imagen: 
-[.\Imagenes\Mockup_Creación de Proveedor.png]
+<img width="678" height="467" alt="Mockup_HU-Web-001-Registro-Proveedores" src="https://github.com/user-attachments/assets/354e4ec2-e95a-4c0a-ba95-07b812a1d34f" />
 
 ## Definition of Ready (DoR) — refinado
 
