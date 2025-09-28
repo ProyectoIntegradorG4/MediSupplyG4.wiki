@@ -114,6 +114,10 @@ flowchart TD
   G --> H[Registrar auditoría: intento fallido]
 ```
 
+### Imagen Mockup
+<img width="1306" height="872" alt="Mockup_HU-WEB-013-Login-Usuario-Web" src="https://github.com/user-attachments/assets/5c07b378-af29-4924-b20f-51dfbf24b3e7" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Campos de login definidos (usuario, contraseña)
 - [ ] Política de autenticación y RBAC documentadas (roles disponibles y su efecto en el menú)
