@@ -430,13 +430,10 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ### **2.1. Documento de estrategia de pruebas final que incluye componentes a probar, alcance de las pruebas, tipos de pruebas y frameworks (20 puntos)**
 
 #### **Componentes a Probar**
-- **Frontend Web**: 
 
-Validación de módulos principales desarrollados en React, incluyendo login y registro de usuarios, gestión de proveedores y productos (carga individual y masiva), registro de vendedores, consultas de inventario y generación de reportes. Se probarán flujos de navegación, formularios, validaciones de campos obligatorios, roles de acceso, accesibilidad básica (WCAG AA) e internacionalización (ES/EN).
+- **Frontend Web**: validación de módulos principales desarrollados en React, incluyendo login y registro de usuarios, gestión de proveedores y productos (carga individual y masiva), registro de vendedores, consultas de inventario y generación de reportes. Se probarán flujos de navegación, formularios, validaciones de campos obligatorios, roles de acceso, accesibilidad básica (WCAG AA) e internacionalización (ES/EN).
 
-- **Aplicación Móvil**: 
-
-Pruebas sobre la app en React Native que cubren login, registro de clientes institucionales, creación y consulta de pedidos, registro de visitas, carga de evidencias multimedia y navegación entre pantallas. Se validará la usabilidad (botones, menús, flujos de interacción), rendimiento en dispositivos físicos (navegación <2s) y accesibilidad.
+- **Aplicación Móvil**: pruebas sobre la app en React Native que cubren login, registro de clientes institucionales, creación y consulta de pedidos, registro de visitas, carga de evidencias multimedia y navegación entre pantallas. Se validará la usabilidad (botones, menús, flujos de interacción), rendimiento en dispositivos físicos (navegación <2s) y accesibilidad.
 
 - **Backend**: validación de los servicios construidos en FastAPI, que soportan la lógica de negocio de autenticación, autorización, pedidos, inventario y rutas. Se probarán controladores, servicios de dominio, manejo de eventos con patrones arquitectónicos (Event Sourcing, CQRS, SAGA, Circuit Breaker), así como la correcta aplicación de reglas de negocio.
 
