@@ -146,6 +146,10 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+### Imagen Mockup
+<img width="1190" height="796" alt="Mockup_HU-WEB-007_Listar Vendedores" src="https://github.com/user-attachments/assets/bac8ef5d-7770-4d2e-80e0-a2c5f4704a30" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Columnas confirmadas (sin export, sin reasignación)
 - [ ] Índices definidos (apellidos, nombres, numeroDocumento, email, territorioId, estado)
@@ -159,10 +163,6 @@ flowchart TD
 - [ ] RBAC aplicado; auditoría básica de consultas
 - [ ] Estados de UI: loading/empty/error + pruebas E2E
 
-## Aceptación por Stakeholder
-- [ ] Aprobado por Administrador de Ventas
-- [ ] Aprobado por Product Owner
-- [ ] Aprobado por Tech Lead
 
 ---
 **Revisión y detalle de la HU por:**
