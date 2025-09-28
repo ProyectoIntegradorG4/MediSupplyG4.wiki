@@ -430,18 +430,46 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 ### **2.1. Documento de estrategia de pruebas final que incluye componentes a probar, alcance de las pruebas, tipos de pruebas y frameworks (20 puntos)**
 
 #### **Componentes a Probar**
-- **Frontend Web**: [Descripción de componentes a probar]
-- **Aplicación Móvil**: [Descripción de componentes a probar]
-- **Backend**: [Descripción de componentes a probar]
-- **APIs**: [Descripción de componentes a probar]
-- **Base de Datos**: [Descripción de componentes a probar]
+- **Frontend Web**: 
+
+Validación de módulos principales desarrollados en React, incluyendo login y registro de usuarios, gestión de proveedores y productos (carga individual y masiva), registro de vendedores, consultas de inventario y generación de reportes. Se probarán flujos de navegación, formularios, validaciones de campos obligatorios, roles de acceso, accesibilidad básica (WCAG AA) e internacionalización (ES/EN).
+
+- **Aplicación Móvil**: 
+
+Pruebas sobre la app en React Native que cubren login, registro de clientes institucionales, creación y consulta de pedidos, registro de visitas, carga de evidencias multimedia y navegación entre pantallas. Se validará la usabilidad (botones, menús, flujos de interacción), rendimiento en dispositivos físicos (navegación <2s) y accesibilidad.
+
+- **Backend**: 
+
+Validación de los servicios construidos en FastAPI, que soportan la lógica de negocio de autenticación, autorización, pedidos, inventario y rutas. Se probarán controladores, servicios de dominio, manejo de eventos con patrones arquitectónicos (Event Sourcing, CQRS, SAGA, Circuit Breaker), así como la correcta aplicación de reglas de negocio.
+
+- **APIs**: 
+
+Pruebas de integración y consumo de APIs internas y externas. Se validará la comunicación entre servicios web/móvil con el backend, la correcta exposición de endpoints REST, el cumplimiento de contratos de entrada/salida, manejo de errores, concurrencia (≥100 pedidos/min con picos de 400).
+
+- **Base de Datos**: 
+
+Validación de la consistencia y persistencia de datos en las operaciones críticas: registro de clientes, proveedores y productos; almacenamiento de pedidos; inventario y rutas de entrega. Se probarán integridad referencial, auditoría de eventos (append-only en event sourcing), consultas de alto volumen con tiempos ≤2s y rollbacks en caso de fallos dentro de SAGA.
+
 
 #### **Alcance de las Pruebas**
-- **Pruebas Unitarias**: [Descripción del alcance]
-- **Pruebas de Integración**: [Descripción del alcance]
-- **Pruebas de Sistema**: [Descripción del alcance]
-- **Pruebas de Aceptación**: [Descripción del alcance]
+
+- **Pruebas Unitarias**:
+
+Validan de manera aislada las funciones y componentes desarrollados en backend (FastAPI), frontend (React) y móvil (React Native). Su alcance incluye la verificación de la lógica de negocio básica (ej. login, validaciones de formularios, cálculos de inventario, creación de pedidos) y la cobertura progresiva de código en cada sprint. Estas pruebas se ejecutan en CI/CD como parte de los pipelines y aseguran que los módulos individuales funcionen correctamente antes de integrarse.
+
+- **Pruebas de Integración**: 
+Verifican la correcta interacción entre módulos y servicios que dependen entre sí, como la relación login → registro → pedidos → rutas. Incluyen pruebas de APIs, validación de dependencias entre HU (ej. registro proveedores antes de carga de productos) y comunicación con componentes externos (mock de APIs, bases de datos). Su alcance está orientado a confirmar que los servicios funcionan en conjunto, respetando los patrones arquitectónicos definidos (CQRS, SAGA).
+
+- **Pruebas de Sistema**:
+Evalúan el sistema completo en un ambiente controlado, validando tanto flujos E2E (ej. creación de pedido desde el cliente hasta la generación de ruta logística) como los atributos de calidad definidos: latencia en consultas (≤2s), generación de rutas (≤5s), concurrencia en pedidos (≥100/min con picos de 400), disponibilidad y seguridad básica. El objetivo es asegurar que el sistema cumple con los requisitos funcionales y no funcionales definidos en el proyecto MediSupply.
+
+- **Pruebas de Aceptación**: 
+
+Pruebas orientadas al usuario final (UAT), para validar que las HU implementadas satisfacen las necesidades del negocio. Su alcance incluye la demostración de funcionalidades completas por sprint  y la validación de criterios de aceptación en cada historia de usuario. 
+
 - **Pruebas de Regresión**: [Descripción del alcance]
+
+Se enfocan en verificar que nuevas funcionalidades incorporadas no afectan negativamente las ya implementadas. Su alcance cubre reejecución de pruebas unitarias, integración y E2E en todos los módulos (web, móvil y backend). Incluyen validación de seguridad (SAST/DAST), performance y compatibilidad. En la última semana del plan (Semana 8), se consolidan en una regresión total para garantizar que el sistema completo (26 HU) está operativo y libre de defectos críticos antes de la entrega final.
 
 #### **Tipos de Pruebas**
 - **Pruebas Manuales**: [Descripción de tipos de pruebas manuales]
