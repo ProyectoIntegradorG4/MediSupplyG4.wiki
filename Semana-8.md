@@ -438,64 +438,39 @@ Validación de módulos principales desarrollados en React, incluyendo login y r
 
 Pruebas sobre la app en React Native que cubren login, registro de clientes institucionales, creación y consulta de pedidos, registro de visitas, carga de evidencias multimedia y navegación entre pantallas. Se validará la usabilidad (botones, menús, flujos de interacción), rendimiento en dispositivos físicos (navegación <2s) y accesibilidad.
 
-- **Backend**: 
+- **Backend**: validación de los servicios construidos en FastAPI, que soportan la lógica de negocio de autenticación, autorización, pedidos, inventario y rutas. Se probarán controladores, servicios de dominio, manejo de eventos con patrones arquitectónicos (Event Sourcing, CQRS, SAGA, Circuit Breaker), así como la correcta aplicación de reglas de negocio.
 
-Validación de los servicios construidos en FastAPI, que soportan la lógica de negocio de autenticación, autorización, pedidos, inventario y rutas. Se probarán controladores, servicios de dominio, manejo de eventos con patrones arquitectónicos (Event Sourcing, CQRS, SAGA, Circuit Breaker), así como la correcta aplicación de reglas de negocio.
+- **APIs**: pruebas de integración y consumo de APIs internas y externas. Se validará la comunicación entre servicios web/móvil con el backend, la correcta exposición de endpoints REST, el cumplimiento de contratos de entrada/salida, manejo de errores, concurrencia (≥100 pedidos/min con picos de 400).
 
-- **APIs**: 
-
-Pruebas de integración y consumo de APIs internas y externas. Se validará la comunicación entre servicios web/móvil con el backend, la correcta exposición de endpoints REST, el cumplimiento de contratos de entrada/salida, manejo de errores, concurrencia (≥100 pedidos/min con picos de 400).
-
-- **Base de Datos**: 
-
-Validación de la consistencia y persistencia de datos en las operaciones críticas: registro de clientes, proveedores y productos; almacenamiento de pedidos; inventario y rutas de entrega. Se probarán integridad referencial, auditoría de eventos (append-only en event sourcing), consultas de alto volumen con tiempos ≤2s y rollbacks en caso de fallos dentro de SAGA.
+- **Base de Datos**: validación de la consistencia y persistencia de datos en las operaciones críticas: registro de clientes, proveedores y productos; almacenamiento de pedidos; inventario y rutas de entrega. Se probarán integridad referencial, auditoría de eventos (append-only en event sourcing), consultas de alto volumen con tiempos ≤2s y rollbacks en caso de fallos dentro de SAGA.
 
 
 #### **Alcance de las Pruebas**
 
-- **Pruebas Unitarias**:
+- **Pruebas Unitarias**: validan de manera aislada las funciones y componentes desarrollados en backend (FastAPI), frontend (React) y móvil (React Native). Su alcance incluye la verificación de la lógica de negocio básica (ej. login, validaciones de formularios, cálculos de inventario, creación de pedidos) y la cobertura progresiva de código en cada sprint. Estas pruebas se ejecutan en CI/CD como parte de los pipelines y aseguran que los módulos individuales funcionen correctamente antes de integrarse.
 
-Validan de manera aislada las funciones y componentes desarrollados en backend (FastAPI), frontend (React) y móvil (React Native). Su alcance incluye la verificación de la lógica de negocio básica (ej. login, validaciones de formularios, cálculos de inventario, creación de pedidos) y la cobertura progresiva de código en cada sprint. Estas pruebas se ejecutan en CI/CD como parte de los pipelines y aseguran que los módulos individuales funcionen correctamente antes de integrarse.
+- **Pruebas de Integración**: verifican la correcta interacción entre módulos y servicios que dependen entre sí, como la relación login → registro → pedidos → rutas. Incluyen pruebas de APIs, validación de dependencias entre HU (ej. registro proveedores antes de carga de productos) y comunicación con componentes externos (mock de APIs, bases de datos). Su alcance está orientado a confirmar que los servicios funcionan en conjunto, respetando los patrones arquitectónicos definidos (CQRS, SAGA).
 
-- **Pruebas de Integración**: 
-Verifican la correcta interacción entre módulos y servicios que dependen entre sí, como la relación login → registro → pedidos → rutas. Incluyen pruebas de APIs, validación de dependencias entre HU (ej. registro proveedores antes de carga de productos) y comunicación con componentes externos (mock de APIs, bases de datos). Su alcance está orientado a confirmar que los servicios funcionan en conjunto, respetando los patrones arquitectónicos definidos (CQRS, SAGA).
+- **Pruebas de Sistema**: evalúan el sistema completo en un ambiente controlado, validando tanto flujos E2E (ej. creación de pedido desde el cliente hasta la generación de ruta logística) como los atributos de calidad definidos: latencia en consultas (≤2s), generación de rutas (≤5s), concurrencia en pedidos (≥100/min con picos de 400), disponibilidad y seguridad básica. El objetivo es asegurar que el sistema cumple con los requisitos funcionales y no funcionales definidos en el proyecto MediSupply.
 
-- **Pruebas de Sistema**:
-Evalúan el sistema completo en un ambiente controlado, validando tanto flujos E2E (ej. creación de pedido desde el cliente hasta la generación de ruta logística) como los atributos de calidad definidos: latencia en consultas (≤2s), generación de rutas (≤5s), concurrencia en pedidos (≥100/min con picos de 400), disponibilidad y seguridad básica. El objetivo es asegurar que el sistema cumple con los requisitos funcionales y no funcionales definidos en el proyecto MediSupply.
+- **Pruebas de Aceptación**: pruebas orientadas al usuario final (UAT), para validar que las HU implementadas satisfacen las necesidades del negocio. Su alcance incluye la demostración de funcionalidades completas por sprint  y la validación de criterios de aceptación en cada historia de usuario. 
 
-- **Pruebas de Aceptación**: 
-
-  Pruebas orientadas al usuario final (UAT), para validar que las HU implementadas satisfacen las necesidades del negocio. Su alcance incluye la demostración de funcionalidades completas por sprint  y la validación de criterios de aceptación en cada historia de usuario. 
-
-- **Pruebas de Regresión**: [Descripción del alcance]
-
-  Se enfocan en verificar que nuevas funcionalidades incorporadas no afectan negativamente las ya implementadas. Su alcance cubre reejecución de pruebas unitarias, integración y E2E en todos los módulos (web, móvil y backend). Incluyen validación de seguridad (SAST/DAST), performance y compatibilidad. En la última semana del plan (Semana 8), se consolidan en una regresión total para garantizar que el sistema completo (26 HU) está operativo y libre de defectos críticos antes de la entrega final.
+- **Pruebas de Regresión**: se enfocan en verificar que nuevas funcionalidades incorporadas no afectan negativamente las ya implementadas. Su alcance cubre reejecución de pruebas unitarias, integración y E2E en todos los módulos (web, móvil y backend). Incluyen validación de seguridad (SAST/DAST), performance y compatibilidad. En la última semana del plan (Semana 8), se consolidan en una regresión total para garantizar que el sistema completo (26 HU) está operativo y libre de defectos críticos antes de la entrega final.
 
 #### **Tipos de Pruebas**
-- **Pruebas Manuales**: 
-   Se enfocan en la validación exploratoria y de usabilidad de las funcionalidades desarrolladas. Incluyen la verificación de flujos de negocio críticos (ej. registro de clientes, creación de pedidos, consultas de inventario), pruebas de validación de formularios, navegación en la aplicación móvil y pruebas de aceptación
+- **Pruebas Manuales**: se enfocan en la validación exploratoria y de usabilidad de las funcionalidades desarrolladas. Incluyen la verificación de flujos de negocio críticos (ej. registro de clientes, creación de pedidos, consultas de inventario), pruebas de validación de formularios, navegación en la aplicación móvil y pruebas de aceptación
 
-- **Pruebas Automáticas**: 
+- **Pruebas Automáticas**: comprenden pruebas unitarias, de integración y de extremo a extremo (E2E), ejecutadas de manera continua en los pipelines CI/CD. Permiten validar la lógica de negocio en backend (FastAPI), frontend (React) y móvil (React Native), así como asegurar la no regresión de funcionalidades ya liberadas.
 
-Comprenden pruebas unitarias, de integración y de extremo a extremo (E2E), ejecutadas de manera continua en los pipelines CI/CD. Permiten validar la lógica de negocio en backend (FastAPI), frontend (React) y móvil (React Native), así como asegurar la no regresión de funcionalidades ya liberadas.
+- **Pruebas de Rendimiento**: validan que el sistema cumpla con los tiempos de respuesta definidos en los requisitos de calidad: consultas ≤2s, generación de rutas ≤5s, navegación móvil <2s y procesamiento concurrente de ≥100 pedidos/min con picos de hasta 400. Incluyen pruebas de carga, estrés y concurrencia sobre APIs y flujos críticos.
 
-- **Pruebas de Rendimiento**: 
+- **Pruebas de Usabilidad**: evalúan la facilidad de uso e interacción del usuario con las aplicaciones web y móvil. Incluyen validación de diseño de interfaz, consistencia de menús y botones, accesibilidad básica (WCAG nivel AA) y experiencia de usuario en la navegación.
 
-Validan que el sistema cumpla con los tiempos de respuesta definidos en los requisitos de calidad: consultas ≤2s, generación de rutas ≤5s, navegación móvil <2s y procesamiento concurrente de ≥100 pedidos/min con picos de hasta 400. Incluyen pruebas de carga, estrés y concurrencia sobre APIs y flujos críticos.
+- **Pruebas de Seguridad**: verifican la protección de datos y la resistencia frente a vulnerabilidades comunes. Incluyen validación de autenticación, autorización basada en roles, pruebas estáticas y dinámicas (SAST/DAST), encriptación de credenciales, y pruebas de ataque comunes como SQL Injection, XSS y CSRF.
 
-- **Pruebas de Usabilidad**:
+- **Pruebas de Internacionalización**: aseguran que el sistema pueda ser usado en diferentes idiomas y configuraciones regionales. Incluyen validación de traducciones en la aplicación web y móvil (ES/EN), soporte para formatos locales (fechas, monedas) y pruebas de compatibilidad cultural en la interfaz de usuario.
 
-Evalúan la facilidad de uso e interacción del usuario con las aplicaciones web y móvil. Incluyen validación de diseño de interfaz, consistencia de menús y botones, accesibilidad básica (WCAG nivel AA) y experiencia de usuario en la navegación.
-
-- **Pruebas de Seguridad**: 
-
-Verifican la protección de datos y la resistencia frente a vulnerabilidades comunes. Incluyen validación de autenticación, autorización basada en roles, pruebas estáticas y dinámicas (SAST/DAST), encriptación de credenciales, y pruebas de ataque comunes como SQL Injection, XSS y CSRF.
-
-- **Pruebas de Internacionalización**: 
-
-Aseguran que el sistema pueda ser usado en diferentes idiomas y configuraciones regionales. Incluyen validación de traducciones en la aplicación web y móvil (ES/EN), soporte para formatos locales (fechas, monedas) y pruebas de compatibilidad cultural en la interfaz de usuario.
-
-#### **Frameworks y Herramientas**
+#### **Frameworks y Herramientas** 
 
 - **Framework de Pruebas**: se utilizarán frameworks especializados para cada stack tecnológico con el fin de asegurar cobertura unitaria, integración y E2E. En backend se empleará pytest para pruebas unitarias y de integración sobre FastAPI. Se complementa con SonarQube para el análisis de calidad, métricas de cobertura y detección temprana de vulnerabilidades.
 
