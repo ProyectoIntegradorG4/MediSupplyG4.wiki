@@ -143,6 +143,10 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+### Imagen Mockup
+<img width="984" height="677" alt="Mockup_HU-WEB-005_Lista de Productos" src="https://github.com/user-attachments/assets/d3a91b67-dbea-4446-a8eb-8f000be331de" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Columnas confirmadas (sin SKU persistente ni precios/país)
 - [ ] Índices definidos (nombre, categoriaId, estado_producto, actualizado_en)
