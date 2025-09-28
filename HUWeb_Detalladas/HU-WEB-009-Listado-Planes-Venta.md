@@ -149,6 +149,9 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+### Imagen Mockup
+
+
 ## Definition of Ready (DoR)
 - [ ] Columnas confirmadas (nombre, período, estado, territorios_count, metas_count, actualizado_en)
 - [ ] Índices definidos (nombre, periodo.desde, estado, actualizado_en)
