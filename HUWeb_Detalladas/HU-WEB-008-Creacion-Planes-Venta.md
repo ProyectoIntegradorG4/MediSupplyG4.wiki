@@ -150,6 +150,9 @@ flowchart TD
   H --> I[Mostrar éxito y redirigir a Listado/Detalle]
 ```
 
+### Imagen Mockup
+
+
 ## Definition of Ready (DoR)
 - [ ] Campos del plan y metas cerrados
 - [ ] Catálogos disponibles en UI: productos, territorios, vendedores (para selects)
