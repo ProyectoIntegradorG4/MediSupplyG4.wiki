@@ -153,6 +153,10 @@ flowchart TD
   F -->|No| H[Guardar borrador / Fin]
 ```
 
+### Imagen Mockup
+<img width="1059" height="453" alt="Mockup_HU-WEB-012_Generación de Rutas de Entrega" src="https://github.com/user-attachments/assets/6b16111c-18f6-4d93-b8c2-a871ed4d619a" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Algoritmo/servicio de optimización definido (VRP con ventanas de tiempo y capacidades; frío como restricción)
 - [ ] Geocodificación / matriz de costos disponible (con o sin tráfico)
