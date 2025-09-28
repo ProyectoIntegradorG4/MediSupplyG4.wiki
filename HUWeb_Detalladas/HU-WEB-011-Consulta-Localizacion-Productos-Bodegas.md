@@ -151,6 +151,10 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+### Imagen Mockup
+<img width="789" height="677" alt="Mockup_HU-WEB-011 Consulta y Localización de Productos en Bodegas" src="https://github.com/user-attachments/assets/1df23e9c-3c02-434e-bcd5-5ae9719dc99c" />
+
+
 ## Definition of Ready (DoR)
 - [ ] Confirmar campos en Inventario/Lote/Ubicación que usará la consulta
 - [ ] Definir umbral_bajo (global o por bodega/producto) y cómo se obtiene
