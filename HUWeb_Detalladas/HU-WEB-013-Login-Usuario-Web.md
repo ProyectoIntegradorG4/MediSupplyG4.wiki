@@ -149,17 +149,6 @@ flowchart TD
 - Bloqueo/recuperación de cuenta por correo
 - Refresco de token y cierre de sesión server-side
 
-## Notas para Stakeholder
-*Espacio para comentarios y aclaraciones del stakeholder*
-
-## Aceptación por Stakeholder
-- [ ] Aprobado por Usuario de la aplicación web
-- [ ] Aprobado por Product Owner
-- [ ] Aprobado por Tech Lead
-
-## Fecha de Aceptación
-**Fecha**: _______________
-**Firma**: _______________
 
 ---
 **Revisión y detalle de la HU por:**
