@@ -127,6 +127,11 @@ flowchart TD
   F --> G[Producto incluido en Listado de Productos]
 ```
 
+### Imagen Mockup
+<img width="949" height="808" alt="Mockup_HU-WEB-003-Carga de Productos Individual" src="https://github.com/user-attachments/assets/75f001a4-d413-4c0e-8ed0-a4252e8b7ae0" />
+
+
+
 ## Definition of Ready (DoR)
 - [ ] Campos obligatorios/formatos cerrados (según modelo actual de Producto y CategoriaProducto)
 - [ ] Contrato de POST /api/productos acordado (payload/respuesta)
@@ -147,13 +152,6 @@ flowchart TD
 - SKU formal (reglas de generación y persistencia) en HU separada o en carga masiva (HU-WEB-004)
 - Relación Producto–Proveedor (si negocio la requiere) en una HU posterior con ajuste de modelo
 - Validación regulatoria avanzada (autoridades por país) en HU de proveedores/productos enfocada a cumplimiento
-
-
-## Aceptación por Stakeholder
-- [ ] Aprobado por Administrador de Compras
-- [ ] Aprobado por Product Owner
-- [ ] Aprobado por Tech Lead
-
 
 
 ---
