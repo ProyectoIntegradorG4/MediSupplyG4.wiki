@@ -140,6 +140,9 @@ flowchart TD
   G --> H[Mostrar éxito y redirigir a listado/ficha]
 ```
 
+### Imagen Mockup
+
+
 ## Definition of Ready (DoR)
 - [ ] Campos y formatos cerrados (doc, email, país, territorio)
 - [ ] Contrato POST /api/vendedores acordado (payload/respuesta y errores 409/400)
