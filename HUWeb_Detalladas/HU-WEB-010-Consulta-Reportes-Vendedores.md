@@ -164,6 +164,10 @@ flowchart TD
   F -->|No| G[Fin]
 ```
 
+### Imagen Mockup
+<img width="725" height="870" alt="Mockup_HU-WEB-010_Consulta de Reportes e Informes de Vendedores" src="https://github.com/user-attachments/assets/eae48055-f95e-484b-8bb3-71f1e8172d72" />
+
+
 ## Definition of Ready (DoR)
 - [ ] KPIs definidos (ventas valor/unidades, # pedidos, cumplimiento vs meta, ranking, tendencia)
 - [ ] Catálogos disponibles: vendedores, territorios, (opcional) productos
