@@ -496,11 +496,25 @@ Verifican la protección de datos y la resistencia frente a vulnerabilidades com
 Aseguran que el sistema pueda ser usado en diferentes idiomas y configuraciones regionales. Incluyen validación de traducciones en la aplicación web y móvil (ES/EN), soporte para formatos locales (fechas, monedas) y pruebas de compatibilidad cultural en la interfaz de usuario.
 
 #### **Frameworks y Herramientas**
-- **Framework de Pruebas**: [Descripción del framework]
-- **Framework Web**: [Descripción del framework]
-- **Framework Móvil**: [Descripción del framework]
-- **Ambiente Cloud**: [Descripción del ambiente]
-- **Herramientas de Test**: [Lista de herramientas]
+
+- **Framework de Pruebas**: se utilizarán frameworks especializados para cada stack tecnológico con el fin de asegurar cobertura unitaria, integración y E2E. En backend se empleará pytest para pruebas unitarias y de integración sobre FastAPI. Se complementa con SonarQube para el análisis de calidad, métricas de cobertura y detección temprana de vulnerabilidades.
+
+- **Framework Web**: para el frontend desarrollado en React, se usarán Jest y React Testing Library (RTL) en pruebas unitarias y de componentes. Las pruebas E2E en la aplicación web se realizarán con Cypress, validando flujos críticos como login, registro, carga de productos y consultas de inventario.
+
+- **Framework Móvil**: la aplicación móvil en React Native se probará con Jest y React Native Testing Library para unitarias y de integración de pantallas. Para pruebas E2E en dispositivos físicos o emuladores se empleará Detox, garantizando validación de navegación, rendimiento y usabilidad.
+
+- **Ambiente Cloud**: se utilizarán ambientes de desarrollo, QA y preproducción desplegados en Azure Cloud, con integración a pipelines CI/CD (GitHub Actions). Estos ambientes permiten automatizar la ejecución de pruebas en cada push y asegurar la trazabilidad de los resultados.
+
+- **Herramientas de Test**: 
+
+* pytest (unitarias e integración backend).
+* Jest + RTL (unitarias web y móvil).
+* Cypress (E2E web).
+* Detox (E2E móvil).
+* Postman/Newman (pruebas de APIs).
+* JMeter/Gatling (pruebas de rendimiento, carga y estrés).
+* Browser DevTools (validación de performance en frontend).
+* SonarQube (análisis de calidad, cobertura y seguridad).
 
 ## **3. Documento de escenarios de calidad final (20 puntos)**
 
