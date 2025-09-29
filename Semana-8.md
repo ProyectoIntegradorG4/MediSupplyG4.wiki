@@ -743,6 +743,8 @@ https://uniandes-miso.slack.com/files/U04LG2WFCBA/F09HR1PFGVA/quick_retrospectiv
 
 https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints
 
+https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1
+
 
 
 ## **7. Showcase final (5 puntos)**
