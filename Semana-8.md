@@ -532,7 +532,9 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ### [Prototipo Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0)
 
-### Guia de Usuario: [![Guia de Usuario](https://img.shields.io/badge/README-Backend-blue)](https://github.com/ProyectoIntegradorG4/backend/blob/main/README.md)
+### Guia de Usuario Backend: [![README](https://img.shields.io/badge/README-Backend-blue)](https://github.com/ProyectoIntegradorG4/backend/blob/main/README.md)
+
+### Guia de Usuario App Movil: [![README](https://img.shields.io/badge/README-Backend-blue)](https://github.com/ProyectoIntegradorG4/MediSupplyMovilApp/blob/main/README.md)
 
 ## *5. Documento lecciones aprendidas (5 puntos)**
 
