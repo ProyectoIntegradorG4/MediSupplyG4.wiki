@@ -429,6 +429,9 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ### **2.1. Documento de estrategia de pruebas final que incluye componentes a probar, alcance de las pruebas, tipos de pruebas y frameworks (20 puntos)**
 
+[Estrategia de pruebas Final.pdf](https://github.com/user-attachments/files/22586438/Estrategia.de.pruebas.Final.pdf)
+
+
 #### **Componentes a Probar**
 
 - **Frontend Web**: validación de módulos principales desarrollados en React, incluyendo login y registro de usuarios, gestión de proveedores y productos (carga individual y masiva), registro de vendedores, consultas de inventario y generación de reportes. Se probarán flujos de navegación, formularios, validaciones de campos obligatorios, roles de acceso, accesibilidad básica (WCAG AA) e internacionalización (ES/EN).
