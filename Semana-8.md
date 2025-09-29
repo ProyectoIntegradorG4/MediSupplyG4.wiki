@@ -479,14 +479,14 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 - **Herramientas de Test**: 
 
-* pytest (unitarias e integración backend).
-* Jest + RTL (unitarias web y móvil).
-* Cypress (E2E web).
-* Detox (E2E móvil).
-* Postman/Newman (pruebas de APIs).
-* JMeter/Gatling (pruebas de rendimiento, carga y estrés).
-* Browser DevTools (validación de performance en frontend).
-* SonarQube (análisis de calidad, cobertura y seguridad).
+   * pytest (unitarias e integración backend).
+   * Jest + RTL (unitarias web y móvil).
+   * Cypress (E2E web).
+   * Detox (E2E móvil).
+   * Postman/Newman (pruebas de APIs).
+   * JMeter/Gatling (pruebas de rendimiento, carga y estrés).
+   * Browser DevTools (validación de performance en frontend).
+   * SonarQube (análisis de calidad, cobertura y seguridad).
 
 ## **3. Documento de escenarios de calidad final (20 puntos)**
 
@@ -562,6 +562,4 @@ https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprint
 ## **6. Showcase final (5 puntos)**
 - [ ] [Evidencia del showcase final]
 - [ ] [Evidencia del showcase final]
-- [ ] [Evidencia del showcase final]
-- [ ] [Evidencia del showcase final]
-- [ ] [Evidencia del showcase final]
+
