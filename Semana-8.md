@@ -727,13 +727,25 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 - **Prioridad MEDIA (Should Have)**: [Lista de historias de prioridad media]
 - **Prioridad BAJA (Could Have)**: [Lista de historias de prioridad baja]
 
-## **5. Plan de trabajo y tablero (5 puntos)**
+## **5. Presentación de prototipos (30 puntos)**
+ 
+### Prototipo Web 
+https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0
+
+### Prototipo Mobile
+https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0
+
+## *6. Documento lecciones aprendidas (5 puntos)**
+
+https://uniandes-miso.slack.com/files/U04LG2WFCBA/F09HR1PFGVA/quick_retrospective_grupo_4_proyecto_final_i.pdf?origin_team=T016SMWPSQ5&origin_channel=C099DMY7J1X
+
+## **7. Plan de trabajo y tablero (5 puntos)**
 
 https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints
 
-- [ ] [Tarea del plan de trabajo final]
 
-## **6. Showcase final (5 puntos)**
+
+## **7. Showcase final (5 puntos)**
 - [ ] [Evidencia del showcase final]
 - [ ] [Evidencia del showcase final]
 
