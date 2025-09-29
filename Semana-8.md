@@ -532,6 +532,8 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ### [Prototipo Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0)
 
+### [![Guia de Usuario](https://img.shields.io/badge/README-Backend-blue)](https://github.com/ProyectoIntegradorG4/backend/blob/main/README.md)
+
 ## *5. Documento lecciones aprendidas (5 puntos)**
 
 [Quick Retrospective Grupo 4 Proyecto Final I.pdf](https://github.com/user-attachments/files/22586601/Quick.Retrospective.Grupo.4.Proyecto.Final.I.pdf)
