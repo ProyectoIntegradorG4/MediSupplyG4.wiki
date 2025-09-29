@@ -526,12 +526,6 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 - [HU-MOV-009 - Consulta de Estados de Pedidos](https://uniandes-team-4.atlassian.net/browse/ECS-60)
 - [HU-MOV-010 - Consulta de Entregas Programadas](https://uniandes-team-4.atlassian.net/browse/ECS-61)
 
-
-#### **Priorización Final**
-- **Prioridad ALTA (Must Have)**: [Lista de historias de prioridad alta]
-- **Prioridad MEDIA (Should Have)**: [Lista de historias de prioridad media]
-- **Prioridad BAJA (Could Have)**: [Lista de historias de prioridad baja]
-
 ## **4. Presentación de prototipos (30 puntos)**
  
 ### [Prototipo Web](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0)
