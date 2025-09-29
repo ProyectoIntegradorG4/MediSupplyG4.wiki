@@ -543,9 +543,9 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ## **6. Plan de trabajo y tablero (5 puntos)**
 
-[Tablero de trabajo](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints)
+[Tablero de Plan De Trabajo Por Sprints](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints)
 
-[Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
+[Tablero de HU JIRA](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 ## **7. Showcase final (5 puntos)**
 - [Retrospectiva Lecciones Aprendidas](https://voicethread.com/myvoice/thread/31701132)
