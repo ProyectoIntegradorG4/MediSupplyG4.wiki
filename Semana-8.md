@@ -544,6 +544,6 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 [Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 ## **7. Showcase final (5 puntos)**
-- [ ] [Evidencia del showcase final]
-- [ ] [Evidencia del showcase final]
+- [Retrospectiva Lecciones Aprendidas](https://voicethread.com/myvoice/thread/31701132)
+- [Entrega Semana 8 Proyecto Final I Grupo 4](https://voicethread.com/myvoice/thread/31701620)
 
