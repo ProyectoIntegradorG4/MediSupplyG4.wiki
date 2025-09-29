@@ -729,7 +729,7 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ## **5. Presentación de prototipos (30 puntos)**
  
-### [Prototipo Web] (https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0)
+### [Prototipo Web](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0)
 
 ### [Prototipo Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0)
 
