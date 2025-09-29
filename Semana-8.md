@@ -735,7 +735,8 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ## *6. Documento lecciones aprendidas (5 puntos)**
 
-https://uniandes-miso.slack.com/files/U04LG2WFCBA/F09HR1PFGVA/quick_retrospective_grupo_4_proyecto_final_i.pdf?origin_team=T016SMWPSQ5&origin_channel=C099DMY7J1X
+[Quick Retrospective Grupo 4 Proyecto Final I.pdf](https://github.com/user-attachments/files/22586601/Quick.Retrospective.Grupo.4.Proyecto.Final.I.pdf)
+
 
 ## **7. Plan de trabajo y tablero (5 puntos)**
 
