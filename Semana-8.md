@@ -535,11 +535,17 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 
 #### **Historias de Usuario Móvil**
-- **HU-M1**: [Descripción de la historia de usuario final]
-- **HU-M2**: [Descripción de la historia de usuario final]
-- **HU-M3**: [Descripción de la historia de usuario final]
-- **HU-M4**: [Descripción de la historia de usuario final]
-- **HU-M5**: [Descripción de la historia de usuario final]
+
+- [HU-MOV-001  - Ingreso App Movil](https://uniandes-team-4.atlassian.net/browse/ECS-57)
+- [HU-MOV-002 - Consulta de clientes](https://uniandes-team-4.atlassian.net/browse/ECS-34)
+- [HU-MOV-003 - Consulta de Ruta de Visita](https://uniandes-team-4.atlassian.net/browse/ECS-17)
+- [HU-MOV-004 - Registro de visitas a clientes](https://uniandes-team-4.atlassian.net/browse/ECS-21)
+- [HU-MOV-005 - Creación de Pedidos en Línea](https://uniandes-team-4.atlassian.net/browse/ECS-63)
+- [HU-MOV-006 - Cargar Evidencia Foto/Video y Redactar Comentario](https://uniandes-team-4.atlassian.net/browse/ECS-58)
+- [HU-MOV-007 - Registro de Cliente](https://uniandes-team-4.atlassian.net/browse/ECS-49)
+- [HU-MOV-008 - Creación de Pedido](https://uniandes-team-4.atlassian.net/browse/ECS-59)
+- [HU-MOV-009 - Consulta de Estados de Pedidos](https://uniandes-team-4.atlassian.net/browse/ECS-60)
+- [HU-MOV-010 - Consulta de Entregas Programadas](https://uniandes-team-4.atlassian.net/browse/ECS-61)
 
 #### **Historias de Arquitectura**
 - **HU-A1**: [Descripción de la historia de arquitectura final]
