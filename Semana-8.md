@@ -729,11 +729,9 @@ Estrategia **Multi-AZ** para garantizar alta disponibilidad (99.95%) mediante re
 
 ## **5. Presentación de prototipos (30 puntos)**
  
-### Prototipo Web 
-https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0
+### [Prototipo Web] (https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?node-id=125-10605&t=Y8UpF8MPL6KvPhgG-0)
 
-### Prototipo Mobile
-https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0
+### [Prototipo Mobile](https://www.figma.com/design/XyYELf0pRZBwut9XyN2GDQ/Dise%C3%B1o-Base?t=5DbiiEnrxhNSkQfc-0)
 
 ## *6. Documento lecciones aprendidas (5 puntos)**
 
@@ -741,11 +739,9 @@ https://uniandes-miso.slack.com/files/U04LG2WFCBA/F09HR1PFGVA/quick_retrospectiv
 
 ## **7. Plan de trabajo y tablero (5 puntos)**
 
-https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints
+[Tablero de trabajo](https://github.com/ProyectoIntegradorG4/MediSupplyG4/wiki/PlanDeTrabajoPorSprints)
 
-https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1
-
-
+[Tablero de HU](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1)
 
 ## **7. Showcase final (5 puntos)**
 - [ ] [Evidencia del showcase final]
