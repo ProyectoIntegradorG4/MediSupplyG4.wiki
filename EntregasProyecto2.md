@@ -33,8 +33,6 @@
 ## Reglas y Restricciones
 - [ ] Entregar todo antes del domingo 23:59 (hora Colombia). Entregas tardías reciben calificación 0 sin excepción
 - [ ] Todos los integrantes deben participar activamente en desarrollo (no solo documentación o gestión)
-- [ ] Si tu tutor era Germán, agregar a Francisco con permisos a repositorios y herramientas
-- [ ] En sesiones, cada representante debe saber y poder responder sobre puntos de historia comprometidos e implementados, sin buscar en ese momento
-- [ ] Usar canales oficiales para comunicación y coordinaciones
-- [ ] Desde semana 2, asistir a sesiones con número de grupo visible para control de asistencia
+- [ ] Agregar a Francisco con permisos a repositorios y herramientas
+- [ ] En sesiones sincrónicas, al menos un representante debe saber y poder responder sobre puntos de historia comprometidos e implementados, sin buscar en ese momento
 
