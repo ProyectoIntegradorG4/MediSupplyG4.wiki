@@ -37,8 +37,8 @@
 ---
 ---
 ### Semana 9
-- [Condiciones Generales](semana 9-16)
-- [semana 9 - Sprint 1]
+- [Condiciones Generales](EntregasProyecto2)
+- [semana 9 - Sprint 1](Semana-9)
 ---
 ---
 ## 🔗 Documentos de Referencia
