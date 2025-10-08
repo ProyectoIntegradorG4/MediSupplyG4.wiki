@@ -35,7 +35,12 @@
 - [Entrega Final y Cierre del Proyecto](Semana-8)
 
 ---
-
+---
+### Semana 9
+- [Condiciones Generales](semana 9-16)
+- [semana 9 - Sprint 1]
+---
+---
 ## 🔗 Documentos de Referencia
 - [Backlog de Arquitectura](BacklogArquitectura)
 - [EDT Grupo 4](EDT_G4_V1)
