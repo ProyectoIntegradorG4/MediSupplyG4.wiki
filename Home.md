@@ -55,3 +55,5 @@ a instituciones de salud en América Latina.
 - [Tablero JIRA - Proyecto Integrador APP](https://uniandes-team-4.atlassian.net/jira/software/projects/ECS/boards/1?atlOrigin=eyJpIjoiNWY3YjViOGJkOTQ4NDYwZGI1OTgyNWI0MmZkZTk3ZDQiLCJwIjoiaiJ9)
 
 - [Manual Técnico- Medisupply](https://github.com/user-attachments/files/23700747/ManualTecnicoMedisupply.pdf)
+
+- [Manual de Usuario Medisupply](https://github.com/user-attachments/files/23700766/Manual.de.Usuario.Medisupply.pdf)
